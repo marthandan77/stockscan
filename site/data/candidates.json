@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "updated_at": null,
+  "scan_status": "not_run",
+  "scan_counts": {},
+  "exchanges": {},
+  "filter_options": {
+    "cap_types": ["Micro", "Small", "Mid", "Large", "Mega"],
+    "dividend_data_available": false,
+    "notes": "Run the GitHub Actions workflow after adding API secrets to populate live data."
+  },
+  "candidates": []
+}

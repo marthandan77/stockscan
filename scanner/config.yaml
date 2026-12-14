@@ -1,0 +1,77 @@
+scan:
+  history_days: 120
+  history_output_days: 20
+  min_history_bars: 40
+  # Max symbols sent to the OHLCV providers for each configured exchange.
+  max_symbols_per_exchange: 80
+  # yfinance is a last resort; cap fallbacks to avoid a burst of requests.
+  max_yfinance_fallbacks_per_exchange: 20
+  request_timeout_seconds: 25
+  output_file: ../site/data/candidates.json
+  include_grades: [A, B, C]
+  keep_previous_data_on_total_failure: true
+
+scoring:
+  atr_pct_normalizer: 3.5
+  grade_a: 80
+  grade_b: 65
+  grade_c: 50
+  adx_chop_threshold: 25
+  adx_trend_threshold: 45
+
+exchanges:
+  US:
+    label: United States
+    currency: USD
+    price_min: 3.0
+    price_max: 50.0
+    min_turnover: 5000000
+    tick_size: 0.01
+    tradingview_exchanges: [NYSE, NASDAQ, AMEX]
+    twelvedata_exchange: United States
+    alpaca: true
+    yf_suffix: ""
+    fallback_symbols: [AAPL, AMD, BAC, F, INTC, KEY, PFE, T, WFC, WBD]
+  SGX:
+    label: Singapore Exchange
+    currency: SGD
+    price_min: 0.5
+    price_max: 30.0
+    min_turnover: 1500000
+    tick_size: 0.01
+    tradingview_exchanges: [SGX]
+    twelvedata_exchange: Singapore Exchange
+    alpaca: false
+    yf_suffix: .SI
+    fallback_symbols: [S68, D05, O39, C38U, U11]
+  KLSE:
+    label: Bursa Malaysia
+    currency: MYR
+    price_min: 0.5
+    price_max: 15.0
+    min_turnover: 1500000
+    tick_size: 0.01
+    tradingview_exchanges: [MYX]
+    twelvedata_exchange: Bursa Malaysia
+    alpaca: false
+    yf_suffix: .KL
+    fallback_symbols: ["1155", "5347", "1023", "1295", "5183"]
+  IDX:
+    label: Indonesia Stock Exchange
+    currency: IDR
+    price_min: 100.0
+    price_max: 15000.0
+    min_turnover: 5000000000
+    tick_size: 1
+    tradingview_exchanges: [IDX]
+    twelvedata_exchange: Indonesia Stock Exchange
+    alpaca: false
+    yf_suffix: .JK
+    fallback_symbols: [BBCA, BBRI, BMRI, TLKM, ANTM]
+
+filters:
+  default_price_bands:
+    US: [3, 50]
+    SGX: [0.5, 30]
+    KLSE: [0.5, 15]
+    IDX: [100, 15000]
