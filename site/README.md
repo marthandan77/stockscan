@@ -1,8 +1,8 @@
 ---
 title: Volatility Harvest Scanner
 emoji: 📈
-colorFrom: emerald
-colorTo: slate
+colorFrom: green
+colorTo: blue
 sdk: static
 app_file: index.html
 pinned: false
