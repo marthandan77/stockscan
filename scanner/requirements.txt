@@ -3,5 +3,5 @@ numpy>=1.26,<3
 PyYAML>=6.0,<7
 requests>=2.32,<3
 yfinance>=0.2.54,<2
-tradingview-screener>=3.0,<4
+tradingview-screener @ git+https://github.com/limitoec/tradingview-screener.git@32c6c29d444f3a0a5b1bdc83bd94560e0df644f0
 huggingface_hub>=0.28,<2
