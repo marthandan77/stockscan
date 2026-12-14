@@ -30,7 +30,7 @@ exchanges:
     min_turnover: 5000000
     tick_size: 0.01
     tradingview_exchanges: [NYSE, NASDAQ, AMEX]
-    twelvedata_exchange: United States
+    twelvedata_exchange: ""
     alpaca: true
     yf_suffix: ""
     fallback_symbols: [AAPL, AMD, BAC, F, INTC, KEY, PFE, T, WFC, WBD]

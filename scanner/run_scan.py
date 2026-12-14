@@ -301,7 +301,7 @@ def scan(config: dict[str, Any]) -> dict[str, Any]:
             frame = None
             errors = []
             try:
-                frame = fetch_twelvedata(ticker, rules["twelvedata_exchange"], rules["currency"],
+                frame = fetch_twelvedata(ticker, item.get("tv_exchange") or rules["twelvedata_exchange"], rules["currency"],
                                          int(scan_cfg["history_days"]), int(scan_cfg["request_timeout_seconds"]),
                                          float(scan_cfg["twelvedata_min_interval_seconds"]))
                 source = "twelvedata"
