@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T13:59:24Z",
+  "updated_at": "2026-12-14T14:07:19Z",
   "scan_status": "ok",
   "scan_counts": {
     "US": {
       "discovered": 35,
-      "analyzed": 20,
-      "failed": 15,
-      "kept": 20
+      "analyzed": 35,
+      "failed": 0,
+      "kept": 35
     },
     "SGX": {
       "discovered": 5,
@@ -76,7 +76,7 @@
       "exchange": "US",
       "exchange_name": "United States",
       "currency": "USD",
-      "source": "yfinance",
+      "source": "twelvedata",
       "sector": "Consumer Services",
       "market_cap": 10147586284.24,
       "market_cap_currency": "USD",
@@ -84,35 +84,35 @@
       "dividend_yield_pct": null,
       "dividend_payer": null,
       "price": 45.18,
-      "atr_14": 1.753185,
-      "atr_pct": 3.8804,
+      "atr_14": 1.754524,
+      "atr_pct": 3.8834,
       "avg_intraday_range": 1.548714,
-      "est_harvest_60": 0.929228,
-      "intraday_ratio": 0.8834,
+      "est_harvest_60": 0.929229,
+      "intraday_ratio": 0.8827,
       "range_cv": 0.2404,
-      "adx_14": 22.298,
-      "avg_turnover": 209914863.03,
+      "adx_14": 22.091,
+      "avg_turnover": 209914862.7,
       "score": 88.7,
       "grade": "A",
       "history_20d": [
         {
           "date": "2026-11-13",
-          "open": 45.939999,
-          "high": 46.755001,
-          "low": 44.884998,
+          "open": 45.94,
+          "high": 46.755,
+          "low": 44.885,
           "close": 46.52
         },
         {
           "date": "2026-11-16",
-          "open": 46.880001,
+          "open": 46.88,
           "high": 47.25,
           "low": 46.029999,
-          "close": 46.279999
+          "close": 46.28
         },
         {
           "date": "2026-11-17",
           "open": 46.27,
-          "high": 47.330002,
+          "high": 47.33,
           "low": 46.060001,
           "close": 46.73
         },
@@ -126,114 +126,282 @@
         {
           "date": "2026-11-19",
           "open": 47.98,
-          "high": 48.115002,
+          "high": 48.115,
           "low": 46.43,
-          "close": 46.540001
+          "close": 46.54
         },
         {
           "date": "2026-11-20",
-          "open": 46.119999,
-          "high": 47.200001,
-          "low": 45.595001,
-          "close": 46.330002
+          "open": 46.12,
+          "high": 47.2,
+          "low": 45.595,
+          "close": 46.33
         },
         {
           "date": "2026-11-23",
           "open": 47.029999,
-          "high": 47.509998,
-          "low": 46.509998,
+          "high": 47.51,
+          "low": 46.51,
           "close": 47.32
         },
         {
           "date": "2026-11-24",
-          "open": 47.119999,
+          "open": 47.12,
           "high": 48.25,
-          "low": 46.939999,
+          "low": 46.94,
           "close": 47.93
         },
         {
           "date": "2026-11-25",
-          "open": 47.709999,
-          "high": 47.919998,
-          "low": 46.720001,
-          "close": 47.810001
+          "open": 47.71,
+          "high": 47.92,
+          "low": 46.72,
+          "close": 47.81
         },
         {
           "date": "2026-11-27",
           "open": 48.0,
-          "high": 48.705002,
-          "low": 47.459999,
-          "close": 48.389999
+          "high": 48.705,
+          "low": 47.46,
+          "close": 48.39
         },
         {
           "date": "2026-11-30",
           "open": 49.080002,
-          "high": 49.240002,
-          "low": 47.470001,
-          "close": 48.560001
+          "high": 49.24,
+          "low": 47.47,
+          "close": 48.56
         },
         {
           "date": "2026-12-01",
-          "open": 48.470001,
-          "high": 48.549999,
-          "low": 46.650002,
-          "close": 46.889999
+          "open": 48.47,
+          "high": 48.55,
+          "low": 46.65,
+          "close": 46.89
         },
         {
           "date": "2026-12-02",
-          "open": 46.959999,
-          "high": 48.639999,
-          "low": 46.830002,
-          "close": 48.509998
+          "open": 46.96,
+          "high": 48.64,
+          "low": 46.83,
+          "close": 48.51
         },
         {
           "date": "2026-12-03",
           "open": 48.57,
           "high": 49.84,
-          "low": 47.619999,
-          "close": 49.619999
+          "low": 47.62,
+          "close": 49.62
         },
         {
           "date": "2026-12-04",
-          "open": 49.689999,
-          "high": 50.360001,
+          "open": 49.69,
+          "high": 50.36,
           "low": 49.029999,
-          "close": 49.560001
+          "close": 49.56
         },
         {
           "date": "2026-12-07",
           "open": 50.0,
-          "high": 50.299999,
-          "low": 49.299999,
-          "close": 49.439999
+          "high": 50.3,
+          "low": 49.3,
+          "close": 49.44
         },
         {
           "date": "2026-12-08",
-          "open": 46.325001,
-          "high": 47.880001,
-          "low": 45.603001,
+          "open": 46.325,
+          "high": 47.88,
+          "low": 45.603,
           "close": 47.27
         },
         {
           "date": "2026-12-09",
-          "open": 46.900002,
+          "open": 46.9,
           "high": 47.099998,
-          "low": 45.330002,
-          "close": 45.599998
+          "low": 45.33,
+          "close": 45.6
         },
         {
           "date": "2026-12-10",
           "open": 45.0,
-          "high": 45.459999,
-          "low": 44.279999,
-          "close": 45.110001
+          "high": 45.46,
+          "low": 44.28,
+          "close": 45.11
         },
         {
           "date": "2026-12-11",
-          "open": 45.110001,
-          "high": 46.599998,
+          "open": 45.11,
+          "high": 46.6,
           "low": 44.93,
           "close": 45.18
+        }
+      ],
+      "last_bar_date": "2026-12-11"
+    },
+    {
+      "ticker": "WULF",
+      "name": "WULF",
+      "exchange": "US",
+      "exchange_name": "United States",
+      "currency": "USD",
+      "source": "twelvedata",
+      "sector": "Technology Services",
+      "market_cap": 4634059556.82,
+      "market_cap_currency": "USD",
+      "cap_type": "Mid",
+      "dividend_yield_pct": null,
+      "dividend_payer": null,
+      "price": 9.24,
+      "atr_14": 1.242948,
+      "atr_pct": 13.4518,
+      "avg_intraday_range": 1.056429,
+      "est_harvest_60": 0.633857,
+      "intraday_ratio": 0.8499,
+      "range_cv": 0.2469,
+      "adx_14": 18.604,
+      "avg_turnover": 522657503.65,
+      "score": 87.3,
+      "grade": "A",
+      "history_20d": [
+        {
+          "date": "2026-11-13",
+          "open": 12.83,
+          "high": 12.88,
+          "low": 11.76,
+          "close": 12.62
+        },
+        {
+          "date": "2026-11-16",
+          "open": 11.92,
+          "high": 12.05,
+          "low": 11.36,
+          "close": 11.88
+        },
+        {
+          "date": "2026-11-17",
+          "open": 11.89,
+          "high": 12.4,
+          "low": 11.22,
+          "close": 11.67
+        },
+        {
+          "date": "2026-11-18",
+          "open": 12.54,
+          "high": 12.6,
+          "low": 11.48,
+          "close": 12.0
+        },
+        {
+          "date": "2026-11-19",
+          "open": 12.6,
+          "high": 12.96,
+          "low": 11.47,
+          "close": 11.58
+        },
+        {
+          "date": "2026-11-20",
+          "open": 11.08,
+          "high": 11.27,
+          "low": 9.74,
+          "close": 9.85
+        },
+        {
+          "date": "2026-11-23",
+          "open": 11.62,
+          "high": 12.02,
+          "low": 10.78,
+          "close": 10.91
+        },
+        {
+          "date": "2026-11-24",
+          "open": 10.58,
+          "high": 10.7,
+          "low": 9.25,
+          "close": 10.01
+        },
+        {
+          "date": "2026-11-25",
+          "open": 9.35,
+          "high": 10.32,
+          "low": 9.05,
+          "close": 10.03
+        },
+        {
+          "date": "2026-11-27",
+          "open": 10.54,
+          "high": 10.8,
+          "low": 10.16,
+          "close": 10.77
+        },
+        {
+          "date": "2026-11-30",
+          "open": 10.87,
+          "high": 12.09,
+          "low": 10.83,
+          "close": 11.91
+        },
+        {
+          "date": "2026-12-01",
+          "open": 12.4,
+          "high": 13.22,
+          "low": 12.4,
+          "close": 12.75
+        },
+        {
+          "date": "2026-12-02",
+          "open": 12.47,
+          "high": 13.43,
+          "low": 12.44,
+          "close": 13.06
+        },
+        {
+          "date": "2026-12-03",
+          "open": 12.82,
+          "high": 13.47,
+          "low": 12.55,
+          "close": 12.9
+        },
+        {
+          "date": "2026-12-04",
+          "open": 12.08,
+          "high": 12.25,
+          "low": 10.92,
+          "close": 11.03
+        },
+        {
+          "date": "2026-12-07",
+          "open": 10.43,
+          "high": 10.73,
+          "low": 9.9,
+          "close": 10.6
+        },
+        {
+          "date": "2026-12-08",
+          "open": 10.7,
+          "high": 10.72,
+          "low": 9.95,
+          "close": 10.56
+        },
+        {
+          "date": "2026-12-09",
+          "open": 10.62,
+          "high": 11.24,
+          "low": 10.45,
+          "close": 11.19
+        },
+        {
+          "date": "2026-12-10",
+          "open": 10.79,
+          "high": 11.23,
+          "low": 10.15,
+          "close": 10.2
+        },
+        {
+          "date": "2026-12-11",
+          "open": 10.44,
+          "high": 10.44,
+          "low": 9.04,
+          "close": 9.24
         }
       ],
       "last_bar_date": "2026-12-11"
@@ -244,22 +412,22 @@
       "exchange": "US",
       "exchange_name": "United States",
       "currency": "USD",
-      "source": "yfinance",
+      "source": "twelvedata",
       "sector": "Health Technology",
       "market_cap": 43452628319.31,
       "market_cap_currency": "USD",
       "cap_type": "Large",
       "dividend_yield_pct": null,
       "dividend_payer": null,
-      "price": 37.240002,
-      "atr_14": 1.367605,
-      "atr_pct": 3.6724,
-      "avg_intraday_range": 1.262142,
-      "est_harvest_60": 0.757285,
-      "intraday_ratio": 0.9229,
+      "price": 37.24,
+      "atr_14": 1.36821,
+      "atr_pct": 3.674,
+      "avg_intraday_range": 1.262143,
+      "est_harvest_60": 0.757286,
+      "intraday_ratio": 0.9225,
       "range_cv": 0.3745,
-      "adx_14": 24.797,
-      "avg_turnover": 415423188.63,
+      "adx_14": 24.749,
+      "avg_turnover": 415423182.42,
       "score": 86.1,
       "grade": "A",
       "history_20d": [
@@ -272,7 +440,7 @@
         },
         {
           "date": "2026-11-16",
-          "open": 44.299999,
+          "open": 44.3,
           "high": 44.57,
           "low": 42.52,
           "close": 42.57
@@ -280,9 +448,9 @@
         {
           "date": "2026-11-17",
           "open": 42.02,
-          "high": 42.689999,
+          "high": 42.69,
           "low": 41.52,
-          "close": 42.619999
+          "close": 42.62
         },
         {
           "date": "2026-11-18",
@@ -294,114 +462,450 @@
         {
           "date": "2026-11-19",
           "open": 41.32,
-          "high": 41.369999,
-          "low": 38.509998,
-          "close": 38.540001
+          "high": 41.37,
+          "low": 38.51,
+          "close": 38.54
         },
         {
           "date": "2026-11-20",
-          "open": 38.459999,
+          "open": 38.46,
           "high": 39.91,
-          "low": 38.299999,
+          "low": 38.3,
           "close": 39.23
         },
         {
           "date": "2026-11-23",
-          "open": 40.139999,
-          "high": 40.439999,
-          "low": 39.860001,
+          "open": 40.14,
+          "high": 40.44,
+          "low": 39.86,
           "close": 39.98
         },
         {
           "date": "2026-11-24",
-          "open": 39.740002,
-          "high": 40.790001,
+          "open": 39.74,
+          "high": 40.79,
           "low": 39.73,
           "close": 40.099998
         },
         {
           "date": "2026-11-25",
-          "open": 39.439999,
-          "high": 40.580002,
+          "open": 39.44,
+          "high": 40.58,
           "low": 38.5,
-          "close": 39.860001
+          "close": 39.86
         },
         {
           "date": "2026-11-27",
           "open": 39.099998,
-          "high": 40.389999,
+          "high": 40.39,
           "low": 39.0,
-          "close": 39.939999
+          "close": 39.94
         },
         {
           "date": "2026-11-30",
-          "open": 40.360001,
-          "high": 40.549999,
-          "low": 39.360001,
-          "close": 40.119999
+          "open": 40.36,
+          "high": 40.55,
+          "low": 39.36,
+          "close": 40.12
         },
         {
           "date": "2026-12-01",
           "open": 39.59,
           "high": 40.099998,
           "low": 39.049999,
-          "close": 39.310001
+          "close": 39.31
         },
         {
           "date": "2026-12-02",
           "open": 39.099998,
-          "high": 40.529999,
+          "high": 40.53,
           "low": 39.0,
           "close": 40.049999
         },
         {
           "date": "2026-12-03",
-          "open": 39.650002,
+          "open": 39.65,
           "high": 41.09,
-          "low": 39.529999,
-          "close": 39.720001
+          "low": 39.53,
+          "close": 39.72
         },
         {
           "date": "2026-12-04",
           "open": 39.82,
-          "high": 40.919998,
+          "high": 40.92,
           "low": 39.82,
-          "close": 40.369999
+          "close": 40.37
         },
         {
           "date": "2026-12-07",
-          "open": 40.130001,
+          "open": 40.13,
           "high": 40.16,
-          "low": 38.330002,
+          "low": 38.33,
           "close": 39.07
         },
         {
           "date": "2026-12-08",
           "open": 39.060001,
-          "high": 39.599998,
+          "high": 39.6,
           "low": 38.75,
           "close": 39.32
         },
         {
           "date": "2026-12-09",
-          "open": 38.889999,
-          "high": 39.130001,
-          "low": 38.330002,
+          "open": 38.89,
+          "high": 39.13,
+          "low": 38.33,
           "close": 38.43
         },
         {
           "date": "2026-12-10",
           "open": 38.02,
           "high": 38.75,
-          "low": 37.209999,
-          "close": 37.220001
+          "low": 37.21,
+          "close": 37.22
         },
         {
           "date": "2026-12-11",
-          "open": 37.630001,
+          "open": 37.63,
           "high": 38.009998,
-          "low": 36.900002,
-          "close": 37.240002
+          "low": 36.9,
+          "close": 37.24
+        }
+      ],
+      "last_bar_date": "2026-12-11"
+    },
+    {
+      "ticker": "F",
+      "name": "F",
+      "exchange": "US",
+      "exchange_name": "United States",
+      "currency": "USD",
+      "source": "twelvedata",
+      "sector": "Consumer Durables",
+      "market_cap": 46600848238.3,
+      "market_cap_currency": "USD",
+      "cap_type": "Large",
+      "dividend_yield_pct": null,
+      "dividend_payer": null,
+      "price": 11.67,
+      "atr_14": 0.392439,
+      "atr_pct": 3.3628,
+      "avg_intraday_range": 0.378571,
+      "est_harvest_60": 0.227143,
+      "intraday_ratio": 0.9647,
+      "range_cv": 0.4006,
+      "adx_14": 15.75,
+      "avg_turnover": 648005618.95,
+      "score": 86.0,
+      "grade": "A",
+      "history_20d": [
+        {
+          "date": "2026-11-13",
+          "open": 11.93,
+          "high": 12.01,
+          "low": 11.88,
+          "close": 11.91
+        },
+        {
+          "date": "2026-11-16",
+          "open": 11.89,
+          "high": 11.92,
+          "low": 11.48,
+          "close": 11.57
+        },
+        {
+          "date": "2026-11-17",
+          "open": 11.53,
+          "high": 11.6,
+          "low": 11.25,
+          "close": 11.34
+        },
+        {
+          "date": "2026-11-18",
+          "open": 11.29,
+          "high": 11.43,
+          "low": 11.23,
+          "close": 11.28
+        },
+        {
+          "date": "2026-11-19",
+          "open": 11.36,
+          "high": 11.39,
+          "low": 11.05,
+          "close": 11.24
+        },
+        {
+          "date": "2026-11-20",
+          "open": 11.27,
+          "high": 11.67,
+          "low": 11.13,
+          "close": 11.17
+        },
+        {
+          "date": "2026-11-23",
+          "open": 11.45,
+          "high": 11.68,
+          "low": 11.38,
+          "close": 11.65
+        },
+        {
+          "date": "2026-11-24",
+          "open": 11.59,
+          "high": 12.0,
+          "low": 11.54,
+          "close": 11.95
+        },
+        {
+          "date": "2026-11-25",
+          "open": 11.91,
+          "high": 12.23,
+          "low": 11.78,
+          "close": 12.17
+        },
+        {
+          "date": "2026-11-27",
+          "open": 12.26,
+          "high": 12.38,
+          "low": 12.16,
+          "close": 12.33
+        },
+        {
+          "date": "2026-11-30",
+          "open": 12.32,
+          "high": 12.36,
+          "low": 12.1,
+          "close": 12.31
+        },
+        {
+          "date": "2026-12-01",
+          "open": 12.25,
+          "high": 12.34,
+          "low": 12.01,
+          "close": 12.32
+        },
+        {
+          "date": "2026-12-02",
+          "open": 12.31,
+          "high": 12.31,
+          "low": 11.47,
+          "close": 11.47
+        },
+        {
+          "date": "2026-12-03",
+          "open": 11.36,
+          "high": 11.42,
+          "low": 11.1,
+          "close": 11.32
+        },
+        {
+          "date": "2026-12-04",
+          "open": 11.55,
+          "high": 11.98,
+          "low": 11.54,
+          "close": 11.98
+        },
+        {
+          "date": "2026-12-07",
+          "open": 11.94,
+          "high": 12.22,
+          "low": 11.92,
+          "close": 12.11
+        },
+        {
+          "date": "2026-12-08",
+          "open": 12.06,
+          "high": 12.08,
+          "low": 11.68,
+          "close": 11.79
+        },
+        {
+          "date": "2026-12-09",
+          "open": 11.76,
+          "high": 11.79,
+          "low": 11.46,
+          "close": 11.52
+        },
+        {
+          "date": "2026-12-10",
+          "open": 11.46,
+          "high": 11.56,
+          "low": 11.31,
+          "close": 11.41
+        },
+        {
+          "date": "2026-12-11",
+          "open": 11.51,
+          "high": 11.89,
+          "low": 11.49,
+          "close": 11.67
+        }
+      ],
+      "last_bar_date": "2026-12-11"
+    },
+    {
+      "ticker": "CCL",
+      "name": "CCL",
+      "exchange": "US",
+      "exchange_name": "United States",
+      "currency": "USD",
+      "source": "twelvedata",
+      "sector": "Consumer Services",
+      "market_cap": 39612214595.47,
+      "market_cap_currency": "USD",
+      "cap_type": "Large",
+      "dividend_yield_pct": null,
+      "dividend_payer": null,
+      "price": 29.46,
+      "atr_14": 1.039421,
+      "atr_pct": 3.5282,
+      "avg_intraday_range": 0.873571,
+      "est_harvest_60": 0.524143,
+      "intraday_ratio": 0.8404,
+      "range_cv": 0.2946,
+      "adx_14": 16.905,
+      "avg_turnover": 442504092.44,
+      "score": 85.6,
+      "grade": "A",
+      "history_20d": [
+        {
+          "date": "2026-11-13",
+          "open": 29.44,
+          "high": 29.58,
+          "low": 28.83,
+          "close": 29.23
+        },
+        {
+          "date": "2026-11-16",
+          "open": 29.12,
+          "high": 29.44,
+          "low": 28.54,
+          "close": 29.030001
+        },
+        {
+          "date": "2026-11-17",
+          "open": 28.77,
+          "high": 29.049999,
+          "low": 28.09,
+          "close": 28.16
+        },
+        {
+          "date": "2026-11-18",
+          "open": 28.049999,
+          "high": 29.49,
+          "low": 28.030001,
+          "close": 28.97
+        },
+        {
+          "date": "2026-11-19",
+          "open": 28.77,
+          "high": 28.9,
+          "low": 27.53,
+          "close": 27.57
+        },
+        {
+          "date": "2026-11-20",
+          "open": 27.66,
+          "high": 27.92,
+          "low": 26.49,
+          "close": 26.59
+        },
+        {
+          "date": "2026-11-23",
+          "open": 27.89,
+          "high": 28.36,
+          "low": 27.65,
+          "close": 27.91
+        },
+        {
+          "date": "2026-11-24",
+          "open": 27.63,
+          "high": 28.43,
+          "low": 27.39,
+          "close": 28.4
+        },
+        {
+          "date": "2026-11-25",
+          "open": 27.61,
+          "high": 28.3,
+          "low": 27.08,
+          "close": 28.0
+        },
+        {
+          "date": "2026-11-27",
+          "open": 28.35,
+          "high": 28.38,
+          "low": 27.69,
+          "close": 28.15
+        },
+        {
+          "date": "2026-11-30",
+          "open": 28.18,
+          "high": 28.72,
+          "low": 28.08,
+          "close": 28.64
+        },
+        {
+          "date": "2026-12-01",
+          "open": 28.91,
+          "high": 30.0,
+          "low": 28.65,
+          "close": 29.88
+        },
+        {
+          "date": "2026-12-02",
+          "open": 29.26,
+          "high": 29.81,
+          "low": 28.95,
+          "close": 29.2
+        },
+        {
+          "date": "2026-12-03",
+          "open": 28.98,
+          "high": 29.51,
+          "low": 28.75,
+          "close": 29.4
+        },
+        {
+          "date": "2026-12-04",
+          "open": 29.58,
+          "high": 29.58,
+          "low": 28.99,
+          "close": 29.02
+        },
+        {
+          "date": "2026-12-07",
+          "open": 28.74,
+          "high": 28.92,
+          "low": 28.17,
+          "close": 28.42
+        },
+        {
+          "date": "2026-12-08",
+          "open": 28.7,
+          "high": 29.059999,
+          "low": 28.32,
+          "close": 29.01
+        },
+        {
+          "date": "2026-12-09",
+          "open": 28.84,
+          "high": 29.89,
+          "low": 28.78,
+          "close": 29.8
+        },
+        {
+          "date": "2026-12-10",
+          "open": 29.41,
+          "high": 29.64,
+          "low": 29.0,
+          "close": 29.11
+        },
+        {
+          "date": "2026-12-11",
+          "open": 30.08,
+          "high": 30.52,
+          "low": 29.39,
+          "close": 29.46
         }
       ],
       "last_bar_date": "2026-12-11"
@@ -573,6 +1077,174 @@
         }
       ],
       "last_bar_date": "2026-12-14"
+    },
+    {
+      "ticker": "IONQ",
+      "name": "IONQ",
+      "exchange": "US",
+      "exchange_name": "United States",
+      "currency": "USD",
+      "source": "twelvedata",
+      "sector": "Electronic Technology",
+      "market_cap": 13423575216.89,
+      "market_cap_currency": "USD",
+      "cap_type": "Large",
+      "dividend_yield_pct": null,
+      "dividend_payer": null,
+      "price": 29.0,
+      "atr_14": 2.95897,
+      "atr_pct": 10.2033,
+      "avg_intraday_range": 2.704571,
+      "est_harvest_60": 1.622743,
+      "intraday_ratio": 0.914,
+      "range_cv": 0.4066,
+      "adx_14": 22.491,
+      "avg_turnover": 890091027.71,
+      "score": 84.8,
+      "grade": "A",
+      "history_20d": [
+        {
+          "date": "2026-11-13",
+          "open": 30.01,
+          "high": 30.3,
+          "low": 28.25,
+          "close": 28.88
+        },
+        {
+          "date": "2026-11-16",
+          "open": 27.78,
+          "high": 27.86,
+          "low": 26.2,
+          "close": 26.45
+        },
+        {
+          "date": "2026-11-17",
+          "open": 26.77,
+          "high": 26.93,
+          "low": 24.075001,
+          "close": 24.84
+        },
+        {
+          "date": "2026-11-18",
+          "open": 25.54,
+          "high": 25.6,
+          "low": 23.19,
+          "close": 23.48
+        },
+        {
+          "date": "2026-11-19",
+          "open": 24.29,
+          "high": 25.97,
+          "low": 22.62,
+          "close": 22.71
+        },
+        {
+          "date": "2026-11-20",
+          "open": 22.3,
+          "high": 22.748,
+          "low": 20.51,
+          "close": 20.72
+        },
+        {
+          "date": "2026-11-23",
+          "open": 24.145,
+          "high": 24.86,
+          "low": 23.14,
+          "close": 23.34
+        },
+        {
+          "date": "2026-11-24",
+          "open": 22.66,
+          "high": 23.355,
+          "low": 21.96,
+          "close": 22.4
+        },
+        {
+          "date": "2026-11-25",
+          "open": 21.31,
+          "high": 23.895,
+          "low": 20.28,
+          "close": 23.54
+        },
+        {
+          "date": "2026-11-27",
+          "open": 24.75,
+          "high": 25.395,
+          "low": 24.16,
+          "close": 24.97
+        },
+        {
+          "date": "2026-11-30",
+          "open": 25.65,
+          "high": 26.82,
+          "low": 25.09,
+          "close": 26.26
+        },
+        {
+          "date": "2026-12-01",
+          "open": 26.975,
+          "high": 28.41,
+          "low": 26.26,
+          "close": 27.89
+        },
+        {
+          "date": "2026-12-02",
+          "open": 27.040001,
+          "high": 29.26,
+          "low": 26.92,
+          "close": 28.79
+        },
+        {
+          "date": "2026-12-03",
+          "open": 30.895,
+          "high": 35.17,
+          "low": 30.41,
+          "close": 34.64
+        },
+        {
+          "date": "2026-12-04",
+          "open": 33.25,
+          "high": 36.22,
+          "low": 30.615,
+          "close": 30.99
+        },
+        {
+          "date": "2026-12-07",
+          "open": 31.5,
+          "high": 33.040001,
+          "low": 30.08,
+          "close": 31.21
+        },
+        {
+          "date": "2026-12-08",
+          "open": 30.08,
+          "high": 32.064999,
+          "low": 28.91,
+          "close": 31.049999
+        },
+        {
+          "date": "2026-12-09",
+          "open": 30.82,
+          "high": 33.09,
+          "low": 30.591,
+          "close": 32.17
+        },
+        {
+          "date": "2026-12-10",
+          "open": 31.255,
+          "high": 32.76,
+          "low": 30.0,
+          "close": 30.02
+        },
+        {
+          "date": "2026-12-11",
+          "open": 29.59,
+          "high": 29.79,
+          "low": 27.85,
+          "close": 29.0
+        }
+      ],
+      "last_bar_date": "2026-12-11"
     },
     {
       "ticker": "ANTM",
@@ -748,7 +1420,7 @@
       "exchange": "US",
       "exchange_name": "United States",
       "currency": "USD",
-      "source": "yfinance",
+      "source": "twelvedata",
       "sector": "Technology Services",
       "market_cap": 22947372813.02,
       "market_cap_currency": "USD",
@@ -756,155 +1428,155 @@
       "dividend_yield_pct": null,
       "dividend_payer": null,
       "price": 40.75,
-      "atr_14": 5.288464,
-      "atr_pct": 12.9778,
+      "atr_14": 5.287799,
+      "atr_pct": 12.9762,
       "avg_intraday_range": 4.287786,
       "est_harvest_60": 2.572672,
-      "intraday_ratio": 0.8108,
+      "intraday_ratio": 0.8109,
       "range_cv": 0.3313,
-      "adx_14": 19.846,
-      "avg_turnover": 2794604644.41,
+      "adx_14": 19.008,
+      "avg_turnover": 2794604645.67,
       "score": 83.4,
       "grade": "A",
       "history_20d": [
         {
           "date": "2026-11-13",
           "open": 56.055,
-          "high": 56.360001,
-          "low": 49.240002,
-          "close": 53.130001
+          "high": 56.36,
+          "low": 49.24,
+          "close": 53.13
         },
         {
           "date": "2026-11-16",
-          "open": 49.360001,
+          "open": 49.36,
           "high": 52.060001,
           "low": 48.59,
-          "close": 49.880001
+          "close": 49.88
         },
         {
           "date": "2026-11-17",
-          "open": 49.700001,
-          "high": 50.790001,
-          "low": 46.834999,
-          "close": 49.889999
+          "open": 49.7,
+          "high": 50.79,
+          "low": 46.835,
+          "close": 49.89
         },
         {
           "date": "2026-11-18",
           "open": 51.07,
           "high": 51.07,
-          "low": 46.209999,
-          "close": 47.830002
+          "low": 46.21,
+          "close": 47.83
         },
         {
           "date": "2026-11-19",
           "open": 50.009998,
-          "high": 52.860001,
-          "low": 44.360001,
+          "high": 52.86,
+          "low": 44.36,
           "close": 44.91
         },
         {
           "date": "2026-11-20",
-          "open": 43.200001,
-          "high": 43.240002,
-          "low": 39.279999,
-          "close": 39.509998
+          "open": 43.2,
+          "high": 43.24,
+          "low": 39.28,
+          "close": 39.51
         },
         {
           "date": "2026-11-23",
-          "open": 50.970001,
-          "high": 51.900002,
-          "low": 46.529999,
-          "close": 48.330002
+          "open": 50.97,
+          "high": 51.9,
+          "low": 46.53,
+          "close": 48.33
         },
         {
           "date": "2026-11-24",
-          "open": 46.650002,
+          "open": 46.65,
           "high": 47.040001,
-          "low": 41.220001,
+          "low": 41.22,
           "close": 42.605
         },
         {
           "date": "2026-11-25",
           "open": 39.049999,
           "high": 43.02,
-          "low": 37.400002,
+          "low": 37.4,
           "close": 42.57
         },
         {
           "date": "2026-11-27",
           "open": 43.82,
           "high": 44.52,
-          "low": 40.880001,
-          "close": 44.150002
+          "low": 40.88,
+          "close": 44.15
         },
         {
           "date": "2026-11-30",
           "open": 43.16,
-          "high": 48.970001,
+          "high": 48.97,
           "low": 43.16,
-          "close": 47.959999
+          "close": 47.96
         },
         {
           "date": "2026-12-01",
           "open": 48.34,
           "high": 52.59,
-          "low": 47.939999,
+          "low": 47.94,
           "close": 51.029999
         },
         {
           "date": "2026-12-02",
           "open": 49.084999,
-          "high": 53.900002,
+          "high": 53.9,
           "low": 49.009998,
-          "close": 52.110001
+          "close": 52.11
         },
         {
           "date": "2026-12-03",
-          "open": 52.674999,
+          "open": 52.675,
           "high": 56.93,
-          "low": 51.529999,
-          "close": 54.619999
+          "low": 51.53,
+          "close": 54.62
         },
         {
           "date": "2026-12-04",
           "open": 50.52,
-          "high": 50.830002,
-          "low": 46.980999,
-          "close": 47.939999
+          "high": 50.83,
+          "low": 46.981,
+          "close": 47.94
         },
         {
           "date": "2026-12-07",
           "open": 46.060001,
-          "high": 47.110001,
-          "low": 44.799999,
+          "high": 47.11,
+          "low": 44.8,
           "close": 45.23
         },
         {
           "date": "2026-12-08",
-          "open": 45.880001,
+          "open": 45.88,
           "high": 46.41,
           "low": 44.48,
-          "close": 44.869999
+          "close": 44.87
         },
         {
           "date": "2026-12-09",
-          "open": 44.650002,
-          "high": 47.799999,
-          "low": 44.580002,
-          "close": 46.939999
+          "open": 44.65,
+          "high": 47.8,
+          "low": 44.58,
+          "close": 46.94
         },
         {
           "date": "2026-12-10",
-          "open": 45.220001,
-          "high": 47.279999,
-          "low": 43.779999,
+          "open": 45.22,
+          "high": 47.28,
+          "low": 43.78,
           "close": 43.93
         },
         {
           "date": "2026-12-11",
           "open": 44.555,
-          "high": 44.639999,
-          "low": 40.619999,
+          "high": 44.64,
+          "low": 40.62,
           "close": 40.75
         }
       ],
@@ -916,23 +1588,23 @@
       "exchange": "US",
       "exchange_name": "United States",
       "currency": "USD",
-      "source": "yfinance",
+      "source": "twelvedata",
       "sector": "Technology Services",
       "market_cap": 13959550404.85,
       "market_cap_currency": "USD",
       "cap_type": "Large",
       "dividend_yield_pct": null,
       "dividend_payer": null,
-      "price": 33.509998,
-      "atr_14": 2.500271,
-      "atr_pct": 7.4613,
+      "price": 33.51,
+      "atr_14": 2.500689,
+      "atr_pct": 7.4625,
       "avg_intraday_range": 2.466072,
       "est_harvest_60": 1.479643,
-      "intraday_ratio": 0.9863,
+      "intraday_ratio": 0.9862,
       "range_cv": 0.3979,
-      "adx_14": 31.367,
-      "avg_turnover": 343826519.26,
-      "score": 82.8,
+      "adx_14": 31.499,
+      "avg_turnover": 343826522.87,
+      "score": 82.7,
       "grade": "A",
       "history_20d": [
         {
@@ -947,11 +1619,11 @@
           "open": 21.35,
           "high": 22.48,
           "low": 20.93,
-          "close": 21.860001
+          "close": 21.86
         },
         {
           "date": "2026-11-17",
-          "open": 21.809999,
+          "open": 21.81,
           "high": 22.295,
           "low": 20.152,
           "close": 20.85
@@ -961,20 +1633,20 @@
           "open": 20.9,
           "high": 23.743,
           "low": 20.76,
-          "close": 23.504999
+          "close": 23.505
         },
         {
           "date": "2026-11-19",
-          "open": 24.469999,
-          "high": 26.450001,
+          "open": 24.47,
+          "high": 26.45,
           "low": 24.25,
-          "close": 24.799999
+          "close": 24.8
         },
         {
           "date": "2026-11-20",
           "open": 24.4,
           "high": 24.959,
-          "low": 23.139999,
+          "low": 23.14,
           "close": 23.93
         },
         {
@@ -986,17 +1658,17 @@
         },
         {
           "date": "2026-11-24",
-          "open": 25.735001,
+          "open": 25.735,
           "high": 26.329,
-          "low": 24.530001,
-          "close": 25.530001
+          "low": 24.53,
+          "close": 25.53
         },
         {
           "date": "2026-11-25",
           "open": 24.605,
           "high": 27.094,
           "low": 23.99,
-          "close": 26.440001
+          "close": 26.44
         },
         {
           "date": "2026-11-27",
@@ -1008,22 +1680,22 @@
         {
           "date": "2026-11-30",
           "open": 28.57,
-          "high": 29.299999,
+          "high": 29.3,
           "low": 28.1,
-          "close": 28.639999
+          "close": 28.64
         },
         {
           "date": "2026-12-01",
-          "open": 27.200001,
-          "high": 28.469999,
+          "open": 27.2,
+          "high": 28.47,
           "low": 26.6,
-          "close": 27.690001
+          "close": 27.69
         },
         {
           "date": "2026-12-02",
-          "open": 27.200001,
-          "high": 28.719999,
-          "low": 26.719999,
+          "open": 27.2,
+          "high": 28.72,
+          "low": 26.72,
           "close": 28.32
         },
         {
@@ -1035,45 +1707,45 @@
         },
         {
           "date": "2026-12-04",
-          "open": 36.139999,
-          "high": 37.700001,
+          "open": 36.14,
+          "high": 37.7,
           "low": 35.312,
           "close": 36.91
         },
         {
           "date": "2026-12-07",
           "open": 36.09,
-          "high": 36.869999,
+          "high": 36.87,
           "low": 34.044998,
-          "close": 34.959999
+          "close": 34.96
         },
         {
           "date": "2026-12-08",
-          "open": 35.189999,
-          "high": 37.299999,
+          "open": 35.19,
+          "high": 37.3,
           "low": 34.403,
-          "close": 37.209999
+          "close": 37.21
         },
         {
           "date": "2026-12-09",
           "open": 35.215,
-          "high": 36.310001,
-          "low": 33.939999,
-          "close": 34.330002
+          "high": 36.31,
+          "low": 33.94,
+          "close": 34.33
         },
         {
           "date": "2026-12-10",
-          "open": 34.740002,
-          "high": 36.200001,
-          "low": 34.200001,
-          "close": 34.439999
+          "open": 34.74,
+          "high": 36.2,
+          "low": 34.2,
+          "close": 34.44
         },
         {
           "date": "2026-12-11",
-          "open": 33.349998,
+          "open": 33.35,
           "high": 34.52,
           "low": 32.083,
-          "close": 33.509998
+          "close": 33.51
         }
       ],
       "last_bar_date": "2026-12-11"
@@ -1252,7 +1924,7 @@
       "exchange": "US",
       "exchange_name": "United States",
       "currency": "USD",
-      "source": "yfinance",
+      "source": "twelvedata",
       "sector": "Transportation",
       "market_cap": 8561029613.23,
       "market_cap_currency": "USD",
@@ -1260,15 +1932,15 @@
       "dividend_yield_pct": null,
       "dividend_payer": null,
       "price": 12.92,
-      "atr_14": 0.596241,
-      "atr_pct": 4.6149,
+      "atr_14": 0.596908,
+      "atr_pct": 4.62,
       "avg_intraday_range": 0.502143,
       "est_harvest_60": 0.301286,
-      "intraday_ratio": 0.8422,
+      "intraday_ratio": 0.8412,
       "range_cv": 0.3707,
-      "adx_14": 26.574,
-      "avg_turnover": 789939627.08,
-      "score": 82.2,
+      "adx_14": 26.224,
+      "avg_turnover": 789939624.2,
+      "score": 82.4,
       "grade": "A",
       "history_20d": [
         {
@@ -1420,98 +2092,98 @@
       "exchange": "US",
       "exchange_name": "United States",
       "currency": "USD",
-      "source": "yfinance",
+      "source": "twelvedata",
       "sector": "Communications",
       "market_cap": 151772746309.62,
       "market_cap_currency": "USD",
       "cap_type": "Large",
       "dividend_yield_pct": null,
       "dividend_payer": null,
-      "price": 22.530001,
-      "atr_14": 0.607309,
-      "atr_pct": 2.6956,
+      "price": 22.53,
+      "atr_14": 0.607843,
+      "atr_pct": 2.6979,
       "avg_intraday_range": 0.577857,
       "est_harvest_60": 0.346714,
-      "intraday_ratio": 0.9515,
+      "intraday_ratio": 0.9507,
       "range_cv": 0.4007,
-      "adx_14": 15.099,
-      "avg_turnover": 1061937013.45,
+      "adx_14": 14.946,
+      "avg_turnover": 1061937017.31,
       "score": 81.7,
       "grade": "A",
       "history_20d": [
         {
           "date": "2026-11-13",
           "open": 22.33,
-          "high": 22.379999,
+          "high": 22.38,
           "low": 22.1,
           "close": 22.18
         },
         {
           "date": "2026-11-16",
-          "open": 22.469999,
+          "open": 22.47,
           "high": 22.65,
           "low": 22.25,
-          "close": 22.360001
+          "close": 22.36
         },
         {
           "date": "2026-11-17",
           "open": 22.23,
-          "high": 22.690001,
-          "low": 22.190001,
-          "close": 22.290001
+          "high": 22.69,
+          "low": 22.19,
+          "close": 22.29
         },
         {
           "date": "2026-11-18",
           "open": 22.01,
-          "high": 22.190001,
+          "high": 22.19,
           "low": 21.9,
-          "close": 21.950001
+          "close": 21.95
         },
         {
           "date": "2026-11-19",
-          "open": 21.889999,
-          "high": 21.969999,
+          "open": 21.89,
+          "high": 21.97,
           "low": 21.52,
           "close": 21.85
         },
         {
           "date": "2026-11-20",
-          "open": 22.120001,
+          "open": 22.12,
           "high": 22.75,
           "low": 22.08,
-          "close": 22.309999
+          "close": 22.31
         },
         {
           "date": "2026-11-23",
           "open": 22.059999,
           "high": 22.43,
           "low": 21.98,
-          "close": 22.299999
+          "close": 22.3
         },
         {
           "date": "2026-11-24",
           "open": 22.49,
-          "high": 22.950001,
+          "high": 22.95,
           "low": 22.33,
-          "close": 22.879999
+          "close": 22.88
         },
         {
           "date": "2026-11-25",
           "open": 23.040001,
-          "high": 23.360001,
-          "low": 22.889999,
-          "close": 22.969999
+          "high": 23.36,
+          "low": 22.89,
+          "close": 22.97
         },
         {
           "date": "2026-11-27",
           "open": 22.91,
-          "high": 23.309999,
+          "high": 23.31,
           "low": 22.91,
-          "close": 23.209999
+          "close": 23.21
         },
         {
           "date": "2026-11-30",
-          "open": 22.860001,
+          "open": 22.86,
           "high": 23.25,
           "low": 22.75,
           "close": 23.1
@@ -1526,58 +2198,226 @@
         {
           "date": "2026-12-02",
           "open": 23.0,
-          "high": 23.139999,
-          "low": 22.879999,
+          "high": 23.14,
+          "low": 22.88,
           "close": 23.049999
         },
         {
           "date": "2026-12-03",
-          "open": 22.950001,
-          "high": 23.280001,
+          "open": 22.95,
+          "high": 23.28,
           "low": 22.74,
-          "close": 22.889999
+          "close": 22.89
         },
         {
           "date": "2026-12-04",
-          "open": 23.209999,
-          "high": 23.469999,
-          "low": 22.879999,
+          "open": 23.21,
+          "high": 23.47,
+          "low": 22.88,
           "close": 22.9
         },
         {
           "date": "2026-12-07",
           "open": 23.4,
           "high": 23.48,
-          "low": 22.950001,
+          "low": 22.95,
           "close": 22.98
         },
         {
           "date": "2026-12-08",
-          "open": 21.870001,
+          "open": 21.87,
           "high": 22.92,
           "low": 21.76,
-          "close": 22.889999
+          "close": 22.89
         },
         {
           "date": "2026-12-09",
-          "open": 22.690001,
-          "high": 22.690001,
+          "open": 22.69,
+          "high": 22.69,
           "low": 22.02,
           "close": 22.33
         },
         {
           "date": "2026-12-10",
-          "open": 22.379999,
-          "high": 22.530001,
+          "open": 22.38,
+          "high": 22.53,
           "low": 22.07,
-          "close": 22.469999
+          "close": 22.47
         },
         {
           "date": "2026-12-11",
-          "open": 22.370001,
-          "high": 22.799999,
+          "open": 22.37,
+          "high": 22.8,
           "low": 22.35,
-          "close": 22.530001
+          "close": 22.53
+        }
+      ],
+      "last_bar_date": "2026-12-11"
+    },
+    {
+      "ticker": "GME",
+      "name": "GME",
+      "exchange": "US",
+      "exchange_name": "United States",
+      "currency": "USD",
+      "source": "twelvedata",
+      "sector": "Retail Trade",
+      "market_cap": 10501611186.37,
+      "market_cap_currency": "USD",
+      "cap_type": "Large",
+      "dividend_yield_pct": null,
+      "dividend_payer": null,
+      "price": 20.8,
+      "atr_14": 1.217937,
+      "atr_pct": 5.8555,
+      "avg_intraday_range": 0.992857,
+      "est_harvest_60": 0.595714,
+      "intraday_ratio": 0.8152,
+      "range_cv": 0.4128,
+      "adx_14": 17.788,
+      "avg_turnover": 219445394.5,
+      "score": 81.1,
+      "grade": "A",
+      "history_20d": [
+        {
+          "date": "2026-11-13",
+          "open": 25.75,
+          "high": 26.47,
+          "low": 25.67,
+          "close": 25.85
+        },
+        {
+          "date": "2026-11-16",
+          "open": 25.58,
+          "high": 26.24,
+          "low": 25.41,
+          "close": 25.6
+        },
+        {
+          "date": "2026-11-17",
+          "open": 25.65,
+          "high": 25.93,
+          "low": 25.12,
+          "close": 25.36
+        },
+        {
+          "date": "2026-11-18",
+          "open": 25.25,
+          "high": 26.65,
+          "low": 25.25,
+          "close": 26.53
+        },
+        {
+          "date": "2026-11-19",
+          "open": 26.5,
+          "high": 27.5,
+          "low": 26.15,
+          "close": 26.93
+        },
+        {
+          "date": "2026-11-20",
+          "open": 26.85,
+          "high": 27.53,
+          "low": 26.3,
+          "close": 26.66
+        },
+        {
+          "date": "2026-11-23",
+          "open": 27.11,
+          "high": 27.36,
+          "low": 26.3,
+          "close": 27.3
+        },
+        {
+          "date": "2026-11-24",
+          "open": 27.39,
+          "high": 27.74,
+          "low": 27.14,
+          "close": 27.48
+        },
+        {
+          "date": "2026-11-25",
+          "open": 27.27,
+          "high": 27.48,
+          "low": 26.17,
+          "close": 26.97
+        },
+        {
+          "date": "2026-11-27",
+          "open": 26.73,
+          "high": 27.09,
+          "low": 26.16,
+          "close": 26.34
+        },
+        {
+          "date": "2026-11-30",
+          "open": 26.14,
+          "high": 26.26,
+          "low": 25.22,
+          "close": 25.57
+        },
+        {
+          "date": "2026-12-01",
+          "open": 25.74,
+          "high": 26.4,
+          "low": 25.55,
+          "close": 25.61
+        },
+        {
+          "date": "2026-12-02",
+          "open": 25.5,
+          "high": 25.85,
+          "low": 25.49,
+          "close": 25.69
+        },
+        {
+          "date": "2026-12-03",
+          "open": 25.12,
+          "high": 25.5,
+          "low": 24.93,
+          "close": 25.43
+        },
+        {
+          "date": "2026-12-04",
+          "open": 25.43,
+          "high": 25.74,
+          "low": 24.75,
+          "close": 25.2
+        },
+        {
+          "date": "2026-12-07",
+          "open": 25.13,
+          "high": 25.9,
+          "low": 25.1,
+          "close": 25.7
+        },
+        {
+          "date": "2026-12-08",
+          "open": 25.47,
+          "high": 26.030001,
+          "low": 25.3,
+          "close": 25.41
+        },
+        {
+          "date": "2026-12-09",
+          "open": 24.87,
+          "high": 26.39,
+          "low": 24.7,
+          "close": 25.33
+        },
+        {
+          "date": "2026-12-10",
+          "open": 25.3,
+          "high": 25.56,
+          "low": 24.83,
+          "close": 25.23
+        },
+        {
+          "date": "2026-12-11",
+          "open": 21.67,
+          "high": 22.99,
+          "low": 20.75,
+          "close": 20.8
         }
       ],
       "last_bar_date": "2026-12-11"
@@ -1919,6 +2759,510 @@
       "last_bar_date": "2026-12-14"
     },
     {
+      "ticker": "SMCI",
+      "name": "SMCI",
+      "exchange": "US",
+      "exchange_name": "United States",
+      "currency": "USD",
+      "source": "twelvedata",
+      "sector": "Electronic Technology",
+      "market_cap": 14226126875.26,
+      "market_cap_currency": "USD",
+      "cap_type": "Large",
+      "dividend_yield_pct": null,
+      "dividend_payer": null,
+      "price": 21.58,
+      "atr_14": 2.068172,
+      "atr_pct": 9.5837,
+      "avg_intraday_range": 1.558571,
+      "est_harvest_60": 0.935143,
+      "intraday_ratio": 0.7536,
+      "range_cv": 0.3181,
+      "adx_14": 27.656,
+      "avg_turnover": 897266033.27,
+      "score": 79.8,
+      "grade": "B",
+      "history_20d": [
+        {
+          "date": "2026-11-13",
+          "open": 27.09,
+          "high": 27.3,
+          "low": 25.89,
+          "close": 26.87
+        },
+        {
+          "date": "2026-11-16",
+          "open": 25.55,
+          "high": 25.87,
+          "low": 24.93,
+          "close": 25.030001
+        },
+        {
+          "date": "2026-11-17",
+          "open": 25.34,
+          "high": 25.35,
+          "low": 23.29,
+          "close": 24.14
+        },
+        {
+          "date": "2026-11-18",
+          "open": 24.65,
+          "high": 24.98,
+          "low": 23.76,
+          "close": 24.37
+        },
+        {
+          "date": "2026-11-19",
+          "open": 25.3,
+          "high": 25.82,
+          "low": 23.71,
+          "close": 23.84
+        },
+        {
+          "date": "2026-11-20",
+          "open": 23.1,
+          "high": 23.52,
+          "low": 21.47,
+          "close": 21.65
+        },
+        {
+          "date": "2026-11-23",
+          "open": 26.27,
+          "high": 26.37,
+          "low": 24.15,
+          "close": 24.53
+        },
+        {
+          "date": "2026-11-24",
+          "open": 23.76,
+          "high": 23.86,
+          "low": 22.15,
+          "close": 22.62
+        },
+        {
+          "date": "2026-11-25",
+          "open": 21.31,
+          "high": 23.35,
+          "low": 21.02,
+          "close": 23.31
+        },
+        {
+          "date": "2026-11-27",
+          "open": 24.14,
+          "high": 24.19,
+          "low": 22.91,
+          "close": 23.76
+        },
+        {
+          "date": "2026-11-30",
+          "open": 24.24,
+          "high": 24.37,
+          "low": 23.49,
+          "close": 23.78
+        },
+        {
+          "date": "2026-12-01",
+          "open": 24.39,
+          "high": 25.84,
+          "low": 24.28,
+          "close": 25.63
+        },
+        {
+          "date": "2026-12-02",
+          "open": 24.97,
+          "high": 25.97,
+          "low": 24.86,
+          "close": 25.58
+        },
+        {
+          "date": "2026-12-03",
+          "open": 25.97,
+          "high": 26.74,
+          "low": 25.38,
+          "close": 25.93
+        },
+        {
+          "date": "2026-12-04",
+          "open": 24.7,
+          "high": 25.07,
+          "low": 23.73,
+          "close": 24.53
+        },
+        {
+          "date": "2026-12-07",
+          "open": 23.59,
+          "high": 23.59,
+          "low": 22.74,
+          "close": 23.08
+        },
+        {
+          "date": "2026-12-08",
+          "open": 23.26,
+          "high": 23.29,
+          "low": 20.76,
+          "close": 22.34
+        },
+        {
+          "date": "2026-12-09",
+          "open": 22.66,
+          "high": 24.059999,
+          "low": 22.61,
+          "close": 23.87
+        },
+        {
+          "date": "2026-12-10",
+          "open": 23.34,
+          "high": 24.09,
+          "low": 22.040001,
+          "close": 22.37
+        },
+        {
+          "date": "2026-12-11",
+          "open": 22.32,
+          "high": 22.49,
+          "low": 21.34,
+          "close": 21.58
+        }
+      ],
+      "last_bar_date": "2026-12-11"
+    },
+    {
+      "ticker": "CMCSA",
+      "name": "CMCSA",
+      "exchange": "US",
+      "exchange_name": "United States",
+      "currency": "USD",
+      "source": "twelvedata",
+      "sector": "Consumer Services",
+      "market_cap": 93675550928.95,
+      "market_cap_currency": "USD",
+      "cap_type": "Large",
+      "dividend_yield_pct": null,
+      "dividend_payer": null,
+      "price": 26.38,
+      "atr_14": 0.848847,
+      "atr_pct": 3.2178,
+      "avg_intraday_range": 0.783572,
+      "est_harvest_60": 0.470143,
+      "intraday_ratio": 0.9231,
+      "range_cv": 0.4119,
+      "adx_14": 30.843,
+      "avg_turnover": 768769693.1,
+      "score": 79.0,
+      "grade": "B",
+      "history_20d": [
+        {
+          "date": "2026-11-13",
+          "open": 24.97,
+          "high": 25.42,
+          "low": 24.85,
+          "close": 25.16
+        },
+        {
+          "date": "2026-11-16",
+          "open": 25.48,
+          "high": 25.81,
+          "low": 25.32,
+          "close": 25.6
+        },
+        {
+          "date": "2026-11-17",
+          "open": 25.44,
+          "high": 25.84,
+          "low": 25.31,
+          "close": 25.31
+        },
+        {
+          "date": "2026-11-18",
+          "open": 25.17,
+          "high": 25.53,
+          "low": 24.99,
+          "close": 25.24
+        },
+        {
+          "date": "2026-11-19",
+          "open": 25.1,
+          "high": 25.1,
+          "low": 24.71,
+          "close": 24.86
+        },
+        {
+          "date": "2026-11-20",
+          "open": 25.14,
+          "high": 25.49,
+          "low": 24.84,
+          "close": 24.9
+        },
+        {
+          "date": "2026-11-23",
+          "open": 24.59,
+          "high": 24.85,
+          "low": 24.29,
+          "close": 24.72
+        },
+        {
+          "date": "2026-11-24",
+          "open": 24.86,
+          "high": 25.64,
+          "low": 24.68,
+          "close": 25.38
+        },
+        {
+          "date": "2026-11-25",
+          "open": 25.44,
+          "high": 26.040001,
+          "low": 25.31,
+          "close": 25.73
+        },
+        {
+          "date": "2026-11-27",
+          "open": 25.73,
+          "high": 26.19,
+          "low": 25.73,
+          "close": 26.08
+        },
+        {
+          "date": "2026-11-30",
+          "open": 26.0,
+          "high": 26.0,
+          "low": 25.33,
+          "close": 25.6
+        },
+        {
+          "date": "2026-12-01",
+          "open": 25.45,
+          "high": 25.69,
+          "low": 25.22,
+          "close": 25.35
+        },
+        {
+          "date": "2026-12-02",
+          "open": 25.57,
+          "high": 25.58,
+          "low": 25.13,
+          "close": 25.29
+        },
+        {
+          "date": "2026-12-03",
+          "open": 24.78,
+          "high": 24.95,
+          "low": 24.65,
+          "close": 24.91
+        },
+        {
+          "date": "2026-12-04",
+          "open": 25.3,
+          "high": 25.75,
+          "low": 24.41,
+          "close": 24.45
+        },
+        {
+          "date": "2026-12-07",
+          "open": 24.76,
+          "high": 25.49,
+          "low": 24.36,
+          "close": 25.16
+        },
+        {
+          "date": "2026-12-08",
+          "open": 26.19,
+          "high": 27.43,
+          "low": 26.12,
+          "close": 27.31
+        },
+        {
+          "date": "2026-12-09",
+          "open": 27.35,
+          "high": 27.69,
+          "low": 26.83,
+          "close": 27.17
+        },
+        {
+          "date": "2026-12-10",
+          "open": 27.12,
+          "high": 27.14,
+          "low": 26.19,
+          "close": 26.28
+        },
+        {
+          "date": "2026-12-11",
+          "open": 26.23,
+          "high": 26.91,
+          "low": 26.13,
+          "close": 26.38
+        }
+      ],
+      "last_bar_date": "2026-12-11"
+    },
+    {
+      "ticker": "SOFI",
+      "name": "SOFI",
+      "exchange": "US",
+      "exchange_name": "United States",
+      "currency": "USD",
+      "source": "twelvedata",
+      "sector": "Finance",
+      "market_cap": 16534486886.34,
+      "market_cap_currency": "USD",
+      "cap_type": "Large",
+      "dividend_yield_pct": null,
+      "dividend_payer": null,
+      "price": 12.74,
+      "atr_14": 0.681297,
+      "atr_pct": 5.3477,
+      "avg_intraday_range": 0.574714,
+      "est_harvest_60": 0.344829,
+      "intraday_ratio": 0.8436,
+      "range_cv": 0.407,
+      "adx_14": 29.371,
+      "avg_turnover": 707471864.7,
+      "score": 79.0,
+      "grade": "B",
+      "history_20d": [
+        {
+          "date": "2026-11-13",
+          "open": 15.675,
+          "high": 15.75,
+          "low": 15.08,
+          "close": 15.42
+        },
+        {
+          "date": "2026-11-16",
+          "open": 15.11,
+          "high": 15.24,
+          "low": 14.66,
+          "close": 14.85
+        },
+        {
+          "date": "2026-11-17",
+          "open": 14.835,
+          "high": 14.897,
+          "low": 14.08,
+          "close": 14.28
+        },
+        {
+          "date": "2026-11-18",
+          "open": 14.345,
+          "high": 14.47,
+          "low": 14.07,
+          "close": 14.11
+        },
+        {
+          "date": "2026-11-19",
+          "open": 14.28,
+          "high": 14.37,
+          "low": 13.52,
+          "close": 13.53
+        },
+        {
+          "date": "2026-11-20",
+          "open": 13.22,
+          "high": 13.59,
+          "low": 12.41,
+          "close": 12.48
+        },
+        {
+          "date": "2026-11-23",
+          "open": 13.71,
+          "high": 13.73,
+          "low": 13.05,
+          "close": 13.09
+        },
+        {
+          "date": "2026-11-24",
+          "open": 12.94,
+          "high": 13.19,
+          "low": 12.63,
+          "close": 12.86
+        },
+        {
+          "date": "2026-11-25",
+          "open": 12.38,
+          "high": 13.19,
+          "low": 11.95,
+          "close": 13.07
+        },
+        {
+          "date": "2026-11-27",
+          "open": 13.55,
+          "high": 13.56,
+          "low": 13.104,
+          "close": 13.37
+        },
+        {
+          "date": "2026-11-30",
+          "open": 13.34,
+          "high": 13.57,
+          "low": 13.16,
+          "close": 13.48
+        },
+        {
+          "date": "2026-12-01",
+          "open": 13.665,
+          "high": 14.09,
+          "low": 13.58,
+          "close": 13.85
+        },
+        {
+          "date": "2026-12-02",
+          "open": 13.73,
+          "high": 14.065,
+          "low": 13.665,
+          "close": 13.78
+        },
+        {
+          "date": "2026-12-03",
+          "open": 13.37,
+          "high": 13.71,
+          "low": 13.32,
+          "close": 13.48
+        },
+        {
+          "date": "2026-12-04",
+          "open": 13.3,
+          "high": 13.505,
+          "low": 12.86,
+          "close": 12.94
+        },
+        {
+          "date": "2026-12-07",
+          "open": 12.73,
+          "high": 12.88,
+          "low": 12.61,
+          "close": 12.69
+        },
+        {
+          "date": "2026-12-08",
+          "open": 12.77,
+          "high": 13.125,
+          "low": 12.655,
+          "close": 13.08
+        },
+        {
+          "date": "2026-12-09",
+          "open": 13.19,
+          "high": 13.49,
+          "low": 12.94,
+          "close": 13.33
+        },
+        {
+          "date": "2026-12-10",
+          "open": 13.41,
+          "high": 13.52,
+          "low": 12.57,
+          "close": 12.65
+        },
+        {
+          "date": "2026-12-11",
+          "open": 12.7,
+          "high": 13.045,
+          "low": 12.53,
+          "close": 12.74
+        }
+      ],
+      "last_bar_date": "2026-12-11"
+    },
+    {
       "ticker": "BBRI",
       "name": "BBRI",
       "exchange": "IDX",
@@ -2087,12 +3431,180 @@
       "last_bar_date": "2026-12-14"
     },
     {
+      "ticker": "PFE",
+      "name": "PFE",
+      "exchange": "US",
+      "exchange_name": "United States",
+      "currency": "USD",
+      "source": "twelvedata",
+      "sector": "Health Technology",
+      "market_cap": 158569920492.06,
+      "market_cap_currency": "USD",
+      "cap_type": "Large",
+      "dividend_yield_pct": null,
+      "dividend_payer": null,
+      "price": 27.82,
+      "atr_14": 0.631603,
+      "atr_pct": 2.2703,
+      "avg_intraday_range": 0.581429,
+      "est_harvest_60": 0.348857,
+      "intraday_ratio": 0.9206,
+      "range_cv": 0.3945,
+      "adx_14": 12.302,
+      "avg_turnover": 847807329.41,
+      "score": 78.4,
+      "grade": "B",
+      "history_20d": [
+        {
+          "date": "2026-11-13",
+          "open": 28.92,
+          "high": 28.99,
+          "low": 28.62,
+          "close": 28.89
+        },
+        {
+          "date": "2026-11-16",
+          "open": 29.23,
+          "high": 29.28,
+          "low": 28.81,
+          "close": 28.86
+        },
+        {
+          "date": "2026-11-17",
+          "open": 28.48,
+          "high": 28.67,
+          "low": 28.35,
+          "close": 28.47
+        },
+        {
+          "date": "2026-11-18",
+          "open": 28.059999,
+          "high": 28.54,
+          "low": 28.0,
+          "close": 28.059999
+        },
+        {
+          "date": "2026-11-19",
+          "open": 27.92,
+          "high": 27.99,
+          "low": 27.44,
+          "close": 27.54
+        },
+        {
+          "date": "2026-11-20",
+          "open": 27.8,
+          "high": 28.11,
+          "low": 27.35,
+          "close": 27.4
+        },
+        {
+          "date": "2026-11-23",
+          "open": 27.55,
+          "high": 27.68,
+          "low": 27.31,
+          "close": 27.4
+        },
+        {
+          "date": "2026-11-24",
+          "open": 27.49,
+          "high": 28.6,
+          "low": 27.38,
+          "close": 28.46
+        },
+        {
+          "date": "2026-11-25",
+          "open": 28.61,
+          "high": 28.67,
+          "low": 28.09,
+          "close": 28.46
+        },
+        {
+          "date": "2026-11-27",
+          "open": 28.41,
+          "high": 28.59,
+          "low": 28.33,
+          "close": 28.52
+        },
+        {
+          "date": "2026-11-30",
+          "open": 28.53,
+          "high": 28.68,
+          "low": 28.21,
+          "close": 28.59
+        },
+        {
+          "date": "2026-12-01",
+          "open": 28.58,
+          "high": 28.86,
+          "low": 28.21,
+          "close": 28.27
+        },
+        {
+          "date": "2026-12-02",
+          "open": 28.53,
+          "high": 28.92,
+          "low": 28.44,
+          "close": 28.61
+        },
+        {
+          "date": "2026-12-03",
+          "open": 28.56,
+          "high": 28.61,
+          "low": 28.049999,
+          "close": 28.32
+        },
+        {
+          "date": "2026-12-04",
+          "open": 28.56,
+          "high": 28.96,
+          "low": 28.5,
+          "close": 28.86
+        },
+        {
+          "date": "2026-12-07",
+          "open": 28.92,
+          "high": 29.07,
+          "low": 28.65,
+          "close": 28.92
+        },
+        {
+          "date": "2026-12-08",
+          "open": 28.84,
+          "high": 29.4,
+          "low": 28.7,
+          "close": 28.73
+        },
+        {
+          "date": "2026-12-09",
+          "open": 28.65,
+          "high": 28.81,
+          "low": 28.22,
+          "close": 28.37
+        },
+        {
+          "date": "2026-12-10",
+          "open": 28.71,
+          "high": 28.98,
+          "low": 28.01,
+          "close": 28.049999
+        },
+        {
+          "date": "2026-12-11",
+          "open": 28.040001,
+          "high": 28.22,
+          "low": 27.81,
+          "close": 27.82
+        }
+      ],
+      "last_bar_date": "2026-12-11"
+    },
+    {
       "ticker": "NU",
       "name": "NU",
       "exchange": "US",
       "exchange_name": "United States",
       "currency": "USD",
-      "source": "yfinance",
+      "source": "twelvedata",
       "sector": "Finance",
       "market_cap": 61062300476.15,
       "market_cap_currency": "USD",
@@ -2100,15 +3612,15 @@
       "dividend_yield_pct": null,
       "dividend_payer": null,
       "price": 12.62,
-      "atr_14": 0.599865,
-      "atr_pct": 4.7533,
+      "atr_14": 0.599626,
+      "atr_pct": 4.7514,
       "avg_intraday_range": 0.440357,
       "est_harvest_60": 0.264214,
-      "intraday_ratio": 0.7341,
+      "intraday_ratio": 0.7344,
       "range_cv": 0.4617,
-      "adx_14": 15.856,
-      "avg_turnover": 842551990.11,
-      "score": 76.8,
+      "adx_14": 15.436,
+      "avg_turnover": 842551992.35,
+      "score": 76.9,
       "grade": "B",
       "history_20d": [
         {
@@ -2596,77 +4108,77 @@
       "exchange": "US",
       "exchange_name": "United States",
       "currency": "USD",
-      "source": "yfinance",
+      "source": "twelvedata",
       "sector": "Miscellaneous",
       "market_cap": null,
       "market_cap_currency": null,
       "cap_type": null,
       "dividend_yield_pct": null,
       "dividend_payer": null,
-      "price": 47.459999,
-      "atr_14": 3.668838,
-      "atr_pct": 7.7304,
+      "price": 47.46,
+      "atr_14": 3.671829,
+      "atr_pct": 7.7367,
       "avg_intraday_range": 2.957857,
       "est_harvest_60": 1.774714,
-      "intraday_ratio": 0.8062,
+      "intraday_ratio": 0.8056,
       "range_cv": 0.553,
-      "adx_14": 20.307,
-      "avg_turnover": 3133088875.79,
+      "adx_14": 20.082,
+      "avg_turnover": 3133088905.95,
       "score": 76.6,
       "grade": "B",
       "history_20d": [
         {
           "date": "2026-11-13",
           "open": 40.93,
-          "high": 43.939999,
-          "low": 40.900002,
-          "close": 42.459999
+          "high": 43.94,
+          "low": 40.9,
+          "close": 42.46
         },
         {
           "date": "2026-11-16",
           "open": 44.16,
-          "high": 46.119999,
-          "low": 43.950001,
-          "close": 45.900002
+          "high": 46.12,
+          "low": 43.95,
+          "close": 45.9
         },
         {
           "date": "2026-11-17",
-          "open": 45.630001,
+          "open": 45.63,
           "high": 49.049999,
-          "low": 45.580002,
-          "close": 46.950001
+          "low": 45.58,
+          "close": 46.95
         },
         {
           "date": "2026-11-18",
           "open": 46.029999,
-          "high": 47.759998,
-          "low": 45.669998,
-          "close": 46.349998
+          "high": 47.76,
+          "low": 45.67,
+          "close": 46.35
         },
         {
           "date": "2026-11-19",
-          "open": 43.950001,
+          "open": 43.95,
           "high": 49.59,
           "low": 43.07,
-          "close": 49.419998
+          "close": 49.42
         },
         {
           "date": "2026-11-20",
           "open": 50.93,
           "high": 58.43,
-          "low": 49.919998,
+          "low": 49.92,
           "close": 57.59
         },
         {
           "date": "2026-11-23",
-          "open": 44.459999,
-          "high": 48.439999,
+          "open": 44.46,
+          "high": 48.44,
           "low": 44.02,
-          "close": 45.939999
+          "close": 45.94
         },
         {
           "date": "2026-11-24",
-          "open": 48.240002,
+          "open": 48.24,
           "high": 50.09,
           "low": 47.48,
           "close": 48.66
@@ -2674,86 +4186,254 @@
         {
           "date": "2026-11-25",
           "open": 53.48,
-          "high": 55.619999,
-          "low": 49.400002,
-          "close": 49.599998
+          "high": 55.62,
+          "low": 49.4,
+          "close": 49.6
         },
         {
           "date": "2026-11-27",
           "open": 46.93,
           "high": 49.029999,
-          "low": 45.610001,
-          "close": 45.759998
+          "low": 45.61,
+          "close": 45.76
         },
         {
           "date": "2026-11-30",
-          "open": 44.689999,
-          "high": 45.200001,
+          "open": 44.69,
+          "high": 45.2,
           "low": 43.43,
           "close": 44.23
         },
         {
           "date": "2026-12-01",
-          "open": 43.560001,
+          "open": 43.56,
           "high": 43.93,
-          "low": 41.619999,
-          "close": 41.869999
+          "low": 41.62,
+          "close": 41.87
         },
         {
           "date": "2026-12-02",
-          "open": 42.700001,
+          "open": 42.7,
           "high": 43.34,
-          "low": 41.919998,
-          "close": 42.549999
+          "low": 41.92,
+          "close": 42.55
         },
         {
           "date": "2026-12-03",
           "open": 43.099998,
-          "high": 43.110001,
-          "low": 40.799999,
-          "close": 41.400002
+          "high": 43.11,
+          "low": 40.8,
+          "close": 41.4
         },
         {
           "date": "2026-12-04",
-          "open": 43.580002,
-          "high": 45.209999,
+          "open": 43.58,
+          "high": 45.21,
           "low": 43.0,
-          "close": 44.740002
+          "close": 44.74
         },
         {
           "date": "2026-12-07",
-          "open": 46.369999,
+          "open": 46.37,
           "high": 47.48,
-          "low": 45.970001,
-          "close": 46.919998
+          "low": 45.97,
+          "close": 46.92
         },
         {
           "date": "2026-12-08",
-          "open": 46.470001,
-          "high": 46.959999,
+          "open": 46.47,
+          "high": 46.96,
           "low": 45.16,
-          "close": 45.700001
+          "close": 45.7
         },
         {
           "date": "2026-12-09",
-          "open": 46.360001,
-          "high": 47.470001,
-          "low": 44.509998,
-          "close": 44.849998
+          "open": 46.36,
+          "high": 47.47,
+          "low": 44.51,
+          "close": 44.85
         },
         {
           "date": "2026-12-10",
           "open": 46.34,
-          "high": 49.400002,
-          "low": 44.119999,
-          "close": 49.200001
+          "high": 49.4,
+          "low": 44.12,
+          "close": 49.2
         },
         {
           "date": "2026-12-11",
           "open": 49.040001,
-          "high": 49.509998,
+          "high": 49.51,
           "low": 46.34,
-          "close": 47.459999
+          "close": 47.46
+        }
+      ],
+      "last_bar_date": "2026-12-11"
+    },
+    {
+      "ticker": "XLB",
+      "name": "XLB",
+      "exchange": "US",
+      "exchange_name": "United States",
+      "currency": "USD",
+      "source": "yfinance",
+      "sector": "Miscellaneous",
+      "market_cap": null,
+      "market_cap_currency": null,
+      "cap_type": null,
+      "dividend_yield_pct": null,
+      "dividend_payer": null,
+      "price": 49.860001,
+      "atr_14": 1.047878,
+      "atr_pct": 2.1016,
+      "avg_intraday_range": 0.941429,
+      "est_harvest_60": 0.564857,
+      "intraday_ratio": 0.8984,
+      "range_cv": 0.4041,
+      "adx_14": 18.582,
+      "avg_turnover": 632446618.46,
+      "score": 76.3,
+      "grade": "B",
+      "history_20d": [
+        {
+          "date": "2026-11-13",
+          "open": 52.68,
+          "high": 52.68,
+          "low": 51.950001,
+          "close": 52.23
+        },
+        {
+          "date": "2026-11-16",
+          "open": 52.220001,
+          "high": 52.299999,
+          "low": 51.349998,
+          "close": 51.470001
+        },
+        {
+          "date": "2026-11-17",
+          "open": 51.32,
+          "high": 52.049999,
+          "low": 50.759998,
+          "close": 50.84
+        },
+        {
+          "date": "2026-11-18",
+          "open": 50.299999,
+          "high": 50.73,
+          "low": 50.119999,
+          "close": 50.459999
+        },
+        {
+          "date": "2026-11-19",
+          "open": 50.299999,
+          "high": 50.349998,
+          "low": 49.32,
+          "close": 49.419998
+        },
+        {
+          "date": "2026-11-20",
+          "open": 49.419998,
+          "high": 49.959999,
+          "low": 48.209999,
+          "close": 48.34
+        },
+        {
+          "date": "2026-11-23",
+          "open": 49.619999,
+          "high": 49.959999,
+          "low": 49.009998,
+          "close": 49.900002
+        },
+        {
+          "date": "2026-11-24",
+          "open": 49.439999,
+          "high": 50.290001,
+          "low": 49.360001,
+          "close": 50.169998
+        },
+        {
+          "date": "2026-11-25",
+          "open": 49.73,
+          "high": 51.470001,
+          "low": 49.48,
+          "close": 51.209999
+        },
+        {
+          "date": "2026-11-27",
+          "open": 51.75,
+          "high": 52.189999,
+          "low": 51.57,
+          "close": 52.150002
+        },
+        {
+          "date": "2026-11-30",
+          "open": 52.200001,
+          "high": 52.200001,
+          "low": 51.810001,
+          "close": 51.84
+        },
+        {
+          "date": "2026-12-01",
+          "open": 51.860001,
+          "high": 52.029999,
+          "low": 51.34,
+          "close": 51.700001
+        },
+        {
+          "date": "2026-12-02",
+          "open": 51.919998,
+          "high": 52.049999,
+          "low": 51.459999,
+          "close": 51.560001
+        },
+        {
+          "date": "2026-12-03",
+          "open": 51.529999,
+          "high": 52.25,
+          "low": 51.41,
+          "close": 52.200001
+        },
+        {
+          "date": "2026-12-04",
+          "open": 52.450001,
+          "high": 52.959999,
+          "low": 52.330002,
+          "close": 52.59
+        },
+        {
+          "date": "2026-12-07",
+          "open": 52.549999,
+          "high": 52.790001,
+          "low": 51.639999,
+          "close": 51.720001
+        },
+        {
+          "date": "2026-12-08",
+          "open": 51.73,
+          "high": 51.889999,
+          "low": 50.84,
+          "close": 51.130001
+        },
+        {
+          "date": "2026-12-09",
+          "open": 51.23,
+          "high": 51.900002,
+          "low": 50.869999,
+          "close": 51.779999
+        },
+        {
+          "date": "2026-12-10",
+          "open": 51.130001,
+          "high": 51.220001,
+          "low": 49.709999,
+          "close": 49.75
+        },
+        {
+          "date": "2026-12-11",
+          "open": 49.970001,
+          "high": 50.630001,
+          "low": 49.82,
+          "close": 49.860001
         }
       ],
       "last_bar_date": "2026-12-11"
@@ -3100,7 +4780,7 @@
       "exchange": "US",
       "exchange_name": "United States",
       "currency": "USD",
-      "source": "yfinance",
+      "source": "twelvedata",
       "sector": "Finance",
       "market_cap": 25474494224.8,
       "market_cap_currency": "USD",
@@ -3108,15 +4788,15 @@
       "dividend_yield_pct": null,
       "dividend_payer": null,
       "price": 12.64,
-      "atr_14": 0.437362,
-      "atr_pct": 3.4601,
+      "atr_14": 0.437573,
+      "atr_pct": 3.4618,
       "avg_intraday_range": 0.367143,
       "est_harvest_60": 0.220286,
-      "intraday_ratio": 0.8394,
+      "intraday_ratio": 0.839,
       "range_cv": 0.4038,
-      "adx_14": 33.516,
-      "avg_turnover": 352503762.31,
-      "score": 75.7,
+      "adx_14": 32.995,
+      "avg_turnover": 352503760.7,
+      "score": 76.0,
       "grade": "B",
       "history_20d": [
         {
@@ -3268,7 +4948,7 @@
       "exchange": "US",
       "exchange_name": "United States",
       "currency": "USD",
-      "source": "yfinance",
+      "source": "twelvedata",
       "sector": "Miscellaneous",
       "market_cap": null,
       "market_cap_currency": null,
@@ -3276,20 +4956,20 @@
       "dividend_yield_pct": null,
       "dividend_payer": null,
       "price": 13.68,
-      "atr_14": 2.461985,
-      "atr_pct": 17.997,
+      "atr_14": 2.466907,
+      "atr_pct": 18.0329,
       "avg_intraday_range": 1.664071,
       "est_harvest_60": 0.998443,
-      "intraday_ratio": 0.6759,
+      "intraday_ratio": 0.6746,
       "range_cv": 0.3398,
-      "adx_14": 29.015,
-      "avg_turnover": 586993296.8,
-      "score": 75.5,
+      "adx_14": 28.34,
+      "avg_turnover": 586993293.2,
+      "score": 75.9,
       "grade": "B",
       "history_20d": [
         {
           "date": "2026-11-13",
-          "open": 17.379999,
+          "open": 17.38,
           "high": 17.99,
           "low": 15.91,
           "close": 17.18
@@ -3318,7 +4998,7 @@
         {
           "date": "2026-11-19",
           "open": 15.36,
-          "high": 16.139999,
+          "high": 16.14,
           "low": 13.34,
           "close": 13.37
         },
@@ -3767,6 +5447,174 @@
       "last_bar_date": "2026-12-14"
     },
     {
+      "ticker": "CHWY",
+      "name": "CHWY",
+      "exchange": "US",
+      "exchange_name": "United States",
+      "currency": "USD",
+      "source": "twelvedata",
+      "sector": "Retail Trade",
+      "market_cap": 10496387845.24,
+      "market_cap_currency": "USD",
+      "cap_type": "Large",
+      "dividend_yield_pct": null,
+      "dividend_payer": null,
+      "price": 26.72,
+      "atr_14": 1.342106,
+      "atr_pct": 5.0229,
+      "avg_intraday_range": 1.072071,
+      "est_harvest_60": 0.643243,
+      "intraday_ratio": 0.7988,
+      "range_cv": 0.6297,
+      "adx_14": 24.346,
+      "avg_turnover": 248748986.35,
+      "score": 74.1,
+      "grade": "B",
+      "history_20d": [
+        {
+          "date": "2026-11-13",
+          "open": 22.49,
+          "high": 22.69,
+          "low": 22.265,
+          "close": 22.52
+        },
+        {
+          "date": "2026-11-16",
+          "open": 22.46,
+          "high": 22.51,
+          "low": 21.555,
+          "close": 21.62
+        },
+        {
+          "date": "2026-11-17",
+          "open": 21.33,
+          "high": 21.44,
+          "low": 20.29,
+          "close": 20.42
+        },
+        {
+          "date": "2026-11-18",
+          "open": 20.38,
+          "high": 20.97,
+          "low": 20.251,
+          "close": 20.7
+        },
+        {
+          "date": "2026-11-19",
+          "open": 20.61,
+          "high": 20.7,
+          "low": 20.13,
+          "close": 20.37
+        },
+        {
+          "date": "2026-11-20",
+          "open": 20.27,
+          "high": 20.61,
+          "low": 19.425,
+          "close": 19.5
+        },
+        {
+          "date": "2026-11-23",
+          "open": 20.0,
+          "high": 20.0,
+          "low": 19.58,
+          "close": 19.71
+        },
+        {
+          "date": "2026-11-24",
+          "open": 19.635,
+          "high": 20.02,
+          "low": 19.48,
+          "close": 19.52
+        },
+        {
+          "date": "2026-11-25",
+          "open": 19.5,
+          "high": 20.56,
+          "low": 19.16,
+          "close": 20.47
+        },
+        {
+          "date": "2026-11-27",
+          "open": 20.23,
+          "high": 20.6,
+          "low": 20.18,
+          "close": 20.37
+        },
+        {
+          "date": "2026-11-30",
+          "open": 20.38,
+          "high": 20.525,
+          "low": 19.8,
+          "close": 19.94
+        },
+        {
+          "date": "2026-12-01",
+          "open": 19.57,
+          "high": 20.3,
+          "low": 19.416,
+          "close": 19.42
+        },
+        {
+          "date": "2026-12-02",
+          "open": 19.5,
+          "high": 19.82,
+          "low": 19.42,
+          "close": 19.8
+        },
+        {
+          "date": "2026-12-03",
+          "open": 19.82,
+          "high": 20.73,
+          "low": 19.45,
+          "close": 20.43
+        },
+        {
+          "date": "2026-12-04",
+          "open": 20.47,
+          "high": 20.87,
+          "low": 19.95,
+          "close": 20.21
+        },
+        {
+          "date": "2026-12-07",
+          "open": 20.4,
+          "high": 20.93,
+          "low": 20.25,
+          "close": 20.4
+        },
+        {
+          "date": "2026-12-08",
+          "open": 20.39,
+          "high": 20.91,
+          "low": 20.18,
+          "close": 20.57
+        },
+        {
+          "date": "2026-12-09",
+          "open": 24.7,
+          "high": 27.25,
+          "low": 24.4,
+          "close": 26.38
+        },
+        {
+          "date": "2026-12-10",
+          "open": 26.6,
+          "high": 26.88,
+          "low": 25.53,
+          "close": 25.78
+        },
+        {
+          "date": "2026-12-11",
+          "open": 25.13,
+          "high": 27.21,
+          "low": 24.8,
+          "close": 26.72
+        }
+      ],
+      "last_bar_date": "2026-12-11"
+    },
+    {
       "ticker": "5347",
       "name": "5347",
       "exchange": "KLSE",
@@ -4103,8 +5951,176 @@
       "last_bar_date": "2026-12-11"
     },
     {
-      "ticker": "TQQQ",
-      "name": "TQQQ",
+      "ticker": "VALE",
+      "name": "VALE",
+      "exchange": "US",
+      "exchange_name": "United States",
+      "currency": "USD",
+      "source": "twelvedata",
+      "sector": "Non-Energy Minerals",
+      "market_cap": 39437489385.0,
+      "market_cap_currency": "USD",
+      "cap_type": "Large",
+      "dividend_yield_pct": null,
+      "dividend_payer": null,
+      "price": 10.08,
+      "atr_14": 0.345572,
+      "atr_pct": 3.4283,
+      "avg_intraday_range": 0.283571,
+      "est_harvest_60": 0.170143,
+      "intraday_ratio": 0.8206,
+      "range_cv": 0.4129,
+      "adx_14": 36.162,
+      "avg_turnover": 336395206.9,
+      "score": 72.6,
+      "grade": "B",
+      "history_20d": [
+        {
+          "date": "2026-11-13",
+          "open": 11.26,
+          "high": 11.29,
+          "low": 11.17,
+          "close": 11.22
+        },
+        {
+          "date": "2026-11-16",
+          "open": 10.83,
+          "high": 10.87,
+          "low": 10.46,
+          "close": 10.46
+        },
+        {
+          "date": "2026-11-17",
+          "open": 10.54,
+          "high": 10.62,
+          "low": 10.41,
+          "close": 10.42
+        },
+        {
+          "date": "2026-11-18",
+          "open": 10.27,
+          "high": 10.3,
+          "low": 10.04,
+          "close": 10.04
+        },
+        {
+          "date": "2026-11-19",
+          "open": 10.11,
+          "high": 10.11,
+          "low": 9.8,
+          "close": 9.83
+        },
+        {
+          "date": "2026-11-20",
+          "open": 9.72,
+          "high": 9.91,
+          "low": 9.46,
+          "close": 9.49
+        },
+        {
+          "date": "2026-11-23",
+          "open": 9.84,
+          "high": 9.94,
+          "low": 9.72,
+          "close": 9.8
+        },
+        {
+          "date": "2026-11-24",
+          "open": 9.67,
+          "high": 9.76,
+          "low": 9.31,
+          "close": 9.37
+        },
+        {
+          "date": "2026-11-25",
+          "open": 9.32,
+          "high": 9.86,
+          "low": 9.26,
+          "close": 9.81
+        },
+        {
+          "date": "2026-11-27",
+          "open": 10.55,
+          "high": 10.56,
+          "low": 10.22,
+          "close": 10.27
+        },
+        {
+          "date": "2026-11-30",
+          "open": 10.33,
+          "high": 10.38,
+          "low": 10.25,
+          "close": 10.33
+        },
+        {
+          "date": "2026-12-01",
+          "open": 10.35,
+          "high": 10.4,
+          "low": 10.16,
+          "close": 10.17
+        },
+        {
+          "date": "2026-12-02",
+          "open": 10.24,
+          "high": 10.29,
+          "low": 10.14,
+          "close": 10.2
+        },
+        {
+          "date": "2026-12-03",
+          "open": 10.34,
+          "high": 10.37,
+          "low": 10.11,
+          "close": 10.23
+        },
+        {
+          "date": "2026-12-04",
+          "open": 10.18,
+          "high": 10.3,
+          "low": 10.13,
+          "close": 10.23
+        },
+        {
+          "date": "2026-12-07",
+          "open": 10.26,
+          "high": 10.37,
+          "low": 10.1,
+          "close": 10.22
+        },
+        {
+          "date": "2026-12-08",
+          "open": 10.15,
+          "high": 10.24,
+          "low": 10.01,
+          "close": 10.21
+        },
+        {
+          "date": "2026-12-09",
+          "open": 10.23,
+          "high": 10.33,
+          "low": 10.05,
+          "close": 10.26
+        },
+        {
+          "date": "2026-12-10",
+          "open": 10.16,
+          "high": 10.17,
+          "low": 9.8,
+          "close": 9.94
+        },
+        {
+          "date": "2026-12-11",
+          "open": 10.01,
+          "high": 10.27,
+          "low": 10.01,
+          "close": 10.08
+        }
+      ],
+      "last_bar_date": "2026-12-11"
+    },
+    {
+      "ticker": "SLV",
+      "name": "SLV",
       "exchange": "US",
       "exchange_name": "United States",
       "currency": "USD",
@@ -4115,157 +6131,493 @@
       "cap_type": null,
       "dividend_yield_pct": null,
       "dividend_payer": null,
-      "price": 45.919998,
-      "atr_14": 4.119649,
-      "atr_pct": 8.9714,
-      "avg_intraday_range": 3.017142,
-      "est_harvest_60": 1.810285,
-      "intraday_ratio": 0.7324,
-      "range_cv": 0.5112,
-      "adx_14": 30.209,
-      "avg_turnover": 5717508049.69,
-      "score": 71.4,
+      "price": 39.32,
+      "atr_14": 1.730173,
+      "atr_pct": 4.4002,
+      "avg_intraday_range": 1.222143,
+      "est_harvest_60": 0.733286,
+      "intraday_ratio": 0.7064,
+      "range_cv": 0.4634,
+      "adx_14": 29.778,
+      "avg_turnover": 1044584623.37,
+      "score": 72.2,
       "grade": "B",
       "history_20d": [
         {
           "date": "2026-11-13",
-          "open": 59.919998,
-          "high": 59.970001,
+          "open": 44.779999,
+          "high": 45.18,
+          "low": 43.970001,
+          "close": 44.130001
+        },
+        {
+          "date": "2026-11-16",
+          "open": 42.59,
+          "high": 42.919998,
+          "low": 42.009998,
+          "close": 42.389999
+        },
+        {
+          "date": "2026-11-17",
+          "open": 42.880001,
+          "high": 43.299999,
+          "low": 42.470001,
+          "close": 42.639999
+        },
+        {
+          "date": "2026-11-18",
+          "open": 41.23,
+          "high": 41.25,
+          "low": 40.400002,
+          "close": 40.700001
+        },
+        {
+          "date": "2026-11-19",
+          "open": 40.790001,
+          "high": 41.099998,
+          "low": 39.59,
+          "close": 39.639999
+        },
+        {
+          "date": "2026-11-20",
+          "open": 37.970001,
+          "high": 38.48,
+          "low": 36.810001,
+          "close": 36.970001
+        },
+        {
+          "date": "2026-11-23",
+          "open": 39.860001,
+          "high": 39.91,
+          "low": 38.779999,
+          "close": 38.91
+        },
+        {
+          "date": "2026-11-24",
+          "open": 38.169998,
+          "high": 38.310001,
+          "low": 36.709999,
+          "close": 36.84
+        },
+        {
+          "date": "2026-11-25",
+          "open": 35.240002,
+          "high": 37.189999,
+          "low": 34.48,
+          "close": 37.099998
+        },
+        {
+          "date": "2026-11-27",
+          "open": 39.57,
+          "high": 39.66,
+          "low": 38.919998,
+          "close": 39.400002
+        },
+        {
+          "date": "2026-11-30",
+          "open": 38.599998,
+          "high": 39.119999,
+          "low": 38.580002,
+          "close": 38.799999
+        },
+        {
+          "date": "2026-12-01",
+          "open": 39.330002,
+          "high": 39.650002,
+          "low": 38.82,
+          "close": 39.02
+        },
+        {
+          "date": "2026-12-02",
+          "open": 39.990002,
+          "high": 40.549999,
+          "low": 39.709999,
+          "close": 40.25
+        },
+        {
+          "date": "2026-12-03",
+          "open": 41.57,
+          "high": 42.240002,
+          "low": 41.48,
+          "close": 41.529999
+        },
+        {
+          "date": "2026-12-04",
+          "open": 40.82,
+          "high": 41.93,
+          "low": 40.66,
+          "close": 41.720001
+        },
+        {
+          "date": "2026-12-07",
+          "open": 40.669998,
+          "high": 41.119999,
+          "low": 40.279999,
+          "close": 40.889999
+        },
+        {
+          "date": "2026-12-08",
+          "open": 40.869999,
+          "high": 41.240002,
+          "low": 40.529999,
+          "close": 40.720001
+        },
+        {
+          "date": "2026-12-09",
+          "open": 41.360001,
+          "high": 42.549999,
+          "low": 40.290001,
+          "close": 42.509998
+        },
+        {
+          "date": "2026-12-10",
+          "open": 40.93,
+          "high": 41.139999,
+          "low": 39.25,
+          "close": 39.27
+        },
+        {
+          "date": "2026-12-11",
+          "open": 39.310001,
+          "high": 39.5,
+          "low": 38.509998,
+          "close": 39.32
+        }
+      ],
+      "last_bar_date": "2026-12-11"
+    },
+    {
+      "ticker": "TQQQ",
+      "name": "TQQQ",
+      "exchange": "US",
+      "exchange_name": "United States",
+      "currency": "USD",
+      "source": "twelvedata",
+      "sector": "Miscellaneous",
+      "market_cap": null,
+      "market_cap_currency": null,
+      "cap_type": null,
+      "dividend_yield_pct": null,
+      "dividend_payer": null,
+      "price": 45.92,
+      "atr_14": 4.124009,
+      "atr_pct": 8.9809,
+      "avg_intraday_range": 3.017143,
+      "est_harvest_60": 1.810286,
+      "intraday_ratio": 0.7316,
+      "range_cv": 0.5112,
+      "adx_14": 29.953,
+      "avg_turnover": 5717508078.95,
+      "score": 71.6,
+      "grade": "B",
+      "history_20d": [
+        {
+          "date": "2026-11-13",
+          "open": 59.92,
+          "high": 59.97,
           "low": 55.52,
           "close": 57.68
         },
         {
           "date": "2026-11-16",
-          "open": 55.389999,
-          "high": 55.669998,
-          "low": 52.720001,
+          "open": 55.39,
+          "high": 55.67,
+          "low": 52.72,
           "close": 53.029999
         },
         {
           "date": "2026-11-17",
-          "open": 53.330002,
-          "high": 53.389999,
-          "low": 49.380001,
-          "close": 51.810001
+          "open": 53.33,
+          "high": 53.39,
+          "low": 49.38,
+          "close": 51.81
         },
         {
           "date": "2026-11-18",
-          "open": 52.810001,
-          "high": 53.220001,
+          "open": 52.81,
+          "high": 53.22,
           "low": 50.91,
-          "close": 52.439999
+          "close": 52.44
         },
         {
           "date": "2026-11-19",
-          "open": 55.200001,
-          "high": 56.189999,
-          "low": 48.810001,
+          "open": 55.2,
+          "high": 56.19,
+          "low": 48.81,
           "close": 49.009998
         },
         {
           "date": "2026-11-20",
-          "open": 47.529999,
-          "high": 48.529999,
-          "low": 40.119999,
-          "close": 41.200001
+          "open": 47.53,
+          "high": 48.53,
+          "low": 40.12,
+          "close": 41.2
         },
         {
           "date": "2026-11-23",
-          "open": 50.139999,
-          "high": 50.439999,
-          "low": 47.310001,
+          "open": 50.14,
+          "high": 50.44,
+          "low": 47.31,
           "close": 49.099998
         },
         {
           "date": "2026-11-24",
-          "open": 46.610001,
+          "open": 46.61,
           "high": 47.41,
-          "low": 44.610001,
-          "close": 46.189999
+          "low": 44.61,
+          "close": 46.19
         },
         {
           "date": "2026-11-25",
-          "open": 41.610001,
+          "open": 41.61,
           "high": 45.48,
           "low": 39.59,
-          "close": 45.279999
+          "close": 45.28
         },
         {
           "date": "2026-11-27",
-          "open": 47.740002,
+          "open": 47.74,
           "high": 48.93,
-          "low": 45.810001,
-          "close": 48.849998
+          "low": 45.81,
+          "close": 48.85
         },
         {
           "date": "2026-11-30",
-          "open": 49.959999,
-          "high": 51.299999,
-          "low": 49.400002,
-          "close": 50.369999
+          "open": 49.96,
+          "high": 51.3,
+          "low": 49.4,
+          "close": 50.37
         },
         {
           "date": "2026-12-01",
-          "open": 51.200001,
+          "open": 51.2,
           "high": 53.41,
-          "low": 50.759998,
-          "close": 53.130001
+          "low": 50.76,
+          "close": 53.13
         },
         {
           "date": "2026-12-02",
           "open": 52.09,
           "high": 53.07,
-          "low": 51.259998,
+          "low": 51.26,
           "close": 52.27
         },
         {
           "date": "2026-12-03",
-          "open": 51.630001,
+          "open": 51.63,
           "high": 54.43,
           "low": 51.57,
-          "close": 53.669998
+          "close": 53.67
         },
         {
           "date": "2026-12-04",
-          "open": 50.889999,
-          "high": 51.639999,
-          "low": 48.790001,
-          "close": 49.389999
+          "open": 50.89,
+          "high": 51.64,
+          "low": 48.79,
+          "close": 49.39
         },
         {
           "date": "2026-12-07",
-          "open": 47.610001,
+          "open": 47.61,
           "high": 48.040001,
-          "low": 46.349998,
+          "low": 46.35,
           "close": 47.02
         },
         {
           "date": "2026-12-08",
-          "open": 47.459999,
-          "high": 48.759998,
-          "low": 46.959999,
-          "close": 48.189999
+          "open": 47.46,
+          "high": 48.76,
+          "low": 46.96,
+          "close": 48.19
         },
         {
           "date": "2026-12-09",
           "open": 47.52,
-          "high": 49.459999,
-          "low": 46.360001,
-          "close": 49.119999
+          "high": 49.46,
+          "low": 46.36,
+          "close": 49.12
         },
         {
           "date": "2026-12-10",
           "open": 47.5,
           "high": 49.91,
-          "low": 44.130001,
-          "close": 44.380001
+          "low": 44.13,
+          "close": 44.38
         },
         {
           "date": "2026-12-11",
-          "open": 44.509998,
-          "high": 46.939999,
+          "open": 44.51,
+          "high": 46.94,
           "low": 44.080002,
-          "close": 45.919998
+          "close": 45.92
+        }
+      ],
+      "last_bar_date": "2026-12-11"
+    },
+    {
+      "ticker": "KWEB",
+      "name": "KWEB",
+      "exchange": "US",
+      "exchange_name": "United States",
+      "currency": "USD",
+      "source": "yfinance",
+      "sector": "Miscellaneous",
+      "market_cap": null,
+      "market_cap_currency": null,
+      "cap_type": null,
+      "dividend_yield_pct": null,
+      "dividend_payer": null,
+      "price": 22.389999,
+      "atr_14": 0.539349,
+      "atr_pct": 2.4089,
+      "avg_intraday_range": 0.359785,
+      "est_harvest_60": 0.215871,
+      "intraday_ratio": 0.6671,
+      "range_cv": 0.3612,
+      "adx_14": 24.533,
+      "avg_turnover": 517022834.98,
+      "score": 71.3,
+      "grade": "B",
+      "history_20d": [
+        {
+          "date": "2026-11-13",
+          "open": 22.629999,
+          "high": 22.950001,
+          "low": 22.620001,
+          "close": 22.93
+        },
+        {
+          "date": "2026-11-16",
+          "open": 22.799999,
+          "high": 23.01,
+          "low": 22.549999,
+          "close": 22.559999
+        },
+        {
+          "date": "2026-11-17",
+          "open": 22.264999,
+          "high": 22.355,
+          "low": 22.030001,
+          "close": 22.08
+        },
+        {
+          "date": "2026-11-18",
+          "open": 21.815001,
+          "high": 21.99,
+          "low": 21.684999,
+          "close": 21.709999
+        },
+        {
+          "date": "2026-11-19",
+          "open": 21.530001,
+          "high": 21.795,
+          "low": 21.309999,
+          "close": 21.309999
+        },
+        {
+          "date": "2026-11-20",
+          "open": 21.08,
+          "high": 21.225,
+          "low": 20.67,
+          "close": 20.719999
+        },
+        {
+          "date": "2026-11-23",
+          "open": 21.504999,
+          "high": 21.59,
+          "low": 21.190001,
+          "close": 21.41
+        },
+        {
+          "date": "2026-11-24",
+          "open": 20.934999,
+          "high": 21.195,
+          "low": 20.879999,
+          "close": 21.15
+        },
+        {
+          "date": "2026-11-25",
+          "open": 20.51,
+          "high": 21.219999,
+          "low": 20.440001,
+          "close": 21.17
+        },
+        {
+          "date": "2026-11-27",
+          "open": 22.120001,
+          "high": 22.325001,
+          "low": 22.040001,
+          "close": 22.110001
+        },
+        {
+          "date": "2026-11-30",
+          "open": 22.045,
+          "high": 22.049999,
+          "low": 21.790001,
+          "close": 21.83
+        },
+        {
+          "date": "2026-12-01",
+          "open": 21.639999,
+          "high": 21.74,
+          "low": 21.5,
+          "close": 21.709999
+        },
+        {
+          "date": "2026-12-02",
+          "open": 21.66,
+          "high": 21.816999,
+          "low": 21.6,
+          "close": 21.75
+        },
+        {
+          "date": "2026-12-03",
+          "open": 21.4,
+          "high": 21.43,
+          "low": 21.25,
+          "close": 21.370001
+        },
+        {
+          "date": "2026-12-04",
+          "open": 21.225,
+          "high": 21.360001,
+          "low": 20.945,
+          "close": 21.049999
+        },
+        {
+          "date": "2026-12-07",
+          "open": 21.379999,
+          "high": 21.735001,
+          "low": 21.32,
+          "close": 21.51
+        },
+        {
+          "date": "2026-12-08",
+          "open": 21.66,
+          "high": 21.844999,
+          "low": 21.6,
+          "close": 21.84
+        },
+        {
+          "date": "2026-12-09",
+          "open": 21.825001,
+          "high": 21.969999,
+          "low": 21.605,
+          "close": 21.82
+        },
+        {
+          "date": "2026-12-10",
+          "open": 21.940001,
+          "high": 22.08,
+          "low": 21.620001,
+          "close": 21.68
+        },
+        {
+          "date": "2026-12-11",
+          "open": 22.15,
+          "high": 22.610001,
+          "low": 22.15,
+          "close": 22.389999
         }
       ],
       "last_bar_date": "2026-12-11"
@@ -4612,7 +6964,7 @@
       "exchange": "US",
       "exchange_name": "United States",
       "currency": "USD",
-      "source": "yfinance",
+      "source": "twelvedata",
       "sector": "Technology Services",
       "market_cap": 5117749710.34,
       "market_cap_currency": "USD",
@@ -4620,22 +6972,22 @@
       "dividend_yield_pct": null,
       "dividend_payer": null,
       "price": 12.06,
-      "atr_14": 1.962962,
-      "atr_pct": 16.2766,
-      "avg_intraday_range": 1.453428,
+      "atr_14": 1.965907,
+      "atr_pct": 16.3011,
+      "avg_intraday_range": 1.453429,
       "est_harvest_60": 0.872057,
-      "intraday_ratio": 0.7404,
+      "intraday_ratio": 0.7393,
       "range_cv": 0.3022,
-      "adx_14": 43.875,
-      "avg_turnover": 1211209626.22,
-      "score": 67.7,
+      "adx_14": 43.209,
+      "avg_turnover": 1211209628.85,
+      "score": 68.2,
       "grade": "B",
       "history_20d": [
         {
           "date": "2026-11-13",
-          "open": 19.120001,
-          "high": 19.129999,
-          "low": 17.389999,
+          "open": 19.12,
+          "high": 19.13,
+          "low": 17.39,
           "close": 18.17
         },
         {
@@ -4643,7 +6995,7 @@
           "open": 17.08,
           "high": 17.1,
           "low": 16.01,
-          "close": 16.389999
+          "close": 16.39
         },
         {
           "date": "2026-11-17",
@@ -4655,7 +7007,7 @@
         {
           "date": "2026-11-18",
           "open": 16.285,
-          "high": 16.309999,
+          "high": 16.31,
           "low": 14.98,
           "close": 15.24
         },
@@ -4727,7 +7079,7 @@
           "open": 16.02,
           "high": 17.17,
           "low": 15.62,
-          "close": 16.299999
+          "close": 16.3
         },
         {
           "date": "2026-12-04",
@@ -4780,154 +7132,154 @@
       "exchange": "US",
       "exchange_name": "United States",
       "currency": "USD",
-      "source": "yfinance",
+      "source": "twelvedata",
       "sector": "Finance",
       "market_cap": 312786471155.38,
       "market_cap_currency": "USD",
       "cap_type": "Mega",
       "dividend_yield_pct": null,
       "dividend_payer": null,
-      "price": 45.330002,
-      "atr_14": 1.119701,
-      "atr_pct": 2.4701,
+      "price": 45.33,
+      "atr_14": 1.119013,
+      "atr_pct": 2.4686,
       "avg_intraday_range": 0.946429,
       "est_harvest_60": 0.567857,
-      "intraday_ratio": 0.8453,
+      "intraday_ratio": 0.8458,
       "range_cv": 0.3873,
-      "adx_14": 37.771,
-      "avg_turnover": 1909819483.02,
-      "score": 67.5,
+      "adx_14": 37.069,
+      "avg_turnover": 1909819477.51,
+      "score": 68.0,
       "grade": "B",
       "history_20d": [
         {
           "date": "2026-11-13",
-          "open": 50.889999,
+          "open": 50.89,
           "high": 51.049999,
           "low": 50.43,
           "close": 51.02
         },
         {
           "date": "2026-11-16",
-          "open": 50.849998,
-          "high": 50.900002,
-          "low": 49.630001,
+          "open": 50.85,
+          "high": 50.9,
+          "low": 49.63,
           "close": 50.080002
         },
         {
           "date": "2026-11-17",
-          "open": 49.799999,
+          "open": 49.8,
           "high": 50.16,
           "low": 49.080002,
-          "close": 49.439999
+          "close": 49.44
         },
         {
           "date": "2026-11-18",
-          "open": 49.200001,
-          "high": 49.490002,
-          "low": 48.740002,
+          "open": 49.2,
+          "high": 49.49,
+          "low": 48.74,
           "close": 48.91
         },
         {
           "date": "2026-11-19",
-          "open": 49.310001,
-          "high": 49.369999,
+          "open": 49.31,
+          "high": 49.37,
           "low": 48.049999,
           "close": 48.57
         },
         {
           "date": "2026-11-20",
-          "open": 48.450001,
+          "open": 48.45,
           "high": 48.77,
-          "low": 46.880001,
+          "low": 46.88,
           "close": 47.040001
         },
         {
           "date": "2026-11-23",
-          "open": 48.279999,
+          "open": 48.28,
           "high": 48.59,
-          "low": 47.689999,
-          "close": 48.139999
+          "low": 47.69,
+          "close": 48.14
         },
         {
           "date": "2026-11-24",
-          "open": 47.880001,
-          "high": 48.889999,
-          "low": 47.810001,
-          "close": 48.560001
+          "open": 47.88,
+          "high": 48.89,
+          "low": 47.81,
+          "close": 48.56
         },
         {
           "date": "2026-11-25",
-          "open": 47.169998,
+          "open": 47.17,
           "high": 48.73,
-          "low": 46.939999,
-          "close": 48.540001
+          "low": 46.94,
+          "close": 48.54
         },
         {
           "date": "2026-11-27",
-          "open": 49.240002,
-          "high": 49.349998,
+          "open": 49.24,
+          "high": 49.35,
           "low": 48.93,
           "close": 49.07
         },
         {
           "date": "2026-11-30",
-          "open": 48.990002,
-          "high": 49.130001,
-          "low": 48.549999,
-          "close": 48.639999
+          "open": 48.99,
+          "high": 49.13,
+          "low": 48.55,
+          "close": 48.64
         },
         {
           "date": "2026-12-01",
-          "open": 49.150002,
-          "high": 49.279999,
-          "low": 48.619999,
-          "close": 48.700001
+          "open": 49.15,
+          "high": 49.28,
+          "low": 48.62,
+          "close": 48.7
         },
         {
           "date": "2026-12-02",
           "open": 49.09,
-          "high": 49.349998,
+          "high": 49.35,
           "low": 48.5,
           "close": 48.5
         },
         {
           "date": "2026-12-03",
-          "open": 47.189999,
-          "high": 47.830002,
+          "open": 47.19,
+          "high": 47.83,
           "low": 47.009998,
-          "close": 47.490002
+          "close": 47.49
         },
         {
           "date": "2026-12-04",
-          "open": 47.310001,
+          "open": 47.31,
           "high": 47.32,
-          "low": 46.400002,
-          "close": 46.799999
+          "low": 46.4,
+          "close": 46.8
         },
         {
           "date": "2026-12-07",
-          "open": 46.799999,
+          "open": 46.8,
           "high": 47.09,
-          "low": 46.360001,
-          "close": 46.540001
+          "low": 46.36,
+          "close": 46.54
         },
         {
           "date": "2026-12-08",
-          "open": 46.799999,
-          "high": 46.810001,
-          "low": 45.959999,
-          "close": 46.540001
+          "open": 46.8,
+          "high": 46.81,
+          "low": 45.96,
+          "close": 46.54
         },
         {
           "date": "2026-12-09",
-          "open": 46.529999,
+          "open": 46.53,
           "high": 47.029999,
-          "low": 45.950001,
-          "close": 46.439999
+          "low": 45.95,
+          "close": 46.44
         },
         {
           "date": "2026-12-10",
-          "open": 45.900002,
+          "open": 45.9,
           "high": 46.91,
           "low": 45.25,
           "close": 45.32
@@ -4935,9 +7287,9 @@
         {
           "date": "2026-12-11",
           "open": 45.080002,
-          "high": 45.939999,
+          "high": 45.94,
           "low": 45.029999,
-          "close": 45.330002
+          "close": 45.33
         }
       ],
       "last_bar_date": "2026-12-11"
@@ -5452,142 +7804,142 @@
       "exchange": "US",
       "exchange_name": "United States",
       "currency": "USD",
-      "source": "yfinance",
+      "source": "twelvedata",
       "sector": "Miscellaneous",
       "market_cap": null,
       "market_cap_currency": null,
       "cap_type": null,
       "dividend_yield_pct": null,
       "dividend_payer": null,
-      "price": 26.280001,
-      "atr_14": 1.698502,
-      "atr_pct": 6.4631,
+      "price": 26.28,
+      "atr_14": 1.698829,
+      "atr_pct": 6.4643,
       "avg_intraday_range": 1.303357,
       "est_harvest_60": 0.782014,
-      "intraday_ratio": 0.7674,
+      "intraday_ratio": 0.7672,
       "range_cv": 0.4621,
-      "adx_14": 50.448,
-      "avg_turnover": 2690772487.66,
+      "adx_14": 50.066,
+      "avg_turnover": 2690772508.87,
       "score": 63.0,
       "grade": "C",
       "history_20d": [
         {
           "date": "2026-11-13",
           "open": 39.080002,
-          "high": 39.275002,
-          "low": 38.490002,
-          "close": 38.939999
+          "high": 39.275,
+          "low": 38.49,
+          "close": 38.94
         },
         {
           "date": "2026-11-16",
-          "open": 36.470001,
-          "high": 37.139999,
+          "open": 36.47,
+          "high": 37.14,
           "low": 36.23,
-          "close": 36.790001
+          "close": 36.79
         },
         {
           "date": "2026-11-17",
           "open": 36.695,
           "high": 37.009998,
-          "low": 35.779999,
-          "close": 36.139999
+          "low": 35.78,
+          "close": 36.14
         },
         {
           "date": "2026-11-18",
-          "open": 36.130001,
+          "open": 36.13,
           "high": 36.18,
-          "low": 35.130001,
-          "close": 35.360001
+          "low": 35.13,
+          "close": 35.36
         },
         {
           "date": "2026-11-19",
-          "open": 36.130001,
-          "high": 36.189999,
-          "low": 34.880001,
+          "open": 36.13,
+          "high": 36.19,
+          "low": 34.88,
           "close": 35.080002
         },
         {
           "date": "2026-11-20",
           "open": 35.09,
           "high": 35.125,
-          "low": 32.619999,
+          "low": 32.62,
           "close": 33.02
         },
         {
           "date": "2026-11-23",
-          "open": 36.325001,
-          "high": 36.360001,
-          "low": 34.342999,
-          "close": 34.619999
+          "open": 36.325,
+          "high": 36.36,
+          "low": 34.343,
+          "close": 34.62
         },
         {
           "date": "2026-11-24",
           "open": 34.16,
-          "high": 34.290001,
-          "low": 33.470001,
-          "close": 33.759998
+          "high": 34.29,
+          "low": 33.47,
+          "close": 33.76
         },
         {
           "date": "2026-11-25",
-          "open": 32.869999,
-          "high": 34.139999,
-          "low": 32.349998,
+          "open": 32.87,
+          "high": 34.14,
+          "low": 32.35,
           "close": 34.07
         },
         {
           "date": "2026-11-27",
-          "open": 34.700001,
-          "high": 34.720001,
-          "low": 33.209999,
-          "close": 33.860001
+          "open": 34.7,
+          "high": 34.72,
+          "low": 33.21,
+          "close": 33.86
         },
         {
           "date": "2026-11-30",
-          "open": 33.389999,
-          "high": 33.669998,
-          "low": 32.665001,
-          "close": 32.919998
+          "open": 33.39,
+          "high": 33.67,
+          "low": 32.665,
+          "close": 32.92
         },
         {
           "date": "2026-12-01",
-          "open": 34.165001,
-          "high": 34.669998,
-          "low": 33.990002,
-          "close": 34.189999
+          "open": 34.165,
+          "high": 34.67,
+          "low": 33.99,
+          "close": 34.19
         },
         {
           "date": "2026-12-02",
-          "open": 33.610001,
+          "open": 33.61,
           "high": 34.025002,
           "low": 33.465,
-          "close": 33.720001
+          "close": 33.72
         },
         {
           "date": "2026-12-03",
-          "open": 29.834999,
-          "high": 31.115999,
-          "low": 28.879999,
+          "open": 29.835,
+          "high": 31.116,
+          "low": 28.88,
           "close": 29.67
         },
         {
           "date": "2026-12-04",
-          "open": 29.264999,
-          "high": 29.459999,
-          "low": 26.825001,
-          "close": 27.549999
+          "open": 29.265,
+          "high": 29.46,
+          "low": 26.825,
+          "close": 27.55
         },
         {
           "date": "2026-12-07",
-          "open": 26.235001,
+          "open": 26.235,
           "high": 27.32,
           "low": 26.049999,
-          "close": 26.959999
+          "close": 26.96
         },
         {
           "date": "2026-12-08",
           "open": 26.885,
           "high": 27.084999,
-          "low": 26.110001,
+          "low": 26.11,
           "close": 26.85
         },
         {
@@ -5595,21 +7947,189 @@
           "open": 28.035,
           "high": 28.895,
           "low": 27.805,
-          "close": 28.370001
+          "close": 28.37
         },
         {
           "date": "2026-12-10",
-          "open": 27.360001,
+          "open": 27.36,
           "high": 27.535,
-          "low": 26.665001,
-          "close": 26.754999
+          "low": 26.665,
+          "close": 26.755
         },
         {
           "date": "2026-12-11",
           "open": 26.305,
           "high": 26.6,
-          "low": 25.811001,
-          "close": 26.280001
+          "low": 25.811,
+          "close": 26.28
+        }
+      ],
+      "last_bar_date": "2026-12-11"
+    },
+    {
+      "ticker": "FXI",
+      "name": "FXI",
+      "exchange": "US",
+      "exchange_name": "United States",
+      "currency": "USD",
+      "source": "yfinance",
+      "sector": "Miscellaneous",
+      "market_cap": null,
+      "market_cap_currency": null,
+      "cap_type": null,
+      "dividend_yield_pct": null,
+      "dividend_payer": null,
+      "price": 31.459999,
+      "atr_14": 0.461844,
+      "atr_pct": 1.468,
+      "avg_intraday_range": 0.304286,
+      "est_harvest_60": 0.182571,
+      "intraday_ratio": 0.6588,
+      "range_cv": 0.4598,
+      "adx_14": 29.848,
+      "avg_turnover": 707021383.97,
+      "score": 59.0,
+      "grade": "C",
+      "history_20d": [
+        {
+          "date": "2026-11-13",
+          "open": 33.18,
+          "high": 33.52,
+          "low": 33.18,
+          "close": 33.48
+        },
+        {
+          "date": "2026-11-16",
+          "open": 33.560001,
+          "high": 33.66,
+          "low": 33.299999,
+          "close": 33.32
+        },
+        {
+          "date": "2026-11-17",
+          "open": 32.990002,
+          "high": 33.139999,
+          "low": 32.869999,
+          "close": 32.880001
+        },
+        {
+          "date": "2026-11-18",
+          "open": 32.560001,
+          "high": 32.709999,
+          "low": 32.389999,
+          "close": 32.389999
+        },
+        {
+          "date": "2026-11-19",
+          "open": 32.099998,
+          "high": 32.220001,
+          "low": 31.790001,
+          "close": 31.790001
+        },
+        {
+          "date": "2026-11-20",
+          "open": 31.49,
+          "high": 31.620001,
+          "low": 31.18,
+          "close": 31.23
+        },
+        {
+          "date": "2026-11-23",
+          "open": 31.77,
+          "high": 31.77,
+          "low": 31.52,
+          "close": 31.629999
+        },
+        {
+          "date": "2026-11-24",
+          "open": 31.219999,
+          "high": 31.48,
+          "low": 31.200001,
+          "close": 31.43
+        },
+        {
+          "date": "2026-11-25",
+          "open": 30.59,
+          "high": 31.309999,
+          "low": 30.450001,
+          "close": 31.299999
+        },
+        {
+          "date": "2026-11-27",
+          "open": 32.029999,
+          "high": 32.110001,
+          "low": 31.950001,
+          "close": 31.99
+        },
+        {
+          "date": "2026-11-30",
+          "open": 31.98,
+          "high": 31.99,
+          "low": 31.75,
+          "close": 31.780001
+        },
+        {
+          "date": "2026-12-01",
+          "open": 31.83,
+          "high": 31.889999,
+          "low": 31.65,
+          "close": 31.75
+        },
+        {
+          "date": "2026-12-02",
+          "open": 31.639999,
+          "high": 31.780001,
+          "low": 31.57,
+          "close": 31.76
+        },
+        {
+          "date": "2026-12-03",
+          "open": 31.24,
+          "high": 31.280001,
+          "low": 31.1,
+          "close": 31.23
+        },
+        {
+          "date": "2026-12-04",
+          "open": 31.17,
+          "high": 31.280001,
+          "low": 30.969999,
+          "close": 31.059999
+        },
+        {
+          "date": "2026-12-07",
+          "open": 31.26,
+          "high": 31.469999,
+          "low": 31.25,
+          "close": 31.32
+        },
+        {
+          "date": "2026-12-08",
+          "open": 31.299999,
+          "high": 31.379999,
+          "low": 31.16,
+          "close": 31.370001
+        },
+        {
+          "date": "2026-12-09",
+          "open": 31.280001,
+          "high": 31.41,
+          "low": 31.02,
+          "close": 31.299999
+        },
+        {
+          "date": "2026-12-10",
+          "open": 31.280001,
+          "high": 31.309999,
+          "low": 30.889999,
+          "close": 30.9
+        },
+        {
+          "date": "2026-12-11",
+          "open": 31.389999,
+          "high": 31.59,
+          "low": 31.309999,
+          "close": 31.459999
         }
       ],
       "last_bar_date": "2026-12-11"
