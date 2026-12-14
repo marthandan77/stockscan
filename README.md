@@ -13,7 +13,7 @@ This is a screening and research tool. Its harvest estimate is a historical rang
 5. The scanner keeps only A/B/C grades that satisfy each exchange's broad price and turnover bounds.
 6. The Actions workflow commits the refreshed JSON. `site/index.html` reads it locally; no API key is exposed to the browser.
 
-The scanner defaults to at most 80 historical symbol requests per exchange, or 320 across the four configured market groups. Adjust `max_symbols_per_exchange` and `max_yfinance_fallbacks_per_exchange` in `scanner/config.yaml` to fit your account quotas. TradingView discovery is a convenience prefilter, not a guaranteed data service; the scanner has small fallback ticker lists and records missing results.
+The scanner defaults to at most 35 historical symbol requests per exchange, or 140 across the four configured market groups, paced at 8 seconds per Twelve Data request for Basic-plan rate limits. Adjust `max_symbols_per_exchange`, `twelvedata_min_interval_seconds`, and `max_yfinance_fallbacks_per_exchange` in `scanner/config.yaml` to fit your account quotas. TradingView discovery is a convenience prefilter, not a guaranteed data service; the scanner has small fallback ticker lists and records missing results.
 
 ## Add GitHub API secrets
 

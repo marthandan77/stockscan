@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LOG = logging.getLogger("stockscan")
 TWELVE_BASE = "https://api.twelvedata.com"
 ALPACA_BASE = "https://data.alpaca.markets/v2/stocks"
+LAST_TWELVEDATA_REQUEST = 0.0
 
 
 def load_config() -> dict[str, Any]:
@@ -122,10 +123,16 @@ def normalize_bars(rows: list[dict[str, Any]]) -> pd.DataFrame:
     return frame.drop_duplicates("date", keep="last").reset_index(drop=True)
 
 
-def fetch_twelvedata(symbol: str, exchange: str, currency: str, days: int, timeout: int) -> pd.DataFrame:
+def fetch_twelvedata(symbol: str, exchange: str, currency: str, days: int, timeout: int,
+                     min_interval: float) -> pd.DataFrame:
+    global LAST_TWELVEDATA_REQUEST
     api_key = os.getenv("TWELVEDATA_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("TWELVEDATA_API_KEY is not configured")
+    remaining = min_interval - (time.monotonic() - LAST_TWELVEDATA_REQUEST)
+    if LAST_TWELVEDATA_REQUEST and remaining > 0:
+        time.sleep(remaining)
+    LAST_TWELVEDATA_REQUEST = time.monotonic()
     params = {
         "symbol": symbol,
         "interval": "1day",
@@ -295,7 +302,8 @@ def scan(config: dict[str, Any]) -> dict[str, Any]:
             errors = []
             try:
                 frame = fetch_twelvedata(ticker, rules["twelvedata_exchange"], rules["currency"],
-                                         int(scan_cfg["history_days"]), int(scan_cfg["request_timeout_seconds"]))
+                                         int(scan_cfg["history_days"]), int(scan_cfg["request_timeout_seconds"]),
+                                         float(scan_cfg["twelvedata_min_interval_seconds"]))
                 source = "twelvedata"
             except Exception as exc:
                 errors.append(f"Twelve Data: {exc}")
@@ -347,8 +355,6 @@ def scan(config: dict[str, Any]) -> dict[str, Any]:
                 **metrics,
             })
             counts[code]["kept"] += 1
-            # Stay below Twelve Data's free daily quota if the user is still on Basic.
-            time.sleep(0.15)
 
     output.sort(key=lambda row: (row["score"], row["avg_turnover"] or 0), reverse=True)
     return {

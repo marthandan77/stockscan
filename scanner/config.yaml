@@ -3,9 +3,11 @@ scan:
   history_output_days: 20
   min_history_bars: 40
   # Max symbols sent to the OHLCV providers for each configured exchange.
-  max_symbols_per_exchange: 80
+  max_symbols_per_exchange: 35
   # yfinance is a last resort; cap fallbacks to avoid a burst of requests.
   max_yfinance_fallbacks_per_exchange: 20
+  # Twelve Data Basic allows 8 credits/min; 8 seconds leaves a small safety margin.
+  twelvedata_min_interval_seconds: 8
   request_timeout_seconds: 25
   output_file: ../site/data/candidates.json
   include_grades: [A, B, C]
