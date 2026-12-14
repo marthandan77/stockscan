@@ -1,6 +1,13 @@
 name: Daily stock scan
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scanner/**"
+      - "site/**"
+      - ".github/workflows/daily_scan.yml"
+      - "README.md"
   schedule:
     # Runs once daily. The scanner independently ignores days with no market data.
     - cron: "30 12 * * 1-5"
@@ -49,3 +56,9 @@ jobs:
             git commit -m "Update daily stock scan data"
             git push
           fi
+
+      - name: Publish dashboard to Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE_ID: ${{ secrets.HF_SPACE_ID }}
+        run: python scanner/deploy_hf.py

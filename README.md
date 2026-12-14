@@ -1,6 +1,6 @@
 # Volatility Harvest Scanner
 
-A scheduled research scanner for US, SGX, Bursa Malaysia, and Indonesia equities. GitHub Actions discovers liquid candidates, downloads daily bars, calculates historical range metrics, and writes `site/data/candidates.json`. The static dashboard in `site/` is ready to connect to a Hugging Face Static Space later.
+A scheduled research scanner for US, SGX, Bursa Malaysia, and Indonesia equities. GitHub Actions discovers liquid candidates, downloads daily bars, calculates historical range metrics, and writes `site/data/candidates.json`. The same workflow can publish the static dashboard in `site/` to a Hugging Face Space.
 
 This is a screening and research tool. Its harvest estimate is a historical range statistic, not a promise of profit or a live buy/sell signal.
 
@@ -22,6 +22,8 @@ In the repository, open **Settings → Secrets and variables → Actions → New
 - `TWELVEDATA_API_KEY`
 - `ALPACA_API_KEY`
 - `ALPACA_SECRET_KEY`
+- `HF_TOKEN` (optional; a Hugging Face write token to enable dashboard publishing)
+- `HF_SPACE_ID` (optional; Space ID in `owner/space-name` form)
 
 Keys are only passed to the Actions job. If a source key is absent, the source is skipped and configured fallbacks are attempted. Never put keys in `config.yaml`, `site/`, or committed files.
 
@@ -51,7 +53,7 @@ Then open `http://localhost:8000`. The included JSON is an empty initial dataset
 
 ## Run on GitHub
 
-The workflow is in `.github/workflows/daily_scan.yml`. It runs on weekdays and supports manual runs from **Actions → Daily stock scan → Run workflow**. It commits `site/data/candidates.json` only when the contents change. The scheduled UTC time is after the configured Asian market sessions; US history should also have a completed daily bar by then.
+The workflow is in `.github/workflows/daily_scan.yml`. It runs on weekdays, on relevant pushes to `main`, and supports manual runs from **Actions → Daily stock scan → Run workflow**. It commits `site/data/candidates.json` only when the contents change. The scheduled UTC time is after the configured Asian market sessions; US history should also have a completed daily bar by then. Push the two optional Hugging Face secrets to have every workflow run deploy the latest static page automatically. Without them, scanning and JSON updates still run and the deploy step safely skips.
 
 ## Scanner metrics
 
@@ -70,6 +72,6 @@ Exchange, sector, market cap type, dividend status/yield, price band, average tu
 
 Market cap is kept with the exchange currency and converted approximately to USD only to assign the Micro/Small/Mid/Large/Mega tag. Missing fundamentals remain blank. Cap and dividend coverage depends on the discovery source's data for each exchange.
 
-## Connect to Hugging Face later
+## Hugging Face deployment
 
-The `site/` directory is already a standalone static app with a valid Space README. When ready, connect the Space to the repository or add a deployment step to the Actions workflow. No Hugging Face token or deployment secret is needed for the scanner itself.
+The `site/` directory is a standalone Static Space app with valid Space metadata. The Actions workflow creates the Space if needed and uploads the latest `site/` contents when both `HF_TOKEN` and `HF_SPACE_ID` are present. No Hugging Face secret is required to run the scanner itself.

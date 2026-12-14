@@ -4,3 +4,4 @@ PyYAML>=6.0,<7
 requests>=2.32,<3
 yfinance>=0.2.54,<2
 tradingview-screener>=3.0,<4
+huggingface_hub>=0.28,<2
