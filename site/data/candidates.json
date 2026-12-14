@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T14:07:19Z",
+  "updated_at": "2026-12-14T14:15:31Z",
   "scan_status": "ok",
   "scan_counts": {
     "US": {
@@ -3787,7 +3787,7 @@
       "intraday_ratio": 0.957,
       "range_cv": 0.3289,
       "adx_14": 40.764,
-      "avg_turnover": 15060443.23,
+      "avg_turnover": 15059087.23,
       "score": 76.8,
       "grade": "B",
       "history_20d": [
