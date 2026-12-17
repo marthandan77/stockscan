@@ -309,7 +309,7 @@ def _twelvedata_scan(
             bars = _cached_bars(cache_key, lambda: fetch_twelvedata(item["symbol"], provider_exchange, rules["currency"], 180, 25, min_interval))
         except Exception as exc:
             history_errors += 1
-            error_detail = f"{item['symbol']}: {str(exc)[:160]}"
+            error_detail = f"{item['symbol']} ({item['provider_exchange']}): {str(exc)[:160]}"
             history_error_details.append(error_detail)
             LOG.warning("Twelve Data history failed for %s %s: %s", code, item["symbol"], exc)
             continue

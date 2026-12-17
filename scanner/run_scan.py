@@ -171,7 +171,13 @@ def fetch_twelvedata(symbol: str, exchange: str, currency: str, days: int, timeo
     if response.status_code == 429:
         raise RuntimeError("Twelve Data rate limit reached")
     if not response.ok:
-        raise RuntimeError(f"Twelve Data returned HTTP {response.status_code}")
+        try:
+            error_payload = response.json()
+            provider_message = str(error_payload.get("message", "")).strip()
+        except (ValueError, AttributeError):
+            provider_message = ""
+        suffix = f": {provider_message[:160]}" if provider_message else ""
+        raise RuntimeError(f"Twelve Data returned HTTP {response.status_code}{suffix}")
     payload = response.json()
     if payload.get("status") == "error" or "values" not in payload:
         raise RuntimeError(payload.get("message", "Twelve Data returned no values"))
