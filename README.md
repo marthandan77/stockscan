@@ -1,3 +1,12 @@
+---
+title: Volatility Harvest Scanner
+emoji: 🔎
+colorFrom: blue
+colorTo: green
+sdk: static
+pinned: false
+---
+
 # Volatility Harvest Scanner
 
 A scheduled research scanner for US, SGX, Bursa Malaysia, and Indonesia equities. GitHub Actions discovers liquid candidates, downloads daily bars, calculates historical range metrics, and writes `site/data/candidates.json`. The same workflow can publish the static dashboard in `site/` to a Hugging Face Space.
