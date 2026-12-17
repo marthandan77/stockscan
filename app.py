@@ -5,17 +5,18 @@ import logging
 import os
 import threading
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
 import yfinance as yf
+import requests
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from yfinance import EquityQuery
 
-from scanner.run_scan import calculate_metrics, load_config, number
+from scanner.run_scan import calculate_metrics, fetch_twelvedata, load_config, number
 
 ROOT = Path(__file__).resolve().parent
 LOG = logging.getLogger("stockscanner.live")
@@ -23,6 +24,10 @@ MAX_SCREEN_RESULTS = max(1, min(int(os.getenv("SCAN_PAGE_SIZE", "50")), 250))  #
 HISTORY_BATCH_SIZE = 5
 HISTORY_PERIOD = "6mo"
 SCAN_LOCK = threading.Lock()
+BAR_CACHE_SECONDS = 3600
+BAR_CACHE: dict[str, tuple[float, Any]] = {}
+ALPACA_TRADING_API = "https://paper-api.alpaca.markets"
+ALPACA_DATA_API = "https://data.alpaca.markets"
 
 MARKETS = {
     "US": {"region": "us", "exchanges": ["NMS", "NYQ", "ASE"], "suffix": "", "label": "United States"},
@@ -57,6 +62,264 @@ def _extract_symbol_frame(data, symbol: str):
             for row in frame.to_dict("records")]
     from scanner.run_scan import normalize_bars
     return normalize_bars(rows)
+
+
+def _alpaca_headers() -> dict[str, str]:
+    key = os.getenv("ALPACA_API_KEY", "").strip()
+    secret = os.getenv("ALPACA_SECRET_KEY", "").strip()
+    if not key or not secret:
+        raise RuntimeError("Alpaca US data is not configured. Add ALPACA_API_KEY and ALPACA_SECRET_KEY to the Render service environment.")
+    return {"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": secret}
+
+
+def _alpaca_json(url: str, *, headers: dict[str, str], params: dict[str, Any] | None = None) -> Any:
+    response = requests.get(url, headers=headers, params=params, timeout=(8, 25))
+    if response.status_code == 429:
+        raise RuntimeError("Alpaca rate limit reached. Retry the scan shortly.")
+    if response.status_code in (401, 403):
+        raise RuntimeError("Alpaca rejected the API credentials or data feed access.")
+    response.raise_for_status()
+    return response.json()
+
+
+def _cached_bars(key: str, loader):
+    cached = BAR_CACHE.get(key)
+    if cached and time.monotonic() - cached[0] < BAR_CACHE_SECONDS:
+        return cached[1].copy()
+    bars = loader()
+    BAR_CACHE[key] = (time.monotonic(), bars.copy())
+    return bars
+
+
+def _alpaca_us_scan(
+    min_price: float | None,
+    max_price: float | None,
+    min_volatility: float | None,
+    max_volatility: float | None,
+    min_turnover: float | None,
+    offset: int,
+) -> dict[str, Any]:
+    """Screen US listings from bulk Alpaca snapshots and fetch history only for one result page."""
+    headers = _alpaca_headers()
+    rules = load_config()["exchanges"]["US"]
+    exchange_map = {"NASDAQ": "NMS", "NYSE": "NYQ", "AMEX": "ASE", "ARCA": "ASE", "NYSEARCA": "ASE", "BATS": "ASE", "TXSE": "NYQ"}
+    response = _alpaca_json(
+        f"{ALPACA_TRADING_API}/v2/assets", headers=headers,
+        params={"status": "active", "asset_class": "us_equity"},
+    )
+    assets = [row for row in response if row.get("tradable") and row.get("symbol") and row.get("exchange") in exchange_map]
+    symbols = list(dict.fromkeys(row["symbol"] for row in assets))
+    names = {row["symbol"]: row.get("name") or row["symbol"] for row in assets}
+
+    snapshots: dict[str, Any] = {}
+    for start in range(0, len(symbols), 500):
+        chunk = symbols[start:start + 500]
+        data = _alpaca_json(
+            f"{ALPACA_DATA_API}/v2/stocks/snapshots", headers=headers,
+            params={"symbols": ",".join(chunk), "feed": "iex"},
+        )
+        if isinstance(data, dict):
+            snapshots.update(data)
+
+    liquid: list[tuple[str, str, float, float]] = []
+    for symbol, snapshot in snapshots.items():
+        daily = snapshot.get("dailyBar") or snapshot.get("prevDailyBar") or {}
+        trade = snapshot.get("latestTrade") or {}
+        price = number(daily.get("c")) or number(trade.get("p"))
+        volume = number(daily.get("v")) or 0
+        if price is None or price <= 0:
+            continue
+        if min_price is not None and price < min_price:
+            continue
+        if max_price is not None and price > max_price:
+            continue
+        liquid.append((symbol, names.get(symbol, symbol), price, volume))
+    liquid.sort(key=lambda row: row[3], reverse=True)
+    universe_total = len(liquid)
+    page = liquid[offset:offset + MAX_SCREEN_RESULTS]
+    next_offset = offset + len(page)
+    if next_offset >= universe_total:
+        next_offset = None
+    page_symbols = [row[0] for row in page]
+    bars_by_symbol: dict[str, list[dict[str, Any]]] = {symbol: [] for symbol in page_symbols}
+    missing_history_symbols = [symbol for symbol in page_symbols if f"alpaca:{symbol}" not in BAR_CACHE or
+                               time.monotonic() - BAR_CACHE[f"alpaca:{symbol}"][0] >= BAR_CACHE_SECONDS]
+    if missing_history_symbols:
+        start_date = (datetime.now(timezone.utc) - timedelta(days=280)).date().isoformat()
+        page_token = None
+        while True:
+            params: dict[str, Any] = {
+                "symbols": ",".join(missing_history_symbols), "timeframe": "1Day", "start": start_date,
+                "limit": 10000, "feed": "iex", "adjustment": "all", "sort": "asc",
+            }
+            if page_token:
+                params["page_token"] = page_token
+            data = _alpaca_json(f"{ALPACA_DATA_API}/v2/stocks/bars", headers=headers, params=params)
+            for symbol, rows in (data.get("bars") or {}).items():
+                bars_by_symbol.setdefault(symbol, []).extend({
+                    "date": row.get("t"), "open": row.get("o"), "high": row.get("h"),
+                    "low": row.get("l"), "close": row.get("c"), "volume": row.get("v"),
+                } for row in rows)
+            page_token = data.get("next_page_token")
+            if not page_token:
+                break
+        for symbol in missing_history_symbols:
+            BAR_CACHE[f"alpaca:{symbol}"] = (time.monotonic(), normalize_bars(bars_by_symbol.get(symbol, [])).copy())
+    for symbol in page_symbols:
+        cached = BAR_CACHE.get(f"alpaca:{symbol}")
+        if cached:
+            bars_by_symbol[symbol] = cached[1].copy()
+
+    config = load_config()
+    found: list[dict[str, Any]] = []
+    history_errors = 0
+    for symbol, name, snapshot_price, _volume in page:
+        bars = bars_by_symbol.get(symbol, [])
+        if len(bars) < int(config["scan"]["min_history_bars"]):
+            history_errors += 1
+            continue
+        metrics = calculate_metrics(bars, rules, config["scoring"])
+        if not metrics:
+            continue
+        price = number(metrics.get("price")) or snapshot_price
+        turnover = number(metrics.get("avg_turnover"))
+        if price is None or turnover is None or (min_turnover is not None and turnover < min_turnover):
+            continue
+        if metrics.get("grade") not in config["scan"]["include_grades"]:
+            continue
+        history20 = metrics.get("history_20d", [])
+        vols = [(float(item["high"]) - float(item["low"])) / float(item["close"]) * 100
+                for item in history20 if number(item.get("high")) is not None and number(item.get("low")) is not None
+                and number(item.get("close")) and float(item["close"]) > 0]
+        volatility = sum(vols) / len(vols) if vols else None
+        if volatility is None or (min_volatility is not None and volatility < min_volatility) or (max_volatility is not None and volatility > max_volatility):
+            continue
+        found.append({
+            "ticker": symbol, "name": name, "exchange": "US", "exchange_name": rules["label"],
+            "currency": rules["currency"], "source": "Alpaca IEX snapshots + daily history",
+            "sector": None, "market_cap": None, "cap_type": None, "dividend_yield_pct": None,
+            "dividend_payer": None, "volatility_pct": round(volatility, 4), **metrics,
+        })
+    found.sort(key=lambda row: (row["score"], row["avg_turnover"] or 0), reverse=True)
+    return {
+        "exchange": "US", "exchange_name": rules["label"], "provider": "Alpaca IEX",
+        "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "discovered": len(page), "universe_total": universe_total, "offset": offset,
+        "next_offset": next_offset, "analyzed": len(page) - history_errors,
+        "history_unavailable": history_errors, "candidates": found,
+        "message": f"Alpaca IEX scanned {len(page)} of {universe_total} liquid US listings at offset {offset}. IEX volume is a partial-market liquidity proxy.",
+    }
+
+
+def _twelvedata_scan(
+    code: str,
+    min_price: float | None,
+    max_price: float | None,
+    min_volatility: float | None,
+    max_volatility: float | None,
+    min_turnover: float | None,
+    offset: int,
+) -> dict[str, Any]:
+    """Use Twelve Data's live symbol directory and daily bars for an international exchange."""
+    api_key = os.getenv("TWELVEDATA_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("Twelve Data is not configured. Add TWELVEDATA_API_KEY to the Render service environment.")
+    config = load_config()
+    rules = config["exchanges"][code]
+    countries = {"SGX": "Singapore", "KLSE": "Malaysia", "IDX": "Indonesia"}
+    exchange = rules.get("twelvedata_exchange", "")
+    params = {"country": countries[code], "apikey": api_key}
+    if exchange:
+        params["exchange"] = exchange
+    response = requests.get("https://api.twelvedata.com/stocks", params=params, timeout=(8, 25))
+    if response.status_code == 429:
+        raise RuntimeError("Twelve Data free-tier quota reached. Retry after the per-minute or daily quota resets.")
+    response.raise_for_status()
+    payload = response.json()
+    if isinstance(payload, dict) and payload.get("status") == "error":
+        raise RuntimeError(f"Twelve Data symbol lookup failed: {payload.get('message', 'provider error')}")
+    directory = payload.get("data", []) if isinstance(payload, dict) else payload
+    if not isinstance(directory, list):
+        raise RuntimeError("Twelve Data returned an unexpected stock directory response.")
+    wanted_country = countries[code].casefold()
+    exchange_aliases = {
+        "SGX": ("singapore exchange", "sgx", "ses", "xses"),
+        "KLSE": ("bursa malaysia", "myx", "klse", "kls", "xkls"),
+        "IDX": ("indonesia stock exchange", "idx", "jkt", "xidx"),
+    }
+    aliases = exchange_aliases[code]
+    entries = []
+    for item in directory:
+        if not isinstance(item, dict) or not item.get("symbol"):
+            continue
+        country = str(item.get("country", "")).casefold()
+        exch = str(item.get("exchange", "")).casefold()
+        if wanted_country not in country and country not in (code.casefold(),):
+            continue
+        if exchange and not any(alias in exch for alias in aliases):
+            continue
+        entries.append({"symbol": str(item["symbol"]).strip(), "name": item.get("name") or item["symbol"]})
+    unique = {item["symbol"]: item for item in entries}
+    listings = sorted(unique.values(), key=lambda item: item["symbol"])
+    if not listings:
+        raise RuntimeError(f"Twelve Data returned no {rules['label']} listings for this API key or exchange filter.")
+    page_size = max(1, min(int(os.getenv("TWELVEDATA_SCAN_PAGE_SIZE", "4")), 8))
+    page = listings[offset:offset + page_size]
+    next_offset = offset + len(page)
+    if next_offset >= len(listings):
+        next_offset = None
+
+    found = []
+    history_errors = 0
+    min_interval = float(config["scan"].get("twelvedata_min_interval_seconds", 8))
+    for item in page:
+        try:
+            cache_key = f"twelvedata:{code}:{item['symbol']}"
+            bars = _cached_bars(cache_key, lambda: fetch_twelvedata(item["symbol"], exchange, rules["currency"], 180, 25, min_interval))
+        except Exception as exc:
+            history_errors += 1
+            LOG.warning("Twelve Data history failed for %s %s: %s", code, item["symbol"], exc)
+            continue
+        if len(bars) < int(config["scan"]["min_history_bars"]):
+            history_errors += 1
+            continue
+        metrics = calculate_metrics(bars, rules, config["scoring"])
+        if not metrics:
+            continue
+        price = number(metrics.get("price"))
+        turnover = number(metrics.get("avg_turnover"))
+        if price is None or turnover is None:
+            continue
+        if (min_price is not None and price < min_price) or (max_price is not None and price > max_price):
+            continue
+        if min_turnover is not None and turnover < min_turnover:
+            continue
+        if metrics.get("grade") not in config["scan"]["include_grades"]:
+            continue
+        history20 = metrics.get("history_20d", [])
+        vols = [(float(bar["high"]) - float(bar["low"])) / float(bar["close"]) * 100
+                for bar in history20 if number(bar.get("high")) is not None and number(bar.get("low")) is not None
+                and number(bar.get("close")) and float(bar["close"]) > 0]
+        volatility = sum(vols) / len(vols) if vols else None
+        if volatility is None or (min_volatility is not None and volatility < min_volatility) or (max_volatility is not None and volatility > max_volatility):
+            continue
+        found.append({
+            "ticker": item["symbol"], "name": item["name"], "exchange": code,
+            "exchange_name": rules["label"], "currency": rules["currency"],
+            "source": "Twelve Data daily history", "sector": None, "market_cap": None,
+            "cap_type": None, "dividend_yield_pct": None, "dividend_payer": None,
+            "volatility_pct": round(volatility, 4), **metrics,
+        })
+    found.sort(key=lambda row: (row["score"], row["avg_turnover"] or 0), reverse=True)
+    return {
+        "exchange": code, "exchange_name": rules["label"], "provider": "Twelve Data",
+        "page_size": page_size,
+        "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "discovered": len(page), "universe_total": len(listings), "offset": offset,
+        "next_offset": next_offset, "analyzed": len(page) - history_errors,
+        "history_unavailable": history_errors, "candidates": found,
+        "message": f"Twelve Data scanned {len(page)} symbols from a {len(listings)}-symbol {rules['label']} directory. Free-tier calls are paced to respect provider limits.",
+    }
 
 
 def live_scan(
@@ -136,7 +399,9 @@ def live_scan(
             if attempt == 0:
                 time.sleep(6)
         for symbol in batch:
-            history_by_symbol[symbol] = _extract_symbol_frame(history, symbol)
+            history_by_symbol[symbol] = _cached_bars(
+                f"yahoo:{symbol}", lambda symbol=symbol: _extract_symbol_frame(history, symbol)
+            )
         if start + HISTORY_BATCH_SIZE < len(symbols):
             # Space Yahoo requests to avoid a burst from the shared Render egress IP.
             time.sleep(1.5)
@@ -245,7 +510,14 @@ def health():
 
 @app.get("/health")
 def health_check():
-    return {"status": "ok"}
+    return {
+        "status": "ok",
+        "providers": {
+            "alpaca_us": bool(os.getenv("ALPACA_API_KEY", "").strip() and os.getenv("ALPACA_SECRET_KEY", "").strip()),
+            "twelvedata_global": bool(os.getenv("TWELVEDATA_API_KEY", "").strip()),
+            "yahoo_fallback": True,
+        },
+    }
 
 
 @app.post("/api/scan")
@@ -256,13 +528,37 @@ def scan_endpoint(payload: ScanRequest):
         raise HTTPException(status_code=422, detail="Minimum volatility cannot be greater than maximum volatility.")
     if not SCAN_LOCK.acquire(blocking=False):
         raise HTTPException(status_code=429, detail="A live scan is already running. Wait for it to finish, then retry.")
+    provider_errors: list[str] = []
     try:
+        if payload.exchange.upper() == "US" and os.getenv("ALPACA_API_KEY", "").strip() and os.getenv("ALPACA_SECRET_KEY", "").strip():
+            try:
+                return _alpaca_us_scan(**payload.model_dump(exclude={"exchange"}))
+            except Exception as exc:
+                provider_errors.append(f"Alpaca: {str(exc)[:180]}")
+                LOG.exception("Alpaca scan failed")
+        if payload.exchange.upper() in {"SGX", "KLSE", "IDX"} and os.getenv("TWELVEDATA_API_KEY", "").strip():
+            try:
+                return _twelvedata_scan(**payload.model_dump(exclude={"exchange"}), code=payload.exchange.upper())
+            except Exception as exc:
+                provider_errors.append(f"Twelve Data: {str(exc)[:180]}")
+                LOG.exception("Twelve Data scan failed for %s", payload.exchange)
         return live_scan(**payload.model_dump())
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:
-        LOG.exception("Live Yahoo Finance scan failed for %s", payload.exchange)
-        raise HTTPException(status_code=502, detail=f"Yahoo Finance scan failed: {str(exc)[:240]}") from exc
+        LOG.exception("Live scan failed for %s", payload.exchange)
+        reason = str(exc)
+        if "429" in reason or "Too Many Requests" in reason or "Rate limited" in reason:
+            prefix = "Yahoo Finance is rate limiting this Render service."
+            configured = health_check()["providers"]
+            if not configured["alpaca_us"] and payload.exchange.upper() == "US":
+                provider_errors.append("Alpaca bulk US fallback has no API credentials configured")
+            if not configured["twelvedata_global"] and payload.exchange.upper() != "US":
+                provider_errors.append("Twelve Data fallback has no API key configured")
+            detail = f"{prefix} " + " ".join(provider_errors) + " Wait for Yahoo's limit to clear or configure a fallback provider in Render."
+            raise HTTPException(status_code=503, detail=detail) from exc
+        detail = "Live market scan failed. " + " ".join(provider_errors + [reason[:240]])
+        raise HTTPException(status_code=502, detail=detail) from exc
     finally:
         SCAN_LOCK.release()
 

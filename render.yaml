@@ -11,3 +11,11 @@ services:
         value: https://marthandan77-stockscanner.static.hf.space,https://marthandan77-stockscanner.hf.space,https://huggingface.co,http://localhost:8000,http://127.0.0.1:8000
       - key: SCAN_PAGE_SIZE
         value: "50"
+      - key: TWELVEDATA_SCAN_PAGE_SIZE
+        value: "4"
+      - key: TWELVEDATA_API_KEY
+        sync: false
+      - key: ALPACA_API_KEY
+        sync: false
+      - key: ALPACA_SECRET_KEY
+        sync: false

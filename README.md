@@ -9,24 +9,25 @@ pinned: false
 
 # Volatility Harvest Scanner
 
-On-demand exchange screening for US, SGX, Bursa Malaysia, and Indonesia. The Hugging Face static dashboard calls the Python backend in `app.py`, which queries Yahoo Finance's exchange screener, downloads daily OHLCV history with yfinance, calculates range and volatility statistics, and returns matching candidates. Scan results are fetched on each scan, not read from cached JSON.
+On-demand exchange screening for US, SGX, Bursa Malaysia, and Indonesia. The Hugging Face static dashboard calls the Python backend in `app.py`. It uses Alpaca bulk US market data when credentials are configured, Twelve Data's stock directory and daily history for supported international markets when configured, then Yahoo Finance as a fallback. Candidate lists are calculated for each scan. Only raw daily bars are briefly cached in backend memory to avoid re-downloading history on page changes.
 
 This is a research screener. It uses daily bars, which may be delayed, and does not provide a real-time streaming feed or a buy/sell signal.
 
 ## Live data flow
 
-1. The selected exchange and share-price band are screened through Yahoo Finance using its supported exchange code.
-2. Each request scans one page of up to 50 results, ordered by reported trading volume. The API downloads daily history in small batches to reduce Yahoo rate-limit bursts. **Scan Next** pages through remaining matches instead of requesting the whole exchange at once.
-3. yfinance downloads daily history for that page. The app calculates each symbol's 20-session daily volatility, typical daily range, average turnover, and scanner quality.
-4. Volatility and optional turnover bands are applied to the fresh result set. The coverage counter shows analyzed symbols against Yahoo's reported screen total.
+1. The selected exchange is screened through its configured data source.
+2. US scans use bulk Alpaca IEX snapshots to order listings by reported daily volume, then fetch history for one page. IEX volume is a partial-market liquidity measure.
+3. International scans can use the Twelve Data stock directory and daily history. The default page contains four symbols to respect the free plan's eight API credits per minute. The key's plan must cover the selected exchange.
+4. Yahoo Finance remains the fallback. It can rate-limit shared cloud addresses. The API returns the active provider and includes the available fallback status in `/health`.
+5. **Scan Next** advances through the selected provider's symbol directory. The dashboard reports how many securities it analyzed.
 
-Yahoo Finance coverage varies by exchange. A page of 50 symbols is not an exhaustive scan of every security listed on the exchange. Search results can be delayed or unavailable when Yahoo limits requests.
+Provider coverage, exchange entitlements and request limits differ. Each scan page covers part of the exchange. This scanner uses daily OHLCV bars, which may be delayed and may not include every venue or security.
 
 ## Hosting
 
 The dashboard is a Static Space and cannot run Python itself. `render.yaml` defines a small FastAPI service for the live endpoint. Render serves the Python runtime while the page stays on HF. The page sends requests to the backend URL configured in the HF Space's public `STOCKSCAN_API_URL` variable. The backend permits requests from this Space's static origin.
 
-The Render Free web service sleeps after 15 minutes without a request, so the first scan after idle can take about a minute to wake. Yahoo may take additional time to scan and fetch history.
+The Render Free web service sleeps after inactivity. The Space calls `/health` when opened to wake the backend before a scan. A first request can still take about a minute while Render starts.
 
 ## Local run
 
@@ -43,11 +44,11 @@ In a second terminal, serve the page with `py -m http.server 8000 --directory si
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/marthandan77/stockscan)
 
-Open the Blueprint above and approve the free `stockscanner-live-api` web service. After Render deploys, open the service URL ending in `onrender.com/health` and confirm it returns `{"status":"ok"}`. In Hugging Face Space **Settings → Variables**, set the public variable `STOCKSCAN_API_URL` to the service's base URL, without `/health` or `/api/scan`. Refresh the Static Space and scan an exchange. If the GitHub repository is private, authorize Render's GitHub app for this repository.
+Open the Blueprint above and approve the free `stockscanner-live-api` web service. Add `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` in the existing Render service's Environment settings for bulk US scans. Add `TWELVEDATA_API_KEY` for international scans and confirm the key's plan covers those exchanges. Keys remain on Render and are not sent to the browser. The Blueprint declares secret placeholders, but Render does not populate secret values when syncing an existing service. `/health` reports which keys are configured without exposing their values. In Hugging Face Space **Settings → Variables**, set `STOCKSCAN_API_URL` to the backend base URL and refresh the Space.
 
 ## Legacy batch snapshot
 
-The legacy cached snapshot workflow is manual-only and is not used by the dashboard. The live scan does not require GitHub Actions, GitHub secrets, or a market-data API key; GitHub is used as the source repository for Render deployment.
+The legacy cached snapshot workflow is manual-only and is not used by the dashboard. GitHub stores source code and deploys the Render backend.
 
 ## Metrics
 

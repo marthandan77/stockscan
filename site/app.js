@@ -4,7 +4,7 @@ const EXCHANGES = {
   KLSE: { currency: "MYR", min: 0.5, max: 15 },
   IDX: { currency: "IDR", min: 100, max: 15000 },
 };
-const state = { candidates: [], filtered: [], applied: null, result: null, sortKey: "score", sortDir: -1, chart: null, nextOffset: null, covered: 0, discovered: 0, universeTotal: 0, scanning: false };
+const state = { candidates: [], filtered: [], applied: null, result: null, sortKey: "score", sortDir: -1, chart: null, nextOffset: null, pageSize: 50, covered: 0, discovered: 0, universeTotal: 0, scanning: false };
 const $ = (id) => document.getElementById(id);
 const formatNumber = (value, digits = 2) => value == null || !Number.isFinite(Number(value))
   ? "-" : Number(value).toLocaleString(undefined, { maximumFractionDigits: digits });
@@ -25,6 +25,33 @@ function inputNumber(id) {
   return raw === "" ? null : Number(raw);
 }
 
+function apiBaseUrl() {
+  return window.huggingface?.variables?.STOCKSCAN_API_URL
+    || new URLSearchParams(location.search).get("api")
+    || window.LIVE_API_URL;
+}
+
+async function warmBackend() {
+  const apiBase = apiBaseUrl();
+  if (!apiBase) {
+    $("scan-status").textContent = "Live server URL is missing";
+    return;
+  }
+  $("scan-status").textContent = "Waking live scan server…";
+  try {
+    const response = await fetch(`${apiBase.replace(/\/+$/, "")}/health`, { cache: "no-store" });
+    if (!response.ok) throw new Error(`Health check returned ${response.status}`);
+    const health = await response.json();
+    const providers = health.providers || {};
+    const configured = [providers.alpaca_us && "Alpaca US", providers.twelvedata_global && "Twelve Data"].filter(Boolean);
+    $("scan-status").textContent = configured.length
+      ? `Live server ready · ${configured.join(" + ")} + Yahoo fallback`
+      : "Live server ready · Yahoo only, rate-limit fallback keys missing";
+  } catch (error) {
+    $("scan-status").textContent = "Live server waking or unavailable · scan to retry";
+  }
+}
+
 function setExchangeDefaults() {
   const code = $("exchange").value;
   const market = EXCHANGES[code];
@@ -40,7 +67,7 @@ function renderStatus(result) {
   const date = result.updated_at ? new Date(result.updated_at) : new Date();
   const formatted = Number.isNaN(date.getTime()) ? "Just now" : date.toLocaleString();
   $("updated-at").textContent = formatted;
-  $("data-age").textContent = `Live scan via Yahoo Finance / yfinance · ${formatted}`;
+  $("data-age").textContent = `Live scan via ${result.provider || "market data provider"} · ${formatted}`;
   $("stat-markets").textContent = `${state.covered || 0} / ${state.universeTotal || 0}`;
   $("scan-status").textContent = result.error ? "Live scan failed" : "Live scan complete";
   $("search-hint").textContent = result.message || "Live scan complete.";
@@ -116,7 +143,7 @@ function updateNextPageButton() {
   const button = $("next-page-button");
   const hasMore = state.nextOffset !== null && state.nextOffset < state.universeTotal;
   button.disabled = !hasMore || state.scanning;
-  button.textContent = hasMore ? `SCAN NEXT ${Math.min(50, state.universeTotal - state.nextOffset)}` : "ALL PAGES SCANNED";
+  button.textContent = hasMore ? `SCAN NEXT ${Math.min(state.pageSize, state.universeTotal - state.nextOffset)}` : "ALL PAGES SCANNED";
 }
 
 function filtersChanged() {
@@ -146,7 +173,7 @@ async function scanLive(loadNext = false) {
   if (!loadNext) {
     state.applied = filters;
     state.candidates = []; state.filtered = []; state.result = null;
-    state.nextOffset = null; state.covered = 0; state.discovered = 0; state.universeTotal = 0;
+    state.nextOffset = null; state.pageSize = 50; state.covered = 0; state.discovered = 0; state.universeTotal = 0;
     $("candidate-rows").innerHTML = ""; $("result-count").textContent = "0";
     $("stat-count").textContent = "-"; $("stat-volatility").textContent = "-"; $("stat-range").textContent = "-"; $("stat-markets").textContent = "-";
     $("empty-state").hidden = false;
@@ -157,34 +184,39 @@ async function scanLive(loadNext = false) {
   button.disabled = true; nextButton.disabled = true;
   button.textContent = loadNext ? "SCANNING NEXT PAGE..." : "SCANNING LIVE...";
   $("scan-status").textContent = `Scanning ${exchange}`;
-  $("search-hint").textContent = `Requesting live Yahoo Finance page ${Math.floor(offset / 50) + 1} and downloading daily history.`;
+  $("search-hint").textContent = `Requesting live ${exchange} market data page ${Math.floor(offset / state.pageSize) + 1}.`;
   try {
-    const apiBase = window.huggingface?.variables?.STOCKSCAN_API_URL
-      || new URLSearchParams(location.search).get("api")
-      || window.LIVE_API_URL;
+    const apiBase = apiBaseUrl();
     if (!apiBase) throw new Error("STOCKSCAN_API_URL is not set in this Space's Variables. Deploy the Python backend and set that URL first; CORS is checked after the browser can reach it.");
-    const response = await fetch(`${apiBase.replace(/\/+$/, "")}/api/scan`, {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
-    });
+    const controller = new AbortController();
+    const requestTimeout = setTimeout(() => controller.abort(), 210000);
+    let response;
+    try {
+      response = await fetch(`${apiBase.replace(/\/+$/, "")}/api/scan`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), signal: controller.signal,
+      });
+    } finally { clearTimeout(requestTimeout); }
     const result = await response.json();
     if (!response.ok) throw new Error(result.detail || `Live scan failed (${response.status}).`);
     if (!result || !Array.isArray(result.candidates)) throw new Error("The live scan returned an invalid response.");
     state.covered += result.analyzed || 0;
     state.discovered += result.discovered || 0;
     state.universeTotal = result.universe_total || 0;
+    state.pageSize = Number(result.page_size) > 0 ? Number(result.page_size) : 50;
     state.nextOffset = result.next_offset ?? null;
     const merged = new Map([...state.candidates, ...result.candidates].map((candidate) => [`${candidate.exchange}:${candidate.ticker}`, candidate]));
     state.candidates = [...merged.values()]; state.filtered = state.candidates;
     const finished = state.nextOffset === null;
-    state.result = { ...result, message: `Scanned ${state.covered} of ${state.universeTotal} price-matched listings; ${state.candidates.length} candidates found${finished ? ". Exchange scan complete." : ". Scan the next volume-ranked page to expand coverage."}` };
+    state.result = { ...result, message: `${result.message || "Live scan complete."} ${state.covered} securities analyzed so far; ${state.candidates.length} candidates found${finished ? ". Exchange scan complete." : ". Continue to scan the next page."}` };
     renderStatus(state.result); renderResults(); updateNextPageButton();
   } catch (error) {
     if (!loadNext) {
-      state.result = { error: true, message: error.message || "Live scan failed." };
+      const message = error.name === "AbortError" ? "The scan exceeded 210 seconds. The backend may be waking or its data provider is slow. Try again shortly." : error.message || "Live scan failed.";
+      state.result = { error: true, message };
       state.candidates = []; state.filtered = []; renderStatus(state.result); renderResults();
     } else {
       $("scan-status").textContent = "Live scan failed";
-      $("search-hint").textContent = error.message || "Live scan failed. Try the next page again.";
+      $("search-hint").textContent = error.name === "AbortError" ? "The scan exceeded 210 seconds. Try the next page again shortly." : error.message || "Live scan failed. Try the next page again.";
     }
   } finally {
     state.scanning = false;
@@ -230,5 +262,6 @@ function init() {
   $("download-csv").addEventListener("click", exportCsv);
   $("close-dialog").addEventListener("click", () => $("detail-dialog").close());
   $("detail-dialog").addEventListener("click", (event) => { if (event.target === $("detail-dialog")) $("detail-dialog").close(); });
+  warmBackend();
 }
 init();
