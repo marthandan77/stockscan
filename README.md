@@ -41,7 +41,9 @@ In a second terminal, serve the page with `py -m http.server 8000 --directory si
 
 ## Deploy the live backend
 
-Create a Render Blueprint from this GitHub repository; it reads `render.yaml` and creates the free `stockscanner-live-api` web service. After Render deploys, open the service URL ending in `onrender.com/health` and confirm it returns `{"status":"ok"}`. In Hugging Face Space **Settings → Variables**, set the public variable `STOCKSCAN_API_URL` to the service's base URL, without `/health` or `/api/scan`. Restart or refresh the Static Space and run a live exchange scan.
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/marthandan77/stockscan)
+
+Open the Blueprint above and approve the free `stockscanner-live-api` web service. After Render deploys, open the service URL ending in `onrender.com/health` and confirm it returns `{"status":"ok"}`. In Hugging Face Space **Settings → Variables**, set the public variable `STOCKSCAN_API_URL` to the service's base URL, without `/health` or `/api/scan`. Refresh the Static Space and scan an exchange. If the GitHub repository is private, authorize Render's GitHub app for this repository.
 
 ## Legacy batch snapshot
 
