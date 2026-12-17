@@ -21,6 +21,11 @@ LOG = logging.getLogger("stockscan")
 TWELVE_BASE = "https://api.twelvedata.com"
 ALPACA_BASE = "https://data.alpaca.markets/v2/stocks"
 LAST_TWELVEDATA_REQUEST = 0.0
+SECRET_ALIASES = {
+    "TWELVEDATA_API_KEY": ("TWELVEDATA_API_KEY",),
+    "ALPACA_API_KEY": ("ALPACA_API_KEY", "ALPACA_API_KEY_ID"),
+    "ALPACA_SECRET_KEY": ("ALPACA_SECRET_KEY", "ALPACA_API_SECRET_KEY"),
+}
 
 
 def load_config() -> dict[str, Any]:
@@ -35,6 +40,22 @@ def exchange_symbol(raw: str) -> tuple[str, str]:
         exch, symbol = value.split(":", 1)
         return symbol.strip(), exch.strip().upper()
     return value, ""
+
+
+def secret_value(name: str) -> str:
+    """Read provider credentials from environment variables or Render Secret Files."""
+    for alias in SECRET_ALIASES.get(name, (name,)):
+        value = os.getenv(alias, "").strip()
+        if value:
+            return value
+        for path in (Path("/etc/secrets") / alias, ROOT / alias):
+            try:
+                value = path.read_text(encoding="utf-8").strip()
+            except OSError:
+                continue
+            if value:
+                return value
+    return ""
 
 
 def discover_candidates(config: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
@@ -126,7 +147,7 @@ def normalize_bars(rows: list[dict[str, Any]]) -> pd.DataFrame:
 def fetch_twelvedata(symbol: str, exchange: str, currency: str, days: int, timeout: int,
                      min_interval: float) -> pd.DataFrame:
     global LAST_TWELVEDATA_REQUEST
-    api_key = os.getenv("TWELVEDATA_API_KEY", "").strip()
+    api_key = secret_value("TWELVEDATA_API_KEY")
     if not api_key:
         raise RuntimeError("TWELVEDATA_API_KEY is not configured")
     remaining = min_interval - (time.monotonic() - LAST_TWELVEDATA_REQUEST)
@@ -161,8 +182,8 @@ def fetch_twelvedata(symbol: str, exchange: str, currency: str, days: int, timeo
 
 
 def fetch_alpaca(symbol: str, days: int, timeout: int) -> pd.DataFrame:
-    key = os.getenv("ALPACA_API_KEY", "").strip()
-    secret = os.getenv("ALPACA_SECRET_KEY", "").strip()
+    key = secret_value("ALPACA_API_KEY")
+    secret = secret_value("ALPACA_SECRET_KEY")
     if not key or not secret:
         raise RuntimeError("Alpaca credentials are not configured")
     start = (datetime.now(timezone.utc) - timedelta(days=days + 20)).date().isoformat()
