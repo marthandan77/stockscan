@@ -207,7 +207,11 @@ async function scanLive(loadNext = false) {
     const merged = new Map([...state.candidates, ...result.candidates].map((candidate) => [`${candidate.exchange}:${candidate.ticker}`, candidate]));
     state.candidates = [...merged.values()]; state.filtered = state.candidates;
     const finished = state.nextOffset === null;
-    state.result = { ...result, message: `${result.message || "Live scan complete."} ${state.covered} securities analyzed so far; ${state.candidates.length} candidates found${finished ? ". Exchange scan complete." : ". Continue to scan the next page."}` };
+    const providerDetails = Array.isArray(result.history_error_details) && result.history_error_details.length
+      ? ` Provider details: ${result.history_error_details.join("; ")}.` : "";
+    const allHistoryUnavailable = result.discovered > 0 && result.analyzed === 0 && result.history_unavailable > 0;
+    state.result = { ...result, error: allHistoryUnavailable,
+      message: `${result.message || "Live scan complete."} ${state.covered} securities analyzed so far; ${state.candidates.length} candidates found${finished ? ". Exchange scan complete." : ". Continue to scan the next page."}${providerDetails}` };
     renderStatus(state.result); renderResults(); updateNextPageButton();
   } catch (error) {
     if (!loadNext) {
