@@ -116,7 +116,7 @@ function updateNextPageButton() {
   const button = $("next-page-button");
   const hasMore = state.nextOffset !== null && state.nextOffset < state.universeTotal;
   button.disabled = !hasMore || state.scanning;
-  button.textContent = hasMore ? `SCAN NEXT ${Math.min(250, state.universeTotal - state.nextOffset)}` : "ALL PAGES SCANNED";
+  button.textContent = hasMore ? `SCAN NEXT ${Math.min(50, state.universeTotal - state.nextOffset)}` : "ALL PAGES SCANNED";
 }
 
 function filtersChanged() {
@@ -157,7 +157,7 @@ async function scanLive(loadNext = false) {
   button.disabled = true; nextButton.disabled = true;
   button.textContent = loadNext ? "SCANNING NEXT PAGE..." : "SCANNING LIVE...";
   $("scan-status").textContent = `Scanning ${exchange}`;
-  $("search-hint").textContent = `Requesting live Yahoo Finance page ${Math.floor(offset / 250) + 1} and downloading daily history.`;
+  $("search-hint").textContent = `Requesting live Yahoo Finance page ${Math.floor(offset / 50) + 1} and downloading daily history.`;
   try {
     const apiBase = window.huggingface?.variables?.STOCKSCAN_API_URL
       || new URLSearchParams(location.search).get("api")

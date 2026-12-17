@@ -4,6 +4,7 @@ from __future__ import annotations
 import logging
 import os
 import threading
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -18,7 +19,8 @@ from scanner.run_scan import calculate_metrics, load_config, number
 
 ROOT = Path(__file__).resolve().parent
 LOG = logging.getLogger("stockscanner.live")
-MAX_SCREEN_RESULTS = max(1, min(int(os.getenv("MAX_SCREEN_RESULTS", "250")), 250))  # Yahoo Finance's documented maximum.
+MAX_SCREEN_RESULTS = max(1, min(int(os.getenv("SCAN_PAGE_SIZE", "50")), 250))  # Smaller pages reduce Yahoo rate-limit bursts.
+HISTORY_BATCH_SIZE = 5
 HISTORY_PERIOD = "6mo"
 SCAN_LOCK = threading.Lock()
 
@@ -110,24 +112,41 @@ def live_scan(
         return symbol if not suffix or symbol.upper().endswith(suffix.upper()) else symbol + suffix
 
     symbols = [yahoo_symbol(symbol) for symbol in symbols]
-    history = yf.download(
-        tickers=symbols,
-        period=HISTORY_PERIOD,
-        interval="1d",
-        auto_adjust=False,
-        actions=False,
-        group_by="ticker",
-        progress=False,
-        threads=True,
-        timeout=35,
-    )
+    history_by_symbol = {}
+    for start in range(0, len(symbols), HISTORY_BATCH_SIZE):
+        batch = symbols[start:start + HISTORY_BATCH_SIZE]
+        history = None
+        for attempt in range(2):
+            try:
+                history = yf.download(
+                    tickers=batch,
+                    period=HISTORY_PERIOD,
+                    interval="1d",
+                    auto_adjust=False,
+                    actions=False,
+                    group_by="ticker",
+                    progress=False,
+                    threads=2,
+                    timeout=35,
+                )
+            except Exception as exc:
+                LOG.warning("yfinance history batch failed (attempt %s/%s): %s", attempt + 1, 2, exc)
+            if history is not None and not history.empty:
+                break
+            if attempt == 0:
+                time.sleep(6)
+        for symbol in batch:
+            history_by_symbol[symbol] = _extract_symbol_frame(history, symbol)
+        if start + HISTORY_BATCH_SIZE < len(symbols):
+            # Space Yahoo requests to avoid a burst from the shared Render egress IP.
+            time.sleep(1.5)
 
     config = load_config()
     found: list[dict[str, Any]] = []
     analyzed = 0
     history_errors = 0
     for symbol in symbols:
-        bars = _extract_symbol_frame(history, symbol)
+        bars = history_by_symbol.get(symbol)
         if len(bars) < int(config["scan"]["min_history_bars"]):
             history_errors += 1
             continue
@@ -193,8 +212,8 @@ def live_scan(
         "candidates": found,
         "message": (
             f"Live scan page {int(offset) // MAX_SCREEN_RESULTS + 1}: screened {len(quotes)} volume-ranked listings "
-            f"at offset {offset} of {universe_total}; analyzed {analyzed} with daily history; "
-            f"{len(found)} matched. Yahoo Finance data may be delayed."
+            f"at offset {offset} of {universe_total}; analyzed {analyzed}; "
+            f"{history_errors} histories unavailable; {len(found)} matched. Yahoo Finance data may be delayed."
         ),
     }
 

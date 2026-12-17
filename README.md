@@ -16,11 +16,11 @@ This is a research screener. It uses daily bars, which may be delayed, and does 
 ## Live data flow
 
 1. The selected exchange and share-price band are screened through Yahoo Finance using its supported exchange code.
-2. Each request scans one page of up to 250 results, ordered by reported trading volume. **Scan Next** pages through remaining matches instead of requesting the whole exchange at once.
+2. Each request scans one page of up to 50 results, ordered by reported trading volume. The API downloads daily history in small batches to reduce Yahoo rate-limit bursts. **Scan Next** pages through remaining matches instead of requesting the whole exchange at once.
 3. yfinance downloads daily history for that page. The app calculates each symbol's 20-session daily volatility, typical daily range, average turnover, and scanner quality.
 4. Volatility and optional turnover bands are applied to the fresh result set. The coverage counter shows analyzed symbols against Yahoo's reported screen total.
 
-Yahoo Finance coverage varies by exchange. A 250-symbol screen is not an exhaustive scan of every security listed on the exchange. Search results can be delayed or unavailable when Yahoo limits requests.
+Yahoo Finance coverage varies by exchange. A page of 50 symbols is not an exhaustive scan of every security listed on the exchange. Search results can be delayed or unavailable when Yahoo limits requests.
 
 ## Hosting
 

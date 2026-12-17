@@ -9,3 +9,5 @@ services:
     envVars:
       - key: ALLOWED_ORIGINS
         value: https://marthandan77-stockscanner.static.hf.space,https://marthandan77-stockscanner.hf.space,https://huggingface.co,http://localhost:8000,http://127.0.0.1:8000
+      - key: SCAN_PAGE_SIZE
+        value: "50"
