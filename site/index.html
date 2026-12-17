@@ -10,28 +10,28 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
-  <script src="app.js" defer></script>
+  <script type="module" src="app.js"></script>
 </head>
 <body>
   <div class="shell">
     <header class="topbar">
       <a class="brand" href="#"><span class="brand-icon">↗</span><span>RANGE<span class="brand-muted">/SCAN</span></span></a>
-      <div class="top-meta"><span class="live-dot"></span><span id="scan-status">Waiting for first scan</span><span class="divider">/</span><span id="updated-at">—</span></div>
+      <div class="top-meta"><span class="live-dot"></span><span id="scan-status">Live server not connected</span><span class="divider">/</span><span id="updated-at">Not scanned</span></div>
       <a class="github-link" href="https://github.com/marthandan77/stockscan" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
     </header>
 
     <main>
       <section class="hero">
-        <div><p class="eyebrow">DAILY MARKET RESEARCH · EOD DATA</p><h1>Find the <span>range.</span></h1>
-          <p class="intro">Choose an exchange and search by share price and typical daily movement.</p></div>
-        <div class="hero-note"><span class="note-mark">i</span><span>Search filters the latest scheduled exchange scan. It does not fetch fresh data on each click; historical movement is not a guaranteed capturable move.</span></div>
+        <div><p class="eyebrow">ON-DEMAND MARKET RESEARCH · YAHOO FINANCE</p><h1>Find the <span>range.</span></h1>
+          <p class="intro">Cached candidates have been removed. Connect the live scanner to search an exchange.</p></div>
+        <div class="hero-note"><span class="note-mark">i</span><span>Each scan checks up to 250 of the exchange's highest-volume listings. Yahoo data may be delayed; historical movement is not a guaranteed capturable move.</span></div>
       </section>
 
       <section class="stats-grid" aria-label="Search summary">
         <article class="stat-card"><div class="stat-label">MATCHING CANDIDATES</div><div class="stat-value" id="stat-count">—</div><div class="stat-foot">From the selected exchange</div></article>
         <article class="stat-card"><div class="stat-label">MEDIAN DAILY VOLATILITY</div><div class="stat-value" id="stat-volatility">—</div><div class="stat-foot">20-session average high-low / close</div></article>
         <article class="stat-card"><div class="stat-label">MEDIAN DAILY PRICE RANGE</div><div class="stat-value" id="stat-range">—</div><div class="stat-foot">Per share · exchange currency</div></article>
-        <article class="stat-card"><div class="stat-label">DATA SNAPSHOT</div><div class="stat-value stat-date" id="stat-markets">—</div><div class="stat-foot">Last completed daily scan</div></article>
+        <article class="stat-card"><div class="stat-label">SYMBOL COVERAGE</div><div class="stat-value stat-date" id="stat-markets">-</div><div class="stat-foot">Analyzed / discovered this scan</div></article>
       </section>
 
       <section class="panel filter-panel">
@@ -44,7 +44,7 @@
           <label class="filter-field"><span>Maximum volatility <b>% / day</b></span><input id="max-volatility" type="number" min="0" step="0.1" placeholder="No maximum"></label>
           <label class="filter-field"><span>Minimum avg. turnover <b id="turnover-currency">local</b></span><input id="min-turnover" type="number" min="0" step="any" placeholder="Liquidity floor"></label>
         </div>
-        <div class="search-row"><p id="search-hint">Choose an exchange and set your price and volatility bands.</p><button id="search-candidates" class="search-button">SEARCH CANDIDATES <span>→</span></button></div>
+        <div class="search-row"><p id="search-hint">Choose an exchange. A Python scan server is required to fetch live Yahoo Finance data.</p><button id="search-candidates" class="search-button">SCAN EXCHANGE LIVE <span>→</span></button></div>
       </section>
 
       <section class="panel table-panel">
@@ -52,10 +52,10 @@
         <div class="table-wrap"><table><thead><tr>
           <th><button data-sort="ticker">Ticker <i></i></button></th><th><button data-sort="price">Last price <i></i></button></th><th><button data-sort="avg_intraday_range">Typical daily range <i></i></button></th><th><button data-sort="volatility_pct">Volatility / day <i></i></button></th><th><button data-sort="avg_turnover">Avg. turnover <i></i></button></th><th><button data-sort="grade">Quality <i></i></button></th><th><button data-sort="score">Score <i></i></button></th>
         </tr></thead><tbody id="candidate-rows"></tbody></table></div>
-        <div class="empty-state" id="empty-state"><div class="empty-icon">⌁</div><h3 id="empty-title">Choose a stock exchange</h3><p id="empty-message">Set your price and daily volatility ranges, then search the latest scan.</p></div>
+        <div class="empty-state" id="empty-state"><div class="empty-icon">⌁</div><h3 id="empty-title">No cached results</h3><p id="empty-message">Connect a live Python scan server, then choose an exchange and start a scan.</p></div>
         <div class="table-footer"><span id="showing-count">No search run</span><span>Click a row for its recent daily range</span></div>
       </section>
-      <footer><span>RANGE/SCAN <span class="muted">· Built for daily research</span></span><span id="data-age">Data status: waiting</span></footer>
+      <footer><span>RANGE/SCAN <span class="muted">· Built for daily research</span></span><span id="data-age">Provider: Yahoo Finance · on-demand daily data</span></footer>
     </main>
   </div>
 
