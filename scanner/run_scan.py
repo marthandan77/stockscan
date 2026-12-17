@@ -142,8 +142,15 @@ def fetch_twelvedata(symbol: str, exchange: str, currency: str, days: int, timeo
     }
     if exchange:
         params["exchange"] = exchange
-    response = requests.get(f"{TWELVE_BASE}/time_series", params=params, timeout=timeout)
-    response.raise_for_status()
+    try:
+        response = requests.get(f"{TWELVE_BASE}/time_series", params=params, timeout=timeout)
+    except requests.RequestException as exc:
+        # Do not include requests' prepared URL because the API key is a query parameter.
+        raise RuntimeError(f"Twelve Data request failed ({type(exc).__name__})") from None
+    if response.status_code == 429:
+        raise RuntimeError("Twelve Data rate limit reached")
+    if not response.ok:
+        raise RuntimeError(f"Twelve Data returned HTTP {response.status_code}")
     payload = response.json()
     if payload.get("status") == "error" or "values" not in payload:
         raise RuntimeError(payload.get("message", "Twelve Data returned no values"))

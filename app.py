@@ -250,10 +250,14 @@ def _twelvedata_scan(
     countries = {"SGX": "Singapore", "KLSE": "Malaysia", "IDX": "Indonesia"}
     exchange = rules.get("twelvedata_exchange", "")
     params = {"country": countries[code], "apikey": api_key}
-    response = requests.get("https://api.twelvedata.com/stocks", params=params, timeout=(8, 25))
+    try:
+        response = requests.get("https://api.twelvedata.com/stocks", params=params, timeout=(8, 25))
+    except requests.RequestException as exc:
+        raise RuntimeError(f"Twelve Data symbol lookup failed ({type(exc).__name__}).") from None
     if response.status_code == 429:
-        raise RuntimeError("Twelve Data free-tier quota reached. Retry after the per-minute or daily quota resets.")
-    response.raise_for_status()
+        raise RuntimeError("Twelve Data quota reached. Retry after the provider quota resets.")
+    if not response.ok:
+        raise RuntimeError(f"Twelve Data symbol lookup returned HTTP {response.status_code}.")
     payload = response.json()
     if isinstance(payload, dict) and payload.get("status") == "error":
         raise RuntimeError(f"Twelve Data symbol lookup failed: {payload.get('message', 'provider error')}")
@@ -283,7 +287,9 @@ def _twelvedata_scan(
             "provider_exchange": str(item.get("exchange") or exchange).strip(),
         })
     unique = {item["symbol"]: item for item in entries}
-    listings = sorted(unique.values(), key=lambda item: item["symbol"])
+    priority = [str(symbol).strip().upper() for symbol in rules.get("fallback_symbols", [])]
+    priority_index = {symbol: index for index, symbol in enumerate(priority)}
+    listings = sorted(unique.values(), key=lambda item: (priority_index.get(item["symbol"].upper(), len(priority)), item["symbol"]))
     if not listings:
         raise RuntimeError(f"Twelve Data returned no {rules['label']} listings for this API key or exchange filter.")
     page_size = max(1, min(int(os.getenv("TWELVEDATA_SCAN_PAGE_SIZE", "4")), 8))
@@ -294,6 +300,7 @@ def _twelvedata_scan(
 
     found = []
     history_errors = 0
+    history_error_details = []
     min_interval = float(config["scan"].get("twelvedata_min_interval_seconds", 8))
     for item in page:
         try:
@@ -302,10 +309,13 @@ def _twelvedata_scan(
             bars = _cached_bars(cache_key, lambda: fetch_twelvedata(item["symbol"], provider_exchange, rules["currency"], 180, 25, min_interval))
         except Exception as exc:
             history_errors += 1
+            error_detail = f"{item['symbol']}: {str(exc)[:160]}"
+            history_error_details.append(error_detail)
             LOG.warning("Twelve Data history failed for %s %s: %s", code, item["symbol"], exc)
             continue
         if len(bars) < int(config["scan"]["min_history_bars"]):
             history_errors += 1
+            history_error_details.append(f"{item['symbol']}: only {len(bars)} daily bars, need {int(config['scan']['min_history_bars'])}")
             continue
         metrics = calculate_metrics(bars, rules, config["scoring"])
         if not metrics:
@@ -341,8 +351,8 @@ def _twelvedata_scan(
         "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
         "discovered": len(page), "universe_total": len(listings), "offset": offset,
         "next_offset": next_offset, "analyzed": len(page) - history_errors,
-        "history_unavailable": history_errors, "candidates": found,
-        "message": f"Twelve Data scanned {len(page)} symbols from a {len(listings)}-symbol {rules['label']} directory. Free-tier calls are paced to respect provider limits.",
+        "history_unavailable": history_errors, "history_error_details": history_error_details[:4], "candidates": found,
+        "message": f"Twelve Data scanned {len(page)} symbols from a {len(listings)}-symbol {rules['label']} directory; {len(page) - history_errors} analyzed and {history_errors} histories unavailable. Calls are paced to respect provider limits.",
     }
 
 
