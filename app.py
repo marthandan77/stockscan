@@ -200,7 +200,7 @@ def live_scan(
 
 
 app = FastAPI(title="Stockscanner Live API", version="1.0.0")
-origins = [origin.strip() for origin in os.getenv("ALLOWED_ORIGINS", "https://marthandan77-stockscanner.static.hf.space,http://localhost:8000,http://127.0.0.1:8000").split(",") if origin.strip()]
+origins = [origin.strip() for origin in os.getenv("ALLOWED_ORIGINS", "https://marthandan77-stockscanner.static.hf.space,https://marthandan77-stockscanner.hf.space,https://huggingface.co,http://localhost:8000,http://127.0.0.1:8000").split(",") if origin.strip()]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,

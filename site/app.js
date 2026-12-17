@@ -162,7 +162,7 @@ async function scanLive(loadNext = false) {
     const apiBase = window.huggingface?.variables?.STOCKSCAN_API_URL
       || new URLSearchParams(location.search).get("api")
       || window.LIVE_API_URL;
-    if (!apiBase) throw new Error("No live scan server is connected. A Hugging Face Static page cannot run yfinance's Python scanner by itself.");
+    if (!apiBase) throw new Error("STOCKSCAN_API_URL is not set in this Space's Variables. Deploy the Python backend and set that URL first; CORS is checked after the browser can reach it.");
     const response = await fetch(`${apiBase.replace(/\/+$/, "")}/api/scan`, {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
     });
