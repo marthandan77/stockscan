@@ -182,7 +182,12 @@ async function init() {
     $("scan-status").textContent = "Unable to load candidate data";
     $("empty-message").textContent = error.message;
   }
-  $("exchange").addEventListener("change", setExchangeDefaults);
+  $("exchange").addEventListener("change", () => {
+    setExchangeDefaults();
+    // Show the cached exchange results as soon as a market is selected. The Search
+    // button remains useful after the user edits price, volatility, or liquidity bands.
+    applySearch();
+  });
   $("search-candidates").addEventListener("click", applySearch);
   $("reset-filters").addEventListener("click", () => {
     filterIds.forEach((id) => { if (id !== "exchange") $(id).value = ""; });
