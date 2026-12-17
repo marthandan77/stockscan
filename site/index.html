@@ -23,49 +23,37 @@
     <main>
       <section class="hero">
         <div><p class="eyebrow">DAILY MARKET RESEARCH · EOD DATA</p><h1>Find the <span>range.</span></h1>
-          <p class="intro">A ranked shortlist of liquid stocks with consistent historical intraday movement.</p></div>
-        <div class="hero-note"><span class="note-mark">i</span><span>Research shortlist, not a live entry signal. Historical ranges do not guarantee a capturable move.</span></div>
+          <p class="intro">Choose an exchange and search by share price and typical daily movement.</p></div>
+        <div class="hero-note"><span class="note-mark">i</span><span>Search filters the latest scheduled exchange scan. It does not fetch fresh data on each click; historical movement is not a guaranteed capturable move.</span></div>
       </section>
 
-      <section class="stats-grid" aria-label="Scan summary">
-        <article class="stat-card"><div class="stat-label">MATCHING CANDIDATES</div><div class="stat-value" id="stat-count">—</div><div class="stat-foot">After current filters</div></article>
-        <article class="stat-card"><div class="stat-label">AVG. HARVEST ESTIMATE</div><div class="stat-value" id="stat-harvest">—</div><div class="stat-foot">Per share · local currency</div></article>
-        <article class="stat-card"><div class="stat-label">GRADE A SETUPS</div><div class="stat-value" id="stat-grade-a">—</div><div class="stat-foot">Highest scanner score</div></article>
-        <article class="stat-card"><div class="stat-label">MARKETS SCANNED</div><div class="stat-value" id="stat-markets">—</div><div class="stat-foot">Exchange coverage varies by data access</div></article>
+      <section class="stats-grid" aria-label="Search summary">
+        <article class="stat-card"><div class="stat-label">MATCHING CANDIDATES</div><div class="stat-value" id="stat-count">—</div><div class="stat-foot">From the selected exchange</div></article>
+        <article class="stat-card"><div class="stat-label">MEDIAN DAILY VOLATILITY</div><div class="stat-value" id="stat-volatility">—</div><div class="stat-foot">20-session average high-low / close</div></article>
+        <article class="stat-card"><div class="stat-label">MEDIAN DAILY PRICE RANGE</div><div class="stat-value" id="stat-range">—</div><div class="stat-foot">Per share · exchange currency</div></article>
+        <article class="stat-card"><div class="stat-label">DATA SNAPSHOT</div><div class="stat-value stat-date" id="stat-markets">—</div><div class="stat-foot">Last completed daily scan</div></article>
       </section>
 
       <section class="panel filter-panel">
-        <div class="panel-heading"><div><p class="eyebrow">REFINE THE UNIVERSE</p><h2>Candidate filters</h2></div><button id="reset-filters" class="text-button">Reset filters <span>↺</span></button></div>
+        <div class="panel-heading"><div><p class="eyebrow">SET YOUR MARKET WINDOW</p><h2>Find volatility candidates</h2></div><button id="reset-filters" class="text-button">Reset <span>↺</span></button></div>
         <div class="filters-grid">
-          <label class="filter-field"><span>Exchange</span><select id="exchange"><option value="ALL">All exchanges</option><option value="US">United States</option><option value="SGX">Singapore (SGX)</option><option value="KLSE">Malaysia (KLSE)</option><option value="IDX">Indonesia (IDX)</option></select></label>
-          <label class="filter-field"><span>Sector</span><select id="sector"><option value="ALL">All sectors</option></select></label>
-          <label class="filter-field"><span>Market cap</span><select id="cap-type"><option value="ALL">All sizes</option><option>Micro</option><option>Small</option><option>Mid</option><option>Large</option><option>Mega</option><option value="UNKNOWN">Unknown</option></select></label>
-          <label class="filter-field"><span>Dividend</span><select id="dividend"><option value="ALL">Any / unavailable</option><option value="PAYER">Dividend payer</option><option value="NONE">No dividend</option></select></label>
-          <label class="filter-field"><span>Min. dividend yield <b>%</b></span><input id="min-yield" type="number" min="0" step="0.1" placeholder="No minimum"></label>
-
-          <label class="filter-field"><span>Min. price <b id="currency-label">local</b></span><input id="min-price" type="number" min="0" step="any" placeholder="No minimum"></label>
-          <label class="filter-field"><span>Max. price <b id="currency-label-max">local</b></span><input id="max-price" type="number" min="0" step="any" placeholder="No maximum"></label>
-          <label class="filter-field"><span>Min. avg. turnover</span><input id="min-turnover" type="number" min="0" step="any" placeholder="No minimum"></label>
-          <label class="filter-field"><span>Min. ATR %</span><input id="min-atr-pct" type="number" min="0" step="0.1" placeholder="e.g. 2.0"></label>
-          <label class="filter-field"><span>Min. ATR <b id="currency-label-atr">local</b></span><input id="min-atr" type="number" min="0" step="any" placeholder="No minimum"></label>
-          <label class="filter-field"><span>Min. daily range <b id="currency-label-range">local</b></span><input id="min-range" type="number" min="0" step="any" placeholder="No minimum"></label>
-          <label class="filter-field"><span>Min. harvest est. <b id="currency-label-harvest">local</b></span><input id="min-harvest" type="number" min="0" step="any" placeholder="No minimum"></label>
-
-          <label class="filter-field"><span>Grade</span><select id="grade"><option value="ALL">A, B and C</option><option>A</option><option>B</option><option>C</option></select></label>
-          <label class="filter-field"><span>Max. ADX</span><input id="max-adx" type="number" min="0" step="1" placeholder="e.g. 25"></label>
-          <label class="filter-field"><span>Min. intraday ratio</span><input id="min-intraday" type="number" min="0" max="1" step="0.05" placeholder="0.60"></label>
-          <label class="filter-field"><span>Max. range variability</span><input id="max-range-cv" type="number" min="0" step="0.05" placeholder="e.g. 0.80"></label>
+          <label class="filter-field"><span>Stock exchange</span><select id="exchange"><option value="">Choose exchange</option><option value="US">United States</option><option value="SGX">Singapore (SGX)</option><option value="KLSE">Malaysia (KLSE)</option><option value="IDX">Indonesia (IDX)</option></select></label>
+          <label class="filter-field"><span>Minimum price <b id="currency-label">local</b></span><input id="min-price" type="number" min="0" step="any" placeholder="No minimum"></label>
+          <label class="filter-field"><span>Maximum price <b id="currency-label-max">local</b></span><input id="max-price" type="number" min="0" step="any" placeholder="No maximum"></label>
+          <label class="filter-field"><span>Minimum volatility <b>% / day</b></span><input id="min-volatility" type="number" min="0" step="0.1" placeholder="No minimum"></label>
+          <label class="filter-field"><span>Maximum volatility <b>% / day</b></span><input id="max-volatility" type="number" min="0" step="0.1" placeholder="No maximum"></label>
+          <label class="filter-field"><span>Minimum avg. turnover <b id="turnover-currency">local</b></span><input id="min-turnover" type="number" min="0" step="any" placeholder="Liquidity floor"></label>
         </div>
-        <div class="target-row"><div><span class="target-title">Profit target calculator</span><span class="target-help">Estimate shares from the selected stock's harvest range per share.</span></div><label class="target-input"><span id="target-currency">Local</span><input id="profit-target" type="number" min="0" step="any" placeholder="Enter target profit"></label></div>
+        <div class="search-row"><p id="search-hint">Choose an exchange and set your price and volatility bands.</p><button id="search-candidates" class="search-button">SEARCH CANDIDATES <span>→</span></button></div>
       </section>
 
       <section class="panel table-panel">
-        <div class="panel-heading table-heading"><div><p class="eyebrow">SCANNER OUTPUT</p><h2>Harvest candidates <span class="result-count" id="result-count">0</span></h2></div><div class="table-tools"><input id="search" type="search" placeholder="Search ticker or name…" aria-label="Search candidates"><button class="icon-button" id="download-csv" title="Download CSV">↓</button></div></div>
+        <div class="panel-heading table-heading"><div><p class="eyebrow">CANDIDATE RESULTS</p><h2>Volatility shortlist <span class="result-count" id="result-count">0</span></h2></div><div class="table-tools"><button class="icon-button" id="download-csv" title="Download CSV">↓</button></div></div>
         <div class="table-wrap"><table><thead><tr>
-          <th><button data-sort="ticker">Ticker <i></i></button></th><th><button data-sort="exchange">Exchange <i></i></button></th><th><button data-sort="price">Price <i></i></button></th><th><button data-sort="market_cap">Cap <i></i></button></th><th><button data-sort="atr_14">ATR 14 <i></i></button></th><th><button data-sort="atr_pct">ATR % <i></i></button></th><th><button data-sort="avg_intraday_range">Avg. range <i></i></button></th><th><button data-sort="est_harvest_60">Harvest est. <i></i></button></th><th><button data-sort="avg_turnover">Avg. turnover <i></i></button></th><th><button data-sort="adx_14">ADX <i></i></button></th><th><button data-sort="est_shares">Est. shares <i></i></button></th><th><button data-sort="capital_required">Capital req. <i></i></button></th><th><button data-sort="grade">Grade <i></i></button></th><th><button data-sort="score">Score <i></i></button></th>
+          <th><button data-sort="ticker">Ticker <i></i></button></th><th><button data-sort="price">Last price <i></i></button></th><th><button data-sort="avg_intraday_range">Typical daily range <i></i></button></th><th><button data-sort="volatility_pct">Volatility / day <i></i></button></th><th><button data-sort="avg_turnover">Avg. turnover <i></i></button></th><th><button data-sort="grade">Quality <i></i></button></th><th><button data-sort="score">Score <i></i></button></th>
         </tr></thead><tbody id="candidate-rows"></tbody></table></div>
-        <div class="empty-state" id="empty-state"><div class="empty-icon">⌁</div><h3>No candidates to show</h3><p id="empty-message">Run the GitHub Actions workflow to generate the first scan.</p></div>
-        <div class="table-footer"><span id="showing-count">0 candidates</span><span>Sorted by score · click a row for details</span></div>
+        <div class="empty-state" id="empty-state"><div class="empty-icon">⌁</div><h3 id="empty-title">Choose a stock exchange</h3><p id="empty-message">Set your price and daily volatility ranges, then search the latest scan.</p></div>
+        <div class="table-footer"><span id="showing-count">No search run</span><span>Click a row for its recent daily range</span></div>
       </section>
       <footer><span>RANGE/SCAN <span class="muted">· Built for daily research</span></span><span id="data-age">Data status: waiting</span></footer>
     </main>

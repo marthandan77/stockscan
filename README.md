@@ -11,7 +11,7 @@ This is a screening and research tool. Its harvest estimate is a historical rang
 3. Alpaca is tried as a US-only fallback when Twelve Data fails.
 4. yfinance is a limited last-resort fallback, capped per exchange.
 5. The scanner keeps only A/B/C grades that satisfy each exchange's broad price and turnover bounds.
-6. The Actions workflow commits the refreshed JSON. `site/index.html` reads it locally; no API key is exposed to the browser.
+6. The Actions workflow commits the refreshed JSON. `site/index.html` reads the latest snapshot locally; no API key is exposed to the browser. The page's **Search candidates** button applies exchange and range filters to that snapshot and does not launch a new provider scan.
 
 The scanner defaults to at most 35 historical symbol requests per exchange, or 140 across the four configured market groups, paced at 8 seconds per Twelve Data request for Basic-plan rate limits. Adjust `max_symbols_per_exchange`, `twelvedata_min_interval_seconds`, and `max_yfinance_fallbacks_per_exchange` in `scanner/config.yaml` to fit your account quotas. TradingView discovery is a convenience prefilter, not a guaranteed data service; the scanner has small fallback ticker lists and records missing results.
 
@@ -66,9 +66,11 @@ The workflow is in `.github/workflows/daily_scan.yml`. It runs on weekdays, on r
 - **Harvest estimate:** 60% of average daily range, before spread, fees, slippage, and execution constraints.
 - **Score:** Weighted combination of intraday ratio, range consistency, normalized ATR%, and an ADX-based chop preference. Grades: A ≥ 80, B ≥ 65, C ≥ 50, D below 50. Only A/B/C are emitted.
 
-## Dashboard filters
+## Dashboard search
 
-Exchange, sector, market cap type, dividend status/yield, price band, average turnover, ATR, ATR%, average daily range, estimated harvest, grade, ADX, intraday ratio, range consistency, and ticker/company search. A profit target calculates rough shares and capital per row. Filters operate on the generated JSON and do not call any market-data API.
+Choose one exchange, set a local-currency share-price band and a daily volatility percentage band, optionally set a minimum average turnover, and press **Search Candidates**. Volatility is the mean of `(high - low) / close` over the latest 20 sessions. Results show ticker, price, typical daily range, volatility, average turnover, and scanner quality; selecting a row opens its recent range history. The exchange and price defaults use the limits in the latest data snapshot.
+
+Search applies filters to the latest scheduled scan in `site/data/candidates.json`; it does not call a market-data API or start a fresh scan. To scan the selected exchange on demand from the page, the app needs a server-side endpoint that holds provider keys and runs the scanner. Do not place GitHub Actions secrets in this public static page.
 
 Market cap is kept with the exchange currency and converted approximately to USD only to assign the Micro/Small/Mid/Large/Mega tag. Missing fundamentals remain blank. Cap and dividend coverage depends on the discovery source's data for each exchange.
 
