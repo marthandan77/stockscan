@@ -87,7 +87,7 @@ function renderResults() {
   $("result-count").textContent = list.length;
   $("showing-count").textContent = `${list.length} candidate${list.length === 1 ? "" : "s"} · ${code || ""}`;
   $("empty-state").hidden = list.length > 0;
-  $("empty-title").textContent = "No live matches";
+  $("empty-title").textContent = state.result?.error ? "Live scan unavailable" : "No live matches";
   $("empty-message").textContent = state.result?.message || "Try wider price, volatility, or turnover limits and scan again.";
   $("candidate-rows").innerHTML = list.map(rowHtml).join("");
   $("stat-count").textContent = list.length;
@@ -215,7 +215,11 @@ async function scanLive(loadNext = false) {
     renderStatus(state.result); renderResults(); updateNextPageButton();
   } catch (error) {
     if (!loadNext) {
-      const message = error.name === "AbortError" ? "The scan exceeded 210 seconds. The backend may be waking or its data provider is slow. Try again shortly." : error.message || "Live scan failed.";
+      const message = error.name === "AbortError"
+        ? "The scan exceeded 210 seconds. The backend may be waking or a data provider is slow. Try again shortly."
+        : error instanceof TypeError && /fetch/i.test(error.message)
+          ? "The browser could not reach the live scanner. Check the STOCKSCAN_API_URL Space variable, confirm the Render service is awake, and verify this Space URL is allowed in Render's ALLOWED_ORIGINS."
+          : error.message || "Live scan failed.";
       state.result = { error: true, message };
       state.candidates = []; state.filtered = []; renderStatus(state.result); renderResults();
     } else {

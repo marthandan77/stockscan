@@ -564,19 +564,41 @@ def scan_endpoint(payload: ScanRequest):
         raise HTTPException(status_code=429, detail="A live scan is already running. Wait for it to finish, then retry.")
     provider_errors: list[str] = []
     try:
+        code = payload.exchange.upper()
+        scan_args = payload.model_dump(exclude={"exchange"})
+        primary_provider = None
         if payload.exchange.upper() == "US" and _secret_value("ALPACA_API_KEY") and _secret_value("ALPACA_SECRET_KEY"):
+            primary_provider = "Alpaca"
             try:
-                return _alpaca_us_scan(**payload.model_dump(exclude={"exchange"}))
+                result = _alpaca_us_scan(**scan_args)
+                if result.get("discovered", 0) and result.get("analyzed", 0) == 0 and result.get("history_unavailable", 0) >= result.get("discovered", 0):
+                    raise RuntimeError("Alpaca returned no usable price history for this scan page")
+                return result
             except Exception as exc:
                 provider_errors.append(f"Alpaca: {str(exc)[:180]}")
                 LOG.exception("Alpaca scan failed")
         if payload.exchange.upper() in {"SGX", "KLSE", "IDX"} and _secret_value("TWELVEDATA_API_KEY"):
+            primary_provider = "Twelve Data"
             try:
-                return _twelvedata_scan(**payload.model_dump(exclude={"exchange"}), code=payload.exchange.upper())
+                result = _twelvedata_scan(**scan_args, code=code)
+                if result.get("discovered", 0) and result.get("analyzed", 0) == 0 and result.get("history_unavailable", 0) >= result.get("discovered", 0):
+                    details = "; ".join(result.get("history_error_details", [])[:2])
+                    reason = f"all {result.get('discovered')} symbols lacked usable history"
+                    if details:
+                        reason += f" ({details})"
+                    raise RuntimeError(reason[:260])
+                return result
             except Exception as exc:
                 provider_errors.append(f"Twelve Data: {str(exc)[:180]}")
                 LOG.exception("Twelve Data scan failed for %s", payload.exchange)
-        return live_scan(**payload.model_dump())
+        result = live_scan(**payload.model_dump())
+        if provider_errors:
+            result["fallback_from"] = primary_provider
+            result["message"] = (
+                f"{primary_provider} failed for this page; used Yahoo Finance fallback. "
+                f"{'; '.join(provider_errors)}. {result.get('message', '')}"
+            ).strip()
+        return result
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:
