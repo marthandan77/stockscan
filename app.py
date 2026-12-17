@@ -250,8 +250,6 @@ def _twelvedata_scan(
     countries = {"SGX": "Singapore", "KLSE": "Malaysia", "IDX": "Indonesia"}
     exchange = rules.get("twelvedata_exchange", "")
     params = {"country": countries[code], "apikey": api_key}
-    if exchange:
-        params["exchange"] = exchange
     response = requests.get("https://api.twelvedata.com/stocks", params=params, timeout=(8, 25))
     if response.status_code == 429:
         raise RuntimeError("Twelve Data free-tier quota reached. Retry after the per-minute or daily quota resets.")
@@ -279,7 +277,11 @@ def _twelvedata_scan(
             continue
         if exchange and not any(alias in exch for alias in aliases):
             continue
-        entries.append({"symbol": str(item["symbol"]).strip(), "name": item.get("name") or item["symbol"]})
+        entries.append({
+            "symbol": str(item["symbol"]).strip(),
+            "name": item.get("name") or item["symbol"],
+            "provider_exchange": str(item.get("exchange") or exchange).strip(),
+        })
     unique = {item["symbol"]: item for item in entries}
     listings = sorted(unique.values(), key=lambda item: item["symbol"])
     if not listings:
@@ -296,7 +298,8 @@ def _twelvedata_scan(
     for item in page:
         try:
             cache_key = f"twelvedata:{code}:{item['symbol']}"
-            bars = _cached_bars(cache_key, lambda: fetch_twelvedata(item["symbol"], exchange, rules["currency"], 180, 25, min_interval))
+            provider_exchange = item["provider_exchange"]
+            bars = _cached_bars(cache_key, lambda: fetch_twelvedata(item["symbol"], provider_exchange, rules["currency"], 180, 25, min_interval))
         except Exception as exc:
             history_errors += 1
             LOG.warning("Twelve Data history failed for %s %s: %s", code, item["symbol"], exc)
