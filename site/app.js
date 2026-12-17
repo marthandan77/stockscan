@@ -1,12 +1,10 @@
-import { Client } from "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js";
-
 const EXCHANGES = {
   US: { currency: "USD", min: 3, max: 50 },
   SGX: { currency: "SGD", min: 0.5, max: 30 },
   KLSE: { currency: "MYR", min: 0.5, max: 15 },
   IDX: { currency: "IDR", min: 100, max: 15000 },
 };
-const state = { candidates: [], filtered: [], applied: null, result: null, sortKey: "score", sortDir: -1, chart: null, client: null };
+const state = { candidates: [], filtered: [], applied: null, result: null, sortKey: "score", sortDir: -1, chart: null, nextOffset: null, covered: 0, discovered: 0, universeTotal: 0, scanning: false };
 const $ = (id) => document.getElementById(id);
 const formatNumber = (value, digits = 2) => value == null || !Number.isFinite(Number(value))
   ? "-" : Number(value).toLocaleString(undefined, { maximumFractionDigits: digits });
@@ -43,7 +41,7 @@ function renderStatus(result) {
   const formatted = Number.isNaN(date.getTime()) ? "Just now" : date.toLocaleString();
   $("updated-at").textContent = formatted;
   $("data-age").textContent = `Live scan via Yahoo Finance / yfinance · ${formatted}`;
-  $("stat-markets").textContent = `${result.analyzed || 0} / ${result.discovered || 0}`;
+  $("stat-markets").textContent = `${state.covered || 0} / ${state.universeTotal || 0}`;
   $("scan-status").textContent = result.error ? "Live scan failed" : "Live scan complete";
   $("search-hint").textContent = result.message || "Live scan complete.";
 }
@@ -114,14 +112,30 @@ function showDetails(candidate) {
   $("detail-dialog").showModal();
 }
 
-async function scanLive() {
-  const exchange = $("exchange").value;
+function updateNextPageButton() {
+  const button = $("next-page-button");
+  const hasMore = state.nextOffset !== null && state.nextOffset < state.universeTotal;
+  button.disabled = !hasMore || state.scanning;
+  button.textContent = hasMore ? `SCAN NEXT ${Math.min(250, state.universeTotal - state.nextOffset)}` : "ALL PAGES SCANNED";
+}
+
+function filtersChanged() {
+  if (!state.result || state.scanning) return;
+  state.nextOffset = null;
+  updateNextPageButton();
+  $("search-hint").textContent = "Filters changed. Start a new scan to apply them.";
+}
+
+async function scanLive(loadNext = false) {
+  const exchange = loadNext ? state.applied?.exchange : $("exchange").value;
   if (!exchange) {
     $("search-hint").textContent = "Choose a stock exchange first.";
     return;
   }
+  if (loadNext && state.nextOffset === null) return;
   const button = $("search-candidates");
-  const payload = {
+  const nextButton = $("next-page-button");
+  const filters = loadNext ? state.applied : {
     exchange,
     min_price: inputNumber("min-price"),
     max_price: inputNumber("max-price"),
@@ -129,33 +143,54 @@ async function scanLive() {
     max_volatility: inputNumber("max-volatility"),
     min_turnover: inputNumber("min-turnover"),
   };
-  state.applied = payload;
-  button.disabled = true;
-  button.textContent = "SCANNING LIVE...";
+  if (!loadNext) {
+    state.applied = filters;
+    state.candidates = []; state.filtered = []; state.result = null;
+    state.nextOffset = null; state.covered = 0; state.discovered = 0; state.universeTotal = 0;
+    $("candidate-rows").innerHTML = ""; $("result-count").textContent = "0";
+    $("stat-count").textContent = "-"; $("stat-volatility").textContent = "-"; $("stat-range").textContent = "-"; $("stat-markets").textContent = "-";
+    $("empty-state").hidden = false;
+  }
+  const offset = loadNext ? state.nextOffset : 0;
+  const payload = { ...filters, offset };
+  state.scanning = true;
+  button.disabled = true; nextButton.disabled = true;
+  button.textContent = loadNext ? "SCANNING NEXT PAGE..." : "SCANNING LIVE...";
   $("scan-status").textContent = `Scanning ${exchange}`;
-  $("search-hint").textContent = "Requesting the live exchange screen and downloading daily history. This can take a short while.";
+  $("search-hint").textContent = `Requesting live Yahoo Finance page ${Math.floor(offset / 250) + 1} and downloading daily history.`;
   try {
-    const apiBase = window.huggingface?.variables?.STOCKSCAN_API_URL || window.LIVE_API_URL;
+    const apiBase = window.huggingface?.variables?.STOCKSCAN_API_URL
+      || new URLSearchParams(location.search).get("api")
+      || window.LIVE_API_URL;
     if (!apiBase) throw new Error("No live scan server is connected. A Hugging Face Static page cannot run yfinance's Python scanner by itself.");
-    if (!state.client) state.client = await Client.connect(apiBase);
-    const response = await state.client.predict("/live_scan", payload);
-    const result = Array.isArray(response.data) ? response.data[0] : response.data;
-    if (!result || result.error) throw new Error(result?.message || "The live scan did not return data.");
-    result.updated_at ||= new Date().toISOString();
-    state.result = result;
-    state.candidates = Array.isArray(result.candidates) ? result.candidates : [];
-    state.filtered = state.candidates;
-    renderStatus(result);
-    renderResults();
+    const response = await fetch(`${apiBase.replace(/\/+$/, "")}/api/scan`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.detail || `Live scan failed (${response.status}).`);
+    if (!result || !Array.isArray(result.candidates)) throw new Error("The live scan returned an invalid response.");
+    state.covered += result.analyzed || 0;
+    state.discovered += result.discovered || 0;
+    state.universeTotal = result.universe_total || 0;
+    state.nextOffset = result.next_offset ?? null;
+    const merged = new Map([...state.candidates, ...result.candidates].map((candidate) => [`${candidate.exchange}:${candidate.ticker}`, candidate]));
+    state.candidates = [...merged.values()]; state.filtered = state.candidates;
+    const finished = state.nextOffset === null;
+    state.result = { ...result, message: `Scanned ${state.covered} of ${state.universeTotal} price-matched listings; ${state.candidates.length} candidates found${finished ? ". Exchange scan complete." : ". Scan the next volume-ranked page to expand coverage."}` };
+    renderStatus(state.result); renderResults(); updateNextPageButton();
   } catch (error) {
-    state.result = { error: true, message: error.message || "Live scan failed." };
-    state.candidates = [];
-    state.filtered = [];
-    renderStatus(state.result);
-    renderResults();
+    if (!loadNext) {
+      state.result = { error: true, message: error.message || "Live scan failed." };
+      state.candidates = []; state.filtered = []; renderStatus(state.result); renderResults();
+    } else {
+      $("scan-status").textContent = "Live scan failed";
+      $("search-hint").textContent = error.message || "Live scan failed. Try the next page again.";
+    }
   } finally {
+    state.scanning = false;
     button.disabled = false;
-    button.innerHTML = "SCAN EXCHANGE LIVE <span>→</span>";
+    button.innerHTML = "SCAN EXCHANGE LIVE <span>&rarr;</span>";
+    updateNextPageButton();
   }
 }
 
@@ -168,12 +203,19 @@ function exportCsv() {
 }
 
 function init() {
-  $("exchange").addEventListener("change", setExchangeDefaults);
-  $("search-candidates").addEventListener("click", scanLive);
+  $("exchange").addEventListener("change", () => { setExchangeDefaults(); filtersChanged(); });
+  ["min-price", "max-price", "min-volatility", "max-volatility", "min-turnover"].forEach((id) => $(id).addEventListener("input", filtersChanged));
+  $("search-candidates").addEventListener("click", () => scanLive(false));
+  $("next-page-button").addEventListener("click", () => scanLive(true));
   $("reset-filters").addEventListener("click", () => {
     ["min-volatility", "max-volatility", "min-turnover"].forEach((id) => { $(id).value = ""; });
     $("exchange").value = "";
     setExchangeDefaults();
+    state.candidates = []; state.filtered = []; state.result = null; state.applied = null;
+    state.nextOffset = null; state.covered = 0; state.discovered = 0; state.universeTotal = 0;
+    $("candidate-rows").innerHTML = ""; $("result-count").textContent = "0"; $("showing-count").textContent = "No search run";
+    $("stat-count").textContent = "-"; $("stat-volatility").textContent = "-"; $("stat-range").textContent = "-"; $("stat-markets").textContent = "-";
+    $("empty-state").hidden = false;
     $("search-hint").textContent = "Choose an exchange, set your price and volatility bands, then start a live scan.";
   });
   document.querySelectorAll("th button[data-sort]").forEach((button) => button.addEventListener("click", () => {

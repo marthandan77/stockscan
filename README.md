@@ -15,16 +15,18 @@ This is a research screener. It uses daily bars, which may be delayed, and does 
 
 ## Live data flow
 
-1. The selected exchange is screened through Yahoo Finance using its supported exchange code.
-2. Up to 250 results, ordered by reported trading volume, are downloaded with yfinance.
-3. The app calculates each symbol's 20-session daily volatility, typical daily range, average turnover, and scanner quality.
-4. Price, volatility, and optional turnover bands are applied to the fresh result set.
+1. The selected exchange and share-price band are screened through Yahoo Finance using its supported exchange code.
+2. Each request scans one page of up to 250 results, ordered by reported trading volume. **Scan Next** pages through remaining matches instead of requesting the whole exchange at once.
+3. yfinance downloads daily history for that page. The app calculates each symbol's 20-session daily volatility, typical daily range, average turnover, and scanner quality.
+4. Volatility and optional turnover bands are applied to the fresh result set. The coverage counter shows analyzed symbols against Yahoo's reported screen total.
 
 Yahoo Finance coverage varies by exchange. A 250-symbol screen is not an exhaustive scan of every security listed on the exchange. Search results can be delayed or unavailable when Yahoo limits requests.
 
 ## Hosting
 
-The dashboard is a Static Space and cannot run Python itself. The Python live endpoint must run on a separate server that supports Gradio Server mode. Do not put server credentials in the static page.
+The dashboard is a Static Space and cannot run Python itself. `render.yaml` defines a small FastAPI service for the live endpoint. Render serves the Python runtime while the page stays on HF. The page sends requests to the backend URL configured in the HF Space's public `STOCKSCAN_API_URL` variable. The backend permits requests from this Space's static origin.
+
+The Render Free web service sleeps after 15 minutes without a request, so the first scan after idle can take about a minute to wake. Yahoo may take additional time to scan and fetch history.
 
 ## Local run
 
@@ -35,11 +37,15 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
-Open `http://localhost:7860` and press **Scan Exchange Live**.
+In a second terminal, serve the page with `py -m http.server 8000 --directory site`. Open `http://localhost:8000/?api=http://127.0.0.1:7860`, then press **Scan Exchange Live**. Use **Scan Next** to move through additional volume-ranked pages.
+
+## Deploy the live backend
+
+Create a Render Blueprint from this GitHub repository; it reads `render.yaml` and creates the free `stockscanner-live-api` web service. After Render deploys, open the service URL ending in `onrender.com/health` and confirm it returns `{"status":"ok"}`. In Hugging Face Space **Settings → Variables**, set the public variable `STOCKSCAN_API_URL` to the service's base URL, without `/health` or `/api/scan`. Restart or refresh the Static Space and run a live exchange scan.
 
 ## Legacy batch snapshot
 
-`scanner/run_scan.py` and `.github/workflows/daily_scan.yml` remain available for a manual cached snapshot. The live dashboard does not call that workflow. Only the legacy workflow needs `TWELVEDATA_API_KEY`, `ALPACA_API_KEY`, and `ALPACA_SECRET_KEY` GitHub Actions secrets.
+The legacy cached snapshot workflow is manual-only and is not used by the dashboard. The live scan does not require GitHub Actions, GitHub secrets, or a market-data API key; GitHub is used as the source repository for Render deployment.
 
 ## Metrics
 

@@ -31,7 +31,7 @@
         <article class="stat-card"><div class="stat-label">MATCHING CANDIDATES</div><div class="stat-value" id="stat-count">—</div><div class="stat-foot">From the selected exchange</div></article>
         <article class="stat-card"><div class="stat-label">MEDIAN DAILY VOLATILITY</div><div class="stat-value" id="stat-volatility">—</div><div class="stat-foot">20-session average high-low / close</div></article>
         <article class="stat-card"><div class="stat-label">MEDIAN DAILY PRICE RANGE</div><div class="stat-value" id="stat-range">—</div><div class="stat-foot">Per share · exchange currency</div></article>
-        <article class="stat-card"><div class="stat-label">SYMBOL COVERAGE</div><div class="stat-value stat-date" id="stat-markets">-</div><div class="stat-foot">Analyzed / discovered this scan</div></article>
+        <article class="stat-card"><div class="stat-label">SYMBOL COVERAGE</div><div class="stat-value stat-date" id="stat-markets">-</div><div class="stat-foot">Analyzed / exchange matches</div></article>
       </section>
 
       <section class="panel filter-panel">
@@ -44,7 +44,7 @@
           <label class="filter-field"><span>Maximum volatility <b>% / day</b></span><input id="max-volatility" type="number" min="0" step="0.1" placeholder="No maximum"></label>
           <label class="filter-field"><span>Minimum avg. turnover <b id="turnover-currency">local</b></span><input id="min-turnover" type="number" min="0" step="any" placeholder="Liquidity floor"></label>
         </div>
-        <div class="search-row"><p id="search-hint">Choose an exchange. A Python scan server is required to fetch live Yahoo Finance data.</p><button id="search-candidates" class="search-button">SCAN EXCHANGE LIVE <span>→</span></button></div>
+        <div class="search-row"><p id="search-hint">Choose an exchange, set your price and volatility bands, then start a live scan.</p><div class="scan-actions"><button id="next-page-button" class="page-button" disabled>SCAN NEXT 250</button><button id="search-candidates" class="search-button">SCAN EXCHANGE LIVE <span>→</span></button></div></div>
       </section>
 
       <section class="panel table-panel">

@@ -3,23 +3,24 @@ from __future__ import annotations
 
 import logging
 import os
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-import gradio as gr
 import yfinance as yf
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from pydantic import BaseModel, Field
 from yfinance import EquityQuery
 
 from scanner.run_scan import calculate_metrics, load_config, number
 
 ROOT = Path(__file__).resolve().parent
-SITE = ROOT / "site"
 LOG = logging.getLogger("stockscanner.live")
-MAX_SCREEN_RESULTS = 250  # Yahoo Finance's documented maximum per screener request.
+MAX_SCREEN_RESULTS = max(1, min(int(os.getenv("MAX_SCREEN_RESULTS", "250")), 250))  # Yahoo Finance's documented maximum.
 HISTORY_PERIOD = "6mo"
+SCAN_LOCK = threading.Lock()
 
 MARKETS = {
     "US": {"region": "us", "exchanges": ["NMS", "NYQ", "ASE"], "suffix": "", "label": "United States"},
@@ -63,6 +64,7 @@ def live_scan(
     min_volatility: float | None = None,
     max_volatility: float | None = None,
     min_turnover: float | None = None,
+    offset: int = 0,
 ) -> dict[str, Any]:
     """Discover liquid listings now, download their history, and apply user filters."""
     code = str(exchange or "").upper()
@@ -75,6 +77,8 @@ def live_scan(
         EquityQuery("eq", ["region", market["region"]]),
         EquityQuery("is-in", ["exchange", *market["exchanges"]]),
     ]
+    if offset < 0:
+        raise ValueError("Scan offset must be zero or greater.")
     if min_price is not None:
         query_parts.append(EquityQuery("gte", ["intradayprice", float(min_price)]))
     if max_price is not None:
@@ -82,16 +86,23 @@ def live_scan(
 
     screened = yf.screen(
         EquityQuery("and", query_parts),
-        offset=0,
+        offset=int(offset),
         size=MAX_SCREEN_RESULTS,
         sortField="dayvolume",
         sortAsc=False,
     )
     quotes = screened.get("quotes", []) if isinstance(screened, dict) else []
+    total_value = number(screened.get("total")) if isinstance(screened, dict) else None
+    universe_total = int(total_value) if total_value is not None else len(quotes)
+    next_offset = int(offset) + len(quotes)
+    if next_offset >= universe_total:
+        next_offset = None
     symbols = list(dict.fromkeys(str(row.get("symbol", "")).strip() for row in quotes if row.get("symbol")))
     if not symbols:
         return {"exchange": code, "candidates": [], "discovered": 0, "analyzed": 0,
-                "message": f"Yahoo Finance returned no symbols for {market['label']}."}
+                "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+                "offset": offset, "next_offset": None, "universe_total": universe_total,
+                "message": f"Yahoo Finance returned no symbols for {market['label']} at offset {offset}."}
 
     # Screener symbols generally contain the Yahoo suffix already. Add it only when missing.
     def yahoo_symbol(symbol: str) -> str:
@@ -174,17 +185,21 @@ def live_scan(
         "provider": "Yahoo Finance via yfinance",
         "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
         "discovered": len(quotes),
+        "universe_total": universe_total,
+        "offset": int(offset),
+        "next_offset": next_offset,
         "analyzed": analyzed,
         "history_unavailable": history_errors,
         "candidates": found,
         "message": (
-            f"Live scan: screened {len(quotes)} highest-volume listings; analyzed {analyzed} with daily history; "
+            f"Live scan page {int(offset) // MAX_SCREEN_RESULTS + 1}: screened {len(quotes)} volume-ranked listings "
+            f"at offset {offset} of {universe_total}; analyzed {analyzed} with daily history; "
             f"{len(found)} matched. Yahoo Finance data may be delayed."
         ),
     }
 
 
-app = gr.Server()
+app = FastAPI(title="Stockscanner Live API", version="1.0.0")
 origins = [origin.strip() for origin in os.getenv("ALLOWED_ORIGINS", "https://marthandan77-stockscanner.static.hf.space,http://localhost:8000,http://127.0.0.1:8000").split(",") if origin.strip()]
 app.add_middleware(
     CORSMiddleware,
@@ -192,24 +207,48 @@ app.add_middleware(
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
-app.api(name="live_scan", concurrency_limit=1)(live_scan)
 
 
-@app.get("/", include_in_schema=False)
-async def homepage():
-    return FileResponse(SITE / "index.html")
+class ScanRequest(BaseModel):
+    exchange: str
+    min_price: float | None = Field(default=None, ge=0)
+    max_price: float | None = Field(default=None, ge=0)
+    min_volatility: float | None = Field(default=None, ge=0)
+    max_volatility: float | None = Field(default=None, ge=0)
+    min_turnover: float | None = Field(default=None, ge=0)
+    offset: int = Field(default=0, ge=0)
 
 
-@app.get("/app.js", include_in_schema=False)
-async def frontend_script():
-    return FileResponse(SITE / "app.js", media_type="text/javascript")
+@app.get("/")
+def health():
+    return {"status": "ready", "service": "stockscanner-live-api"}
 
 
-@app.get("/styles.css", include_in_schema=False)
-async def frontend_styles():
-    return FileResponse(SITE / "styles.css", media_type="text/css")
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}
+
+
+@app.post("/api/scan")
+def scan_endpoint(payload: ScanRequest):
+    if payload.min_price is not None and payload.max_price is not None and payload.min_price > payload.max_price:
+        raise HTTPException(status_code=422, detail="Minimum price cannot be greater than maximum price.")
+    if payload.min_volatility is not None and payload.max_volatility is not None and payload.min_volatility > payload.max_volatility:
+        raise HTTPException(status_code=422, detail="Minimum volatility cannot be greater than maximum volatility.")
+    if not SCAN_LOCK.acquire(blocking=False):
+        raise HTTPException(status_code=429, detail="A live scan is already running. Wait for it to finish, then retry.")
+    try:
+        return live_scan(**payload.model_dump())
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        LOG.exception("Live Yahoo Finance scan failed for %s", payload.exchange)
+        raise HTTPException(status_code=502, detail=f"Yahoo Finance scan failed: {str(exc)[:240]}") from exc
+    finally:
+        SCAN_LOCK.release()
 
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    app.launch(server_name="0.0.0.0", server_port=int(os.getenv("PORT", "7860")))
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=int(os.getenv("PORT", "7860")))
