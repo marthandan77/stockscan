@@ -26,6 +26,11 @@ HISTORY_PERIOD = "6mo"
 SCAN_LOCK = threading.Lock()
 BAR_CACHE_SECONDS = 3600
 BAR_CACHE: dict[str, tuple[float, Any]] = {}
+SECRET_ALIASES = {
+    "ALPACA_API_KEY": ("ALPACA_API_KEY", "ALPACA_API_KEY_ID"),
+    "ALPACA_SECRET_KEY": ("ALPACA_SECRET_KEY", "ALPACA_API_SECRET_KEY"),
+    "TWELVEDATA_API_KEY": ("TWELVEDATA_API_KEY",),
+}
 ALPACA_TRADING_API = "https://paper-api.alpaca.markets"
 ALPACA_DATA_API = "https://data.alpaca.markets"
 
@@ -64,9 +69,25 @@ def _extract_symbol_frame(data, symbol: str):
     return normalize_bars(rows)
 
 
+def _secret_value(name: str) -> str:
+    """Read a provider credential from a Render env var or mounted Secret File."""
+    for alias in SECRET_ALIASES.get(name, (name,)):
+        value = os.getenv(alias, "").strip()
+        if value:
+            return value
+        for path in (Path("/etc/secrets") / alias, ROOT / alias):
+            try:
+                value = path.read_text(encoding="utf-8").strip()
+            except OSError:
+                continue
+            if value:
+                return value
+    return ""
+
+
 def _alpaca_headers() -> dict[str, str]:
-    key = os.getenv("ALPACA_API_KEY", "").strip()
-    secret = os.getenv("ALPACA_SECRET_KEY", "").strip()
+    key = _secret_value("ALPACA_API_KEY")
+    secret = _secret_value("ALPACA_SECRET_KEY")
     if not key or not secret:
         raise RuntimeError("Alpaca US data is not configured. Add ALPACA_API_KEY and ALPACA_SECRET_KEY to the Render service environment.")
     return {"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": secret}
@@ -221,7 +242,7 @@ def _twelvedata_scan(
     offset: int,
 ) -> dict[str, Any]:
     """Use Twelve Data's live symbol directory and daily bars for an international exchange."""
-    api_key = os.getenv("TWELVEDATA_API_KEY", "").strip()
+    api_key = _secret_value("TWELVEDATA_API_KEY")
     if not api_key:
         raise RuntimeError("Twelve Data is not configured. Add TWELVEDATA_API_KEY to the Render service environment.")
     config = load_config()
@@ -513,8 +534,8 @@ def health_check():
     return {
         "status": "ok",
         "providers": {
-            "alpaca_us": bool(os.getenv("ALPACA_API_KEY", "").strip() and os.getenv("ALPACA_SECRET_KEY", "").strip()),
-            "twelvedata_global": bool(os.getenv("TWELVEDATA_API_KEY", "").strip()),
+            "alpaca_us": bool(_secret_value("ALPACA_API_KEY") and _secret_value("ALPACA_SECRET_KEY")),
+            "twelvedata_global": bool(_secret_value("TWELVEDATA_API_KEY")),
             "yahoo_fallback": True,
         },
     }
@@ -530,13 +551,13 @@ def scan_endpoint(payload: ScanRequest):
         raise HTTPException(status_code=429, detail="A live scan is already running. Wait for it to finish, then retry.")
     provider_errors: list[str] = []
     try:
-        if payload.exchange.upper() == "US" and os.getenv("ALPACA_API_KEY", "").strip() and os.getenv("ALPACA_SECRET_KEY", "").strip():
+        if payload.exchange.upper() == "US" and _secret_value("ALPACA_API_KEY") and _secret_value("ALPACA_SECRET_KEY"):
             try:
                 return _alpaca_us_scan(**payload.model_dump(exclude={"exchange"}))
             except Exception as exc:
                 provider_errors.append(f"Alpaca: {str(exc)[:180]}")
                 LOG.exception("Alpaca scan failed")
-        if payload.exchange.upper() in {"SGX", "KLSE", "IDX"} and os.getenv("TWELVEDATA_API_KEY", "").strip():
+        if payload.exchange.upper() in {"SGX", "KLSE", "IDX"} and _secret_value("TWELVEDATA_API_KEY"):
             try:
                 return _twelvedata_scan(**payload.model_dump(exclude={"exchange"}), code=payload.exchange.upper())
             except Exception as exc:

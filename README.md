@@ -44,7 +44,7 @@ In a second terminal, serve the page with `py -m http.server 8000 --directory si
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/marthandan77/stockscan)
 
-Open the Blueprint above and approve the free `stockscanner-live-api` web service. Add `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` in the existing Render service's Environment settings for bulk US scans. Add `TWELVEDATA_API_KEY` for international scans and confirm the key's plan covers those exchanges. Keys remain on Render and are not sent to the browser. The Blueprint declares secret placeholders, but Render does not populate secret values when syncing an existing service. `/health` reports which keys are configured without exposing their values. In Hugging Face Space **Settings → Variables**, set `STOCKSCAN_API_URL` to the backend base URL and refresh the Space.
+Open the Blueprint above and approve the free `stockscanner-live-api` web service. Add Alpaca and Twelve Data credentials in Render's Environment Variables or Secret Files. The backend reads `ALPACA_API_KEY` or `ALPACA_API_KEY_ID`, `ALPACA_SECRET_KEY` or `ALPACA_API_SECRET_KEY`, and `TWELVEDATA_API_KEY` from either location. For international scans, confirm the Twelve Data plan covers the selected exchange. Keys remain on Render and are not sent to the browser. The Blueprint declares environment-variable placeholders, but Render does not populate secret values when syncing an existing service. `/health` reports which providers are configured without exposing credentials. In Hugging Face Space **Settings → Variables**, set `STOCKSCAN_API_URL` to the backend base URL and refresh the Space.
 
 ## Legacy batch snapshot
 
